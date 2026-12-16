@@ -53,6 +53,8 @@ const FILES = [
   ['public/icon-512.png', svg(512, bg(512, 112) + place(0.5, 256, 256))],
   ['public/icon-maskable-512.png', svg(512, bg(512) + place(0.45, 256, 256))],
   ['public/apple-touch-icon.png', svg(180, bg(180) + place(0.176, 90, 90))],
+  // the Play Store listing's icon: square, Google Play rounds it
+  ['docs/store/playstore-icon-512.png', svg(512, bg(512) + place(0.5, 256, 256))],
 ];
 
 const browser = await chromium.launch({ channel: process.env.CI ? undefined : 'msedge', headless: true });
