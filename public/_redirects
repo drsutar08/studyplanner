@@ -1,0 +1,3 @@
+# Cloudflare Pages: the site root shows the landing page (public/home.html). public/index.html stays the web app's
+# template for expo, so it is not replaced.
+/ /home 200

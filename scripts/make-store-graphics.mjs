@@ -1,6 +1,6 @@
 // Google Play phone screenshots as designed slides (1080 x 1920) in the feature graphic's style: the icon and name, a
 // headline with tags, and the app's screen in a tilted phone. Uses the plain screens from scripts/store-screenshots.mjs (run that first).
-//   node scripts/make-store-graphics.mjs      -> docs/store/listing/
+//   node scripts/make-store-graphics.mjs      -> docs/store/listing/ (and the landing page's screens in public/img/)
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -57,4 +57,14 @@ for (const [i, [shot, title, sub, tags]] of SLIDES.entries()) {
   await p.screenshot({ path: OUT + name });
   console.log(`  ✓ docs/store/listing/${name}`);
 }
+// smaller copies of some screens for the landing page (public/home.html)
+fs.mkdirSync(`${ROOT}public/img`, { recursive: true });
+const WEB = { 'screen-dashboard': '01-plan-your-day.png', 'screen-exam-prep': '04-exam-prep.png', 'screen-calendar': '03-calendar.png', 'screen-focus': '05-focus-timer.png', 'screen-flashcards': '06-flashcards.png', 'screen-grades': '09-grades.png' };
+await p.setViewportSize({ width: 540, height: 960 });
+for (const [name, shot] of Object.entries(WEB)) {
+  await p.setContent(`<html><body style="margin:0"><img src="${img('docs/store/screenshots/' + shot)}" style="width:540px;height:960px;display:block"></body></html>`);
+  await p.screenshot({ path: `${ROOT}public/img/${name}.jpg`, type: 'jpeg', quality: 82 });
+}
+fs.copyFileSync(`${ROOT}docs/store/feature-graphic-1024x500.png`, `${ROOT}public/img/feature-graphic.png`);
+console.log('  ✓ public/img/ (landing page screens)');
 await browser.close();
