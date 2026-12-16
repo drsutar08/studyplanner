@@ -1,14 +1,13 @@
 // The Google Play feature graphic (1024 x 500) in the "showcase" style of scripts/make-store-showcase.mjs: the icon and
 // name, a two-line headline (the second line in the brand colour with a swoosh), and two phones on a podium with
 // floating icons. Uses the plain screens from scripts/store-screenshots.mjs (run that first).
-//   node scripts/make-feature-graphic-showcase.mjs   -> docs/store/feature-graphic-showcase.png, copied to
-//   docs/store/feature-graphic-1024x500.png (the Play listing's, uploaded by scripts/play-listing.mjs) and
-//   public/img/feature-graphic.png (the landing pages' link preview)
+//   node scripts/make-feature-graphic-showcase.mjs   -> docs/store/feature-graphic-1024x500.png (the Play listing's,
+//   uploaded by scripts/play-listing.mjs), copied to public/img/feature-graphic.png (the landing pages' link preview)
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import { ROOT, FONT, INK, BG, BRAND_TEXT, img, swoosh, disc, card, twinkle, phone, at } from './store-showcase-parts.mjs';
 
-const OUT = `${ROOT}docs/store/feature-graphic-showcase.png`;
+const OUT = `${ROOT}docs/store/feature-graphic-1024x500.png`;
 const ICON = img('assets/splash-icon.png');
 
 const html = `<html><body style="margin:0">
@@ -48,8 +47,6 @@ await p.setContent(html);
 await p.waitForTimeout(300);
 await p.screenshot({ path: OUT });
 await browser.close();
-console.log('  ✓ docs/store/feature-graphic-showcase.png');
-fs.copyFileSync(OUT, `${ROOT}docs/store/feature-graphic-1024x500.png`);
 fs.mkdirSync(`${ROOT}public/img`, { recursive: true });
 fs.copyFileSync(OUT, `${ROOT}public/img/feature-graphic.png`);
-console.log('  ✓ docs/store/feature-graphic-1024x500.png and public/img/feature-graphic.png (= showcase)');
+console.log('  ✓ docs/store/feature-graphic-1024x500.png and public/img/feature-graphic.png');
