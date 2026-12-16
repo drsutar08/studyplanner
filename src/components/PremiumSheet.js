@@ -19,7 +19,7 @@ const phoneRegion = () => {
   }
 };
 
-// Study Planner Premium: the account's plan, Free and Premium side by side, and the prices. Opened from Settings
+// ClassNest Premium: the account's plan, Free and Premium side by side, and the prices. Opened from Settings
 // or from a "limit reached" message with openPremium(why). <PremiumHost /> is rendered once, in App.js.
 // Buying is through the stores (purchases.native.js, RevenueCat); where that isn't set up the page says it's coming.
 let state = { open: false, why: null };

@@ -1,7 +1,7 @@
 # Opens a feature guide in Word, refreshes its contents page (and other fields), then saves it and exports a PDF
 # next to it. Works on a copy so a Word that's already open doesn't lock the original. Word sometimes drops the
 # first connection while it is still starting ("disconnected from its clients"), so it waits and tries up to 3 times.
-#   powershell -File scripts/guide-to-pdf.ps1 docs/feature-guide/Study-Planner-Feature-Guide.docx
+#   powershell -File scripts/guide-to-pdf.ps1 docs/feature-guide/ClassNest-Feature-Guide.docx
 param([Parameter(Mandatory = $true)][string]$Docx)
 
 $ErrorActionPreference = 'Stop'

@@ -73,7 +73,7 @@ const page = ({ title, body }, other) => `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(title)} for the Studyly app.">
+<meta name="description" content="${esc(title)} for the ClassNest app.">
 <style>
   :root { --bg:#ffffff; --ink:#1b1f3b; --muted:#555b7a; --line:#dfe2f0; --accent:#3b4cca; --soft:#f4f5fb; }
   @media (prefers-color-scheme: dark) { :root { --bg:#12142a; --ink:#eceefb; --muted:#a6abc9; --line:#2c3052; --accent:#9aa6ff; --soft:#1b1e3a; } }
@@ -99,7 +99,7 @@ const page = ({ title, body }, other) => `<!doctype html>
 </head>
 <body>
 <main>
-<nav><strong>Studyly</strong><a href="${other[1]}">${other[2]}</a></nav>
+<nav><strong>ClassNest</strong><a href="${other[1]}">${other[2]}</a></nav>
 ${body}
 <footer><a href="${other[1]}">${other[2]}</a></footer>
 </main>

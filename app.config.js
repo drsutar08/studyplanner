@@ -1,6 +1,6 @@
 // Two builds of the app, installable side by side (eas.json profiles set APP_VARIANT):
-//   production   StudyPlanner      com.studyly.studyplanner.app        studyplanner://       the Production Supabase project
-//   development  StudyPlanner Dev  com.studyly.studyplanner.app.dev    studyplanner-dev://   the Development Supabase project
+//   production   ClassNest         com.studyly.studyplanner.app        studyplanner://       the Production Supabase project
+//   development  ClassNest Dev     com.studyly.studyplanner.app.dev    studyplanner-dev://   the Development Supabase project
 // app.json holds the Production settings; the Development app changes only what has to differ. Each build gets its
 // Supabase address and key from the EAS environment of the same name (docs/environments.md).
 // The Development APK is also debuggable (plugins/with-debuggable-release.js), for RevenueCat's Test Store.
@@ -11,7 +11,7 @@ module.exports = ({ config }) => {
   if (process.env.APP_VARIANT !== 'development') return config;
   return {
     ...config,
-    name: 'Studyly Dev',
+    name: 'ClassNest Dev',
     scheme: 'studyplanner-dev',
     icon: './assets/icon-dev.png',
     ios: { ...config.ios, bundleIdentifier: 'com.studyly.studyplanner.app.dev' },

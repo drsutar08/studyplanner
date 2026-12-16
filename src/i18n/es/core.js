@@ -8,7 +8,7 @@ export default {
     exam: { one: '{title} mañana', other: '{title} en {count} días' },
   },
   brand: {
-    // Lema bajo el nombre "Studyly" en el menú y la pantalla de inicio
+    // Lema bajo el nombre "ClassNest" en el menú y la pantalla de inicio
     tagline: 'Planifica · Concéntrate · Crece',
   },
   nav: {
@@ -129,9 +129,9 @@ export default {
   },
   appUpdate: {
     requiredTitle: 'Actualización necesaria',
-    requiredBody: 'Esta versión de Studyly ya no es compatible. Actualiza a la última versión para seguir usando la app. Tus tareas y materias están a salvo.',
+    requiredBody: 'Esta versión de ClassNest ya no es compatible. Actualiza a la última versión para seguir usando la app. Tus tareas y materias están a salvo.',
     availableTitle: 'Actualización disponible',
-    availableBody: 'Hay una nueva versión de Studyly lista, con mejoras y correcciones.',
+    availableBody: 'Hay una nueva versión de ClassNest lista, con mejoras y correcciones.',
     update: 'Actualizar ahora',
     later: 'Más tarde',
   },
@@ -158,7 +158,7 @@ export default {
       ageLabel: 'Tu edad',
       adult: '18 o más',
       minor: 'Menos de 18',
-      guardian: 'Mi madre, padre o tutor sabe que uso Studyly y está de acuerdo',
+      guardian: 'Mi madre, padre o tutor sabe que uso ClassNest y está de acuerdo',
       agreeStart: 'Acepto las ',
       terms: 'Condiciones de uso',
       agreeAnd: ' y la ',
@@ -188,7 +188,7 @@ export default {
       title: 'Hola de nuevo',
       subtitle: 'Inicia sesión para seguir donde lo dejaste.',
       passwordPlaceholder: 'Tu contraseña',
-      newHere: '¿Eres nuevo en Studyly?',
+      newHere: '¿Eres nuevo en ClassNest?',
       createFree: 'Crea una cuenta gratis',
       forgot: '¿Olvidaste la contraseña?',
       resetSent: 'Si {email} tiene una cuenta, te llegará un enlace para restablecer la contraseña.',

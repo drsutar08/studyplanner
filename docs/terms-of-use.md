@@ -1,8 +1,8 @@
-# Studyly terms of use
+# ClassNest terms of use
 
 *Last updated: 10 November 2026*
 
-These terms are the agreement between you and the people who run Studyly ("we") for using the app on the web,
+These terms are the agreement between you and the people who run ClassNest ("we") for using the app on the web,
 Android or iPhone. Please read them with the [privacy policy](privacy-policy.md), which explains how your data is
 handled.
 
@@ -11,11 +11,11 @@ handled.
 > `expo.extra.legal.termsUrl` in `app.json`, and the privacy policy's link as `privacyUrl`. Change `LEGAL_VERSION`
 > in `src/legal.js` whenever either document changes.
 
-## 1. Using Studyly
+## 1. Using ClassNest
 
-- Studyly is a tool to plan and track your own studies. You may use it for that, for free.
+- ClassNest is a tool to plan and track your own studies. You may use it for that, for free.
 - You need an account. Keep your password to yourself; you're responsible for what happens in your account.
-- **Age.** If you're under 18, a parent or guardian must know about and agree to your use of Studyly. When you
+- **Age.** If you're under 18, a parent or guardian must know about and agree to your use of ClassNest. When you
   sign up you confirm your age group, and, if you're under 18, that a parent or guardian agrees.
 
 ## 2. Your content
@@ -46,19 +46,19 @@ handled.
 
 ## 5. Availability
 
-- We try to keep Studyly working and your data safe, with nightly backups. But the app is provided "as is":
+- We try to keep ClassNest working and your data safe, with nightly backups. But the app is provided "as is":
   it may sometimes be unavailable, and features may change.
 - Keep your own copy of anything important: **Settings → Privacy & data → Save a copy of your data**.
 
 ## 6. Ending
 
-- You can stop using Studyly and delete your account at any time: **Settings → Privacy & data → Delete my
+- You can stop using ClassNest and delete your account at any time: **Settings → Privacy & data → Delete my
   account**. This deletes your data, as the privacy policy describes.
 - We may suspend or close an account that breaks these terms or misuses the service.
 
 ## 7. Liability
 
-- Studyly helps you plan, but you remain responsible for your studies, deadlines and exams.
+- ClassNest helps you plan, but you remain responsible for your studies, deadlines and exams.
 - As far as the law allows, we aren't liable for indirect losses, or for losses caused by content you or others add.
   Nothing in these terms limits rights that the law doesn't let us limit.
 

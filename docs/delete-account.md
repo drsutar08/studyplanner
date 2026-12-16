@@ -1,18 +1,18 @@
-# Delete your Studyly account
+# Delete your ClassNest account
 
 *Last updated: 10 November 2026*
 
-You can delete your Studyly account and everything in it at any time. Deleting it is permanent.
+You can delete your ClassNest account and everything in it at any time. Deleting it is permanent.
 
 ## In the app
 
-1. Open Studyly and sign in.
+1. Open ClassNest and sign in.
 2. Go to **Settings → Privacy & data**.
 3. Tap **Delete my account**. You get a few seconds to undo it before it goes through.
 
 ## If you can't open the app
 
-Email **drsutar08@gmail.com** from the email address your account uses, with the subject "Delete my Studyly account". We'll delete the account and reply to confirm. A parent or guardian can ask for a child's account to be deleted in the same way.
+Email **drsutar08@gmail.com** from the email address your account uses, with the subject "Delete my ClassNest account". We'll delete the account and reply to confirm. A parent or guardian can ask for a child's account to be deleted in the same way.
 
 ## Delete some of your data, and keep your account
 

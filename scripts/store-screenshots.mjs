@@ -86,8 +86,8 @@ await shot('08-progress.png', 'Progress');
 await shot('09-grades.png', 'Grades', () => page.getByText('Grades', { exact: true }).first().scrollIntoViewIfNeeded());
 await menu('Settings');
 await shot('10-premium.png', 'Premium', async () => {
-  await page.getByText('Studyly Premium', { exact: true }).first().scrollIntoViewIfNeeded();
-  await page.getByText('Studyly Premium', { exact: true }).first().click();
+  await page.getByText('ClassNest Premium', { exact: true }).first().scrollIntoViewIfNeeded();
+  await page.getByText('ClassNest Premium', { exact: true }).first().click();
 });
 await closeSheets();
 await browser.close();

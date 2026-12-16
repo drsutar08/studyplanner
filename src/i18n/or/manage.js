@@ -138,7 +138,7 @@ export default {
     push: 'ଫୋନ୍ ବିଜ୍ଞପ୍ତି',
     pushSub: 'କାମର ଶେଷ ତାରିଖ ଦିନ 9:00 ରେ ରିମାଇଣ୍ଡର୍',
     pushUnsupported: 'ମୋବାଇଲ୍ ଆପରେ ଉପଲବ୍ଧ',
-    pushBlocked: 'ବିଜ୍ଞପ୍ତି ବନ୍ଦ ଅଛି। ଫୋନ୍ ସେଟିଂସରେ Studyly ପାଇଁ ଅନୁମତି ଦିଅନ୍ତୁ, ତା’ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+    pushBlocked: 'ବିଜ୍ଞପ୍ତି ବନ୍ଦ ଅଛି। ଫୋନ୍ ସେଟିଂସରେ ClassNest ପାଇଁ ଅନୁମତି ଦିଅନ୍ତୁ, ତା’ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
     dailyReminder: 'ଦୈନିକ ପଢ଼ା ରିମାଇଣ୍ଡର୍',
     dailyReminderAt: 'ପ୍ରତିଦିନ {time} ରେ',
     off: 'ବନ୍ଦ',
@@ -253,7 +253,7 @@ export default {
   },
   // Free and Premium (PremiumSheet, plans.js, the limit messages)
   premium: {
-    title: 'Studyly Premium',
+    title: 'ClassNest Premium',
     sub: 'AI ସହାୟକ, ଅଧିକ ଜାଗା, ବିଜ୍ଞାପନ ନାହିଁ',
     rowPremium: 'ଆପଣଙ୍କ ପାଖରେ Premium ଅଛି',
     rowFree: 'ମାଗଣା ପ୍ଲାନ · Premium ରେ କଣ ଅଛି ଦେଖନ୍ତୁ',
@@ -262,7 +262,7 @@ export default {
     free: 'ମାଗଣା',
     premiumOn: 'Premium ଚାଲୁ ଅଛି।',
     premiumUntil: '{date} ପର୍ଯ୍ୟନ୍ତ Premium।',
-    giftUntil: '{date} ପର୍ଯ୍ୟନ୍ତ Premium: Studyly ଆଗରୁ ବ୍ୟବହାର କରିଥିବାରୁ ଧନ୍ୟବାଦ।',
+    giftUntil: '{date} ପର୍ଯ୍ୟନ୍ତ Premium: ClassNest ଆଗରୁ ବ୍ୟବହାର କରିଥିବାରୁ ଧନ୍ୟବାଦ।',
     freeNow: 'ପ୍ଲାନ କରିବା ଓ ପଢିବା ପାଇଁ ଦରକାରୀ ସବୁକିଛି ମାଗଣା। Premium AI ଅଧ୍ୟୟନ ସହାୟକ ଓ ଅଧିକ ଜାଗା ଦିଏ।',
     allFreeForNow: 'ମାଗଣା ପ୍ଲାନ। AI ଅଧ୍ୟୟନ ସହାୟକ Premium ର ଅଂଶ; ଅନ୍ୟ ସୀମା ଶୀଘ୍ର ଆରମ୍ଭ ହେବ।',
     feature: 'ସୁବିଧା',
@@ -334,7 +334,7 @@ export default {
     sub: 'କଣ ରଖାଯାଏ, କିଏ ଦେଖିପାରେ ଓ ଏହାକୁ କିପରି ହଟାଇବେ',
     yours: {
       title: 'ଆପଣଙ୍କ ପଢାର ଡାଟା',
-      text: 'ଆପଣଙ୍କ ଟାସ୍କ, ପରୀକ୍ଷା, କ୍ଲାସ, ଛୁଟି, ଫୋକସ ସେସନ, ଗ୍ରେଡ, ଉପସ୍ଥିତି, ଫ୍ଲାସକାର୍ଡ, ଲକ୍ଷ୍ୟ ଓ ସେଟିଂସ, ଆପଣଙ୍କ ନାମ ଓ ସ୍କୁଲ, ଏବଂ ଆପଣ ଯୋଡିଥିବା ଫଟୋ। ଏଗୁଡିକ Studyly ର କ୍ଲାଉଡ ଡାଟାବେସ (Supabase) ରେ ରଖାଯାଏ ଯାହାଦ୍ୱାରା ଆପଣଙ୍କ ଅନ୍ୟ ଡିଭାଇସରେ ସିଙ୍କ ହୁଏ। କେବଳ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଏଗୁଡିକ ପଢିପାରେ।',
+      text: 'ଆପଣଙ୍କ ଟାସ୍କ, ପରୀକ୍ଷା, କ୍ଲାସ, ଛୁଟି, ଫୋକସ ସେସନ, ଗ୍ରେଡ, ଉପସ୍ଥିତି, ଫ୍ଲାସକାର୍ଡ, ଲକ୍ଷ୍ୟ ଓ ସେଟିଂସ, ଆପଣଙ୍କ ନାମ ଓ ସ୍କୁଲ, ଏବଂ ଆପଣ ଯୋଡିଥିବା ଫଟୋ। ଏଗୁଡିକ ClassNest ର କ୍ଲାଉଡ ଡାଟାବେସ (Supabase) ରେ ରଖାଯାଏ ଯାହାଦ୍ୱାରା ଆପଣଙ୍କ ଅନ୍ୟ ଡିଭାଇସରେ ସିଙ୍କ ହୁଏ। କେବଳ ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ଏଗୁଡିକ ପଢିପାରେ।',
     },
     device: {
       title: 'ଏହି ଡିଭାଇସରେ',
@@ -346,7 +346,7 @@ export default {
     },
     ai: {
       title: 'AI ସହାୟକ',
-      text: 'କେବଳ ଆପଣ ପଚାରିଲେ: ଆପଣ ପେଷ୍ଟ କରିଥିବା ନୋଟ୍ସ, କିମ୍ବା “କଣ ପଢିବି” ପାଇଁ ଆପଣଙ୍କ ଟାସ୍କ ନାମ, ତାରିଖ ଓ ଫୋକସ ସମୟର ଛୋଟ ତାଲିକା, Studyly ର ସର୍ଭର ଦେଇ Claude (Anthropic ର AI) ପାଖକୁ ଯାଏ। ଉତ୍ତର ରଖାଯାଏ ନାହିଁ; ସର୍ଭର କେବଳ ଆଜି ଆପଣ କେତେ ଥର ପଚାରିଲେ ଗଣେ।',
+      text: 'କେବଳ ଆପଣ ପଚାରିଲେ: ଆପଣ ପେଷ୍ଟ କରିଥିବା ନୋଟ୍ସ, କିମ୍ବା “କଣ ପଢିବି” ପାଇଁ ଆପଣଙ୍କ ଟାସ୍କ ନାମ, ତାରିଖ ଓ ଫୋକସ ସମୟର ଛୋଟ ତାଲିକା, ClassNest ର ସର୍ଭର ଦେଇ Claude (Anthropic ର AI) ପାଖକୁ ଯାଏ। ଉତ୍ତର ରଖାଯାଏ ନାହିଁ; ସର୍ଭର କେବଳ ଆଜି ଆପଣ କେତେ ଥର ପଚାରିଲେ ଗଣେ।',
     },
     errors: {
       title: 'ତ୍ରୁଟି ରିପୋର୍ଟ',
@@ -382,10 +382,10 @@ export default {
   // Installing the web app (install.js, Settings → About)
   install: {
     row: 'ଆପ ଇନଷ୍ଟଲ କରନ୍ତୁ',
-    sub: 'Studyly କୁ ହୋମ ସ୍କ୍ରିନ କିମ୍ବା ଡେସ୍କଟପରୁ, ନିଜ ୱିଣ୍ଡୋରେ ଖୋଲନ୍ତୁ',
-    iosSub: 'Studyly କୁ ହୋମ ସ୍କ୍ରିନରେ ଯୋଡନ୍ତୁ',
+    sub: 'ClassNest କୁ ହୋମ ସ୍କ୍ରିନ କିମ୍ବା ଡେସ୍କଟପରୁ, ନିଜ ୱିଣ୍ଡୋରେ ଖୋଲନ୍ତୁ',
+    iosSub: 'ClassNest କୁ ହୋମ ସ୍କ୍ରିନରେ ଯୋଡନ୍ତୁ',
     iosHow: 'Safari ରେ ସେୟାର ବଟନ ଦବାନ୍ତୁ, ତାପରେ “Add to Home Screen”।',
-    done: 'ଇନଷ୍ଟଲ ହେଲା: Studyly କୁ ହୋମ ସ୍କ୍ରିନ କିମ୍ବା ଡେସ୍କଟପରୁ ଖୋଲନ୍ତୁ',
+    done: 'ଇନଷ୍ଟଲ ହେଲା: ClassNest କୁ ହୋମ ସ୍କ୍ରିନ କିମ୍ବା ଡେସ୍କଟପରୁ ଖୋଲନ୍ତୁ',
   },
   // Quick add on the dashboard (quickAdd.js): the w* lists are the words it understands, | between them, ; between weekdays (Sunday first)
   quickAdd: {
@@ -402,7 +402,7 @@ export default {
       listening: 'ଶୁଣୁଛି… ଟାସ୍କ କୁହନ୍ତୁ',
       check: 'ଯାଞ୍ଚ କରନ୍ତୁ, ତାପରେ ଯୋଡିବାକୁ + ଦବାନ୍ତୁ।',
       denied: 'ମାଇକ୍ରୋଫୋନର ଅନୁମତି ନାହିଁ। କହି ଟାସ୍କ ଯୋଡିବାକୁ ବ୍ରାଉଜରର ସାଇଟ ସେଟିଂସରେ ଅନୁମତି ଦିଅନ୍ତୁ।',
-      deniedApp: 'ମାଇକ୍ରୋଫୋନର ଅନୁମତି ନାହିଁ। କହି ଟାସ୍କ ଯୋଡିବାକୁ ଫୋନ ସେଟିଂସରେ Studyly କୁ ଅନୁମତି ଦିଅନ୍ତୁ।',
+      deniedApp: 'ମାଇକ୍ରୋଫୋନର ଅନୁମତି ନାହିଁ। କହି ଟାସ୍କ ଯୋଡିବାକୁ ଫୋନ ସେଟିଂସରେ ClassNest କୁ ଅନୁମତି ଦିଅନ୍ତୁ।',
       nothing: 'କିଛି ଶୁଣାଗଲା ନାହିଁ। ମାଇକ ଦବାଇ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
       failed: 'ଏବେ କଣ୍ଠସ୍ୱର ଇନପୁଟ କାମ କରୁନାହିଁ। ଟାସ୍କ ଟାଇପ କରନ୍ତୁ।',
     },
@@ -459,7 +459,7 @@ export default {
     cardsReview: { one: '1ଟି କାର୍ଡ ତିଆରି ହେଲା। ଦରକାର ନଥିଲେ ଟିକ୍ ହଟାନ୍ତୁ।', other: '{count}ଟି କାର୍ଡ ତିଆରି ହେଲା। ଦରକାର ନଥିବାର ଟିକ୍ ହଟାନ୍ତୁ।' },
     startOver: 'ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ',
     score: '{count}ରୁ {right}ଟି ଠିକ୍',
-    privacy: 'ଆପଣଙ୍କ ନୋଟ୍ (କିମ୍ବା “କ’ଣ ପଢ଼ିବେ” ପାଇଁ ଆପଣଙ୍କ କାମ, ପରୀକ୍ଷା ଓ ଫୋକସ୍ ସମୟର ଛୋଟ ତାଲିକା) କେବଳ ଆପଣ ପଚାରିଲେ, Studylyର ସର୍ଭର୍ ଦେଇ Anthropicର AI, Claudeକୁ ପଠାଯାଏ। ଉତ୍ତର ଯାଞ୍ଚ କରନ୍ତୁ: AI ଭୁଲ କରିପାରେ।',
+    privacy: 'ଆପଣଙ୍କ ନୋଟ୍ (କିମ୍ବା “କ’ଣ ପଢ଼ିବେ” ପାଇଁ ଆପଣଙ୍କ କାମ, ପରୀକ୍ଷା ଓ ଫୋକସ୍ ସମୟର ଛୋଟ ତାଲିକା) କେବଳ ଆପଣ ପଚାରିଲେ, ClassNestର ସର୍ଭର୍ ଦେଇ Anthropicର AI, Claudeକୁ ପଠାଯାଏ। ଉତ୍ତର ଯାଞ୍ଚ କରନ୍ତୁ: AI ଭୁଲ କରିପାରେ।',
     openCards: 'AI ସହ ତିଆରି',
     dashTitle: 'ବର୍ତ୍ତମାନ ମୁଁ କ’ଣ ପଢ଼ିବି?',
     dashSub: 'ପରବର୍ତ୍ତୀ ସେସନ୍ ପାଇଁ AI ସହାୟକଙ୍କୁ ପଚାରନ୍ତୁ',
@@ -637,7 +637,7 @@ export default {
     copy: 'ଲିଙ୍କ୍ କପି କରନ୍ତୁ',
     copied: 'କପି ହେଲା',
     send: 'ସେୟାର କରନ୍ତୁ…',
-    shareMessage: 'Studyly ରେ "{name}"ରେ ଯୋଗ ଦିଅନ୍ତୁ: {link}',
+    shareMessage: 'ClassNest ରେ "{name}"ରେ ଯୋଗ ଦିଅନ୍ତୁ: {link}',
     nameLabel: 'ଗ୍ରୁପ୍ ନାମ',
     namePlaceholder: 'ଯେପରି ପଦାର୍ଥ ବିଜ୍ଞାନ ଷ୍ଟଡି ଗ୍ରୁପ୍',
     includeLabel: 'କ’ଣ ସେୟାର କରିବେ',
@@ -673,7 +673,7 @@ export default {
   },
   // Calendar files (.ics): Settings → Data
   ics: {
-    calendarName: 'ଷ୍ଟଡି ପ୍ଲାନର',
+    calendarName: 'ClassNest',
     export: 'କ୍ୟାଲେଣ୍ଡର ରପ୍ତାନି କରନ୍ତୁ (.ics)',
     exportSub: 'Google, Apple କିମ୍ବା Outlook କ୍ୟାଲେଣ୍ଡର ପାଇଁ କ୍ଲାସ୍, ପରୀକ୍ଷା ଓ ଛୁଟି',
     saved: 'କ୍ୟାଲେଣ୍ଡର ଫାଇଲ୍ ସେଭ୍ ହେଲା',
@@ -722,7 +722,7 @@ export default {
     errors: {
       tooLarge: 'ଏହି ବ୍ୟାକଅପ୍ ଫେରାଇବା ପାଇଁ ବହୁତ ବଡ଼।',
       notJson: 'ଏହା ସଠିକ୍ ବ୍ୟାକଅପ୍ ଲେଖା ନୁହେଁ। ଫାଇଲର ପୂରା ବିଷୟବସ୍ତୁ ପେଷ୍ଟ କରନ୍ତୁ।',
-      notOurs: 'ଏହା ଏକ Studyly ବ୍ୟାକଅପ୍ ପରି ଲାଗୁନାହିଁ।',
+      notOurs: 'ଏହା ଏକ ClassNest ବ୍ୟାକଅପ୍ ପରି ଲାଗୁନାହିଁ।',
       tooNew: 'ଏହି ବ୍ୟାକଅପ୍ ଆପର ଏକ ନୂଆ ସଂସ୍କରଣରେ ତିଆରି। ଆପ୍ ଅପଡେଟ୍ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
       missingList: 'ବ୍ୟାକଅପରେ ଏହାର {list} ତାଲିକା ନାହିଁ।',
     },
@@ -746,7 +746,7 @@ export default {
     myReportsCount: { one: '1ଟି ରିପୋର୍ଟ', other: '{count}ଟି ରିପୋର୍ଟ' },
     myReportsOpen: { one: '1ଟି ଖୋଲା', other: '{count}ଟି ଖୋଲା' },
     myReportsAllResolved: 'ସବୁ ସମାଧାନ ହୋଇଛି',
-    myReportsHelp: 'ଖୋଲା ମାନେ ଏହାକୁ ଏପର୍ଯ୍ୟନ୍ତ ଦେଖାଯାଇନାହିଁ। ସମାଧାନ ମାନେ ଆପଣଙ୍କ ଶିକ୍ଷକ କିମ୍ବା Studyly ଦଳ ଏହାର ବ୍ୟବସ୍ଥା କରିଛନ୍ତି।',
+    myReportsHelp: 'ଖୋଲା ମାନେ ଏହାକୁ ଏପର୍ଯ୍ୟନ୍ତ ଦେଖାଯାଇନାହିଁ। ସମାଧାନ ମାନେ ଆପଣଙ୍କ ଶିକ୍ଷକ କିମ୍ବା ClassNest ଦଳ ଏହାର ବ୍ୟବସ୍ଥା କରିଛନ୍ତି।',
     noMyReports: 'ଆପଣ ଏପର୍ଯ୍ୟନ୍ତ କିଛି ରିପୋର୍ଟ କରିନାହାନ୍ତି।',
     myReportOpenNote: 'ଦେଖାଯିବା ଅପେକ୍ଷାରେ',
     myReportDoneNote: '{when} ସମାଧାନ ହୋଇଛି',
@@ -774,7 +774,7 @@ export default {
     addMaterialSub: 'ଏକ ଫାଇଲ୍, ଲିଙ୍କ କିମ୍ବା ନୋଟ୍',
     askedOn: '{when} ଅନୁରୋଧ କରିଛନ୍ତି',
     joinedOn: '{when} ଯୋଗ ଦେଇଛନ୍ତି',
-    needsCloud: 'କ୍ଲାସରୁମ୍ ପାଇଁ ଇଣ୍ଟରନେଟ୍ ଓ Studyly ଆକାଉଣ୍ଟ ଦରକାର।',
+    needsCloud: 'କ୍ଲାସରୁମ୍ ପାଇଁ ଇଣ୍ଟରନେଟ୍ ଓ ClassNest ଆକାଉଣ୍ଟ ଦରକାର।',
     rowTeaching: { one: '1ଟି କ୍ଲାସରୁମ୍ ପଢ଼ାଉଛନ୍ତି', other: '{count}ଟି କ୍ଲାସରୁମ୍ ପଢ଼ାଉଛନ୍ତି' },
     rowJoined: { one: '1ଟି କ୍ଲାସରୁମ୍‌ରେ ଯୋଗଦେଇଛନ୍ତି', other: '{count}ଟି କ୍ଲାସରୁମ୍‌ରେ ଯୋଗଦେଇଛନ୍ତି' },
     rowRequested: { one: '1ଟି ଅନୁରୋଧ ଅପେକ୍ଷାରେ', other: '{count}ଟି ଅନୁରୋଧ ଅପେକ୍ଷାରେ' },
@@ -790,14 +790,14 @@ export default {
     resolveA11y: '{title} ବିଷୟରେ ରିପୋର୍ଟକୁ ସମାଧାନ କରନ୍ତୁ',
     resolved: 'ସମାଧାନ ହୋଇଛି',
     deleteMaterial: 'ସାମଗ୍ରୀ ହଟାନ୍ତୁ',
-    reportHelpMaterial: 'ଆପଣ କ’ଣ ରିପୋର୍ଟ କଲେ ଶିକ୍ଷକ ଦେଖିବେ, କିନ୍ତୁ ଆପଣଙ୍କ ନାମ ନୁହେଁ। Studyly ଦଳ ମଧ୍ୟ ଏହା ଦେଖିବେ।',
-    reportHelpClassroom: 'ଏହି ରିପୋର୍ଟ କେବଳ Studyly ଦଳ ଦେଖିବେ, ଶିକ୍ଷକ ନୁହେଁ।',
+    reportHelpMaterial: 'ଆପଣ କ’ଣ ରିପୋର୍ଟ କଲେ ଶିକ୍ଷକ ଦେଖିବେ, କିନ୍ତୁ ଆପଣଙ୍କ ନାମ ନୁହେଁ। ClassNest ଦଳ ମଧ୍ୟ ଏହା ଦେଖିବେ।',
+    reportHelpClassroom: 'ଏହି ରିପୋର୍ଟ କେବଳ ClassNest ଦଳ ଦେଖିବେ, ଶିକ୍ଷକ ନୁହେଁ।',
     admin: {
       inClassroom: '{name}ରେ',
       teacher: 'ଶିକ୍ଷକ: {who}',
       reportedBy: 'ରିପୋର୍ଟ କରିଛନ୍ତି: {who}',
       title: 'ଦେଖିବାକୁ ଥିବା ରିପୋର୍ଟ',
-      sub: 'ସମସ୍ତ କ୍ଲାସରୁମ୍ ରିପୋର୍ଟ (କେବଳ Studyly ଆଡମିନ୍)',
+      sub: 'ସମସ୍ତ କ୍ଲାସରୁମ୍ ରିପୋର୍ଟ (କେବଳ ClassNest ଆଡମିନ୍)',
       open: { one: '1ଟି ଖୋଲା ରିପୋର୍ଟ', other: '{count}ଟି ଖୋଲା ରିପୋର୍ଟ' },
       none: 'କିଛି ବାକି ନାହିଁ',
       openTab: 'ଖୋଲା',
@@ -844,7 +844,7 @@ export default {
     codeA11y: 'କ୍ଲାସରୁମ୍ କୋଡ୍ {code}',
     codeHelp: 'ଏହି କୋଡ୍ ଆପଣଙ୍କ ଛାତ୍ରଛାତ୍ରୀଙ୍କୁ ଦିଅନ୍ତୁ। ଆପଣ ପ୍ରତ୍ୟେକଙ୍କୁ ଛାତ୍ରଛାତ୍ରୀ ଅଧୀନରେ ଅନୁମୋଦନ କରନ୍ତି।',
     shareCode: 'ସେୟାର କରନ୍ତୁ',
-    shareMessage: 'Studyly ରେ ମୋ କ୍ଲାସରୁମ୍ "{name}"ରେ ଯୋଗ ଦିଅନ୍ତୁ ({teacher})। ମେନୁ → କ୍ଲାସରୁମ୍ → କୋଡ୍ ଦ୍ୱାରା ଯୋଗ ଦିଅନ୍ତୁ ଖୋଲି {code} ଦିଅନ୍ତୁ।',
+    shareMessage: 'ClassNest ରେ ମୋ କ୍ଲାସରୁମ୍ "{name}"ରେ ଯୋଗ ଦିଅନ୍ତୁ ({teacher})। ମେନୁ → କ୍ଲାସରୁମ୍ → କୋଡ୍ ଦ୍ୱାରା ଯୋଗ ଦିଅନ୍ତୁ ଖୋଲି {code} ଦିଅନ୍ତୁ।',
     materialsTab: 'ସାମଗ୍ରୀ',
     studentsTab: 'ଛାତ୍ରଛାତ୍ରୀ',
     studentsTabWaiting: 'ଛାତ୍ରଛାତ୍ରୀ ({count} ଅପେକ୍ଷାରେ)',
@@ -877,7 +877,7 @@ export default {
     reportTitle: 'କ’ଣ ଭୁଲ ଅଛି?',
     reportPlaceholder: 'ଯେପରି: ଛାତ୍ରଛାତ୍ରୀଙ୍କ ପାଇଁ ଉପଯୁକ୍ତ ନୁହେଁ, ମୋ ଶିକ୍ଷକ ନୁହନ୍ତି, ସ୍ପାମ୍',
     reportSend: 'ରିପୋର୍ଟ ପଠାନ୍ତୁ',
-    reportSent: 'ଧନ୍ୟବାଦ। Studyly ଟିମ୍ ଏହା ଦେଖିବ।',
+    reportSent: 'ଧନ୍ୟବାଦ। ClassNest ଟିମ୍ ଏହା ଦେଖିବ।',
     add: {
       change: 'ବଦଳାଇବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ',
       file: 'ଫାଇଲ୍',

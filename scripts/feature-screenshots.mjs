@@ -262,7 +262,7 @@ const nav = (page, label) =>
   await shot(page, '47-reading.png', 'Text size and the easier-to-read font', () => page.getByText('Text size', { exact: true }).first().scrollIntoViewIfNeeded());
   await shot(page, '48-privacy.png', 'Privacy & data', () => page.getByText('Privacy & data', { exact: true }).first().click());
   await closeSheets(page);
-  await shot(page, '49-premium.png', 'Study Planner Premium', () => page.getByText('Study Planner Premium', { exact: true }).first().click());
+  await shot(page, '49-premium.png', 'ClassNest Premium', () => page.getByText('ClassNest Premium', { exact: true }).first().click());
   await closeSheets(page);
   await shot(page, '27-profile.png', 'Profile', () => page.getByText('View profile', { exact: true }).first().click());
   await shot(page, '28-shortcuts.png', 'Keyboard shortcuts', async () => {

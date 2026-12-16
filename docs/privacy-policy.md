@@ -1,8 +1,8 @@
-# Studyly privacy policy
+# ClassNest privacy policy
 
 *Last updated: 10 November 2026*
 
-Studyly helps students plan and track their studies: tasks, exams, classes, focus sessions and progress. This
+ClassNest helps students plan and track their studies: tasks, exams, classes, focus sessions and progress. This
 policy explains what the app keeps, why, who can see it, how long it's kept, and how to remove it. The same points
 are in the app under **Settings → Privacy & data**.
 
@@ -36,19 +36,19 @@ accounts can't change it.
 - **Classrooms.** When you ask to join a classroom, its teacher sees your name (never your email, tasks or grades)
   and decides whether to approve you. Students in a classroom never see each other. A teacher's name and the
   materials they share are seen only by the students they approved. If you report a material, its teacher sees the
-  report but not your name; a report about a whole classroom goes only to the Studyly team, which sees who sent
+  report but not your name; a report about a whole classroom goes only to the ClassNest team, which sees who sent
   every report.
 - **Progress reports** go only to the person you send them to, by the app you choose to share with.
 - **The AI helper**, only when you use it. See below.
 
 ## The AI helper
 
-The AI helper uses Claude, an AI made by Anthropic. Only when you ask it, Studyly's server sends Anthropic:
+The AI helper uses Claude, an AI made by Anthropic. Only when you ask it, ClassNest's server sends Anthropic:
 - the notes you paste, for flashcards or a quiz;
 - or, for "What should I study now?", a short summary: task titles, due dates, exam dates, grades, attendance and focus
   times.
 
-Your notes in tasks, your photos and your account details are never sent. The answer isn't stored on Studyly's
+Your notes in tasks, your photos and your account details are never sent. The answer isn't stored on ClassNest's
 server, which keeps only how many times you asked that day. Anthropic handles what it receives under its own
 [privacy policy](https://www.anthropic.com/legal/privacy).
 
@@ -113,7 +113,7 @@ deleted. The options above cover those. You can also contact us.
 
 ## Children
 
-Studyly is a study tool for students. At sign-up everyone chooses their age group. Anyone under 18 must
+ClassNest is a study tool for students. At sign-up everyone chooses their age group. Anyone under 18 must
 confirm that a parent or guardian knows about it and agrees, and everyone agrees to the terms of use and this
 policy. The account keeps that choice, with the date and the version of the terms agreed to. A parent or guardian
 can ask for a child's account and data to be deleted using the contact below.

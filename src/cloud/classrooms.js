@@ -131,7 +131,7 @@ export const reportClassroom = async ({ classroomId, materialId, reason }) =>
 // The teacher's: reports about this classroom's materials, without who sent them
 export const listReports = async (classroomId) => must(await supabase.rpc('classroom_reports_for', { cid: classroomId })) || [];
 export const resolveReport = async (id) => must(await supabase.rpc('resolve_classroom_report', { rid: id }));
-// Studyly admins (app_config.report_admins): every report, with the reporter
+// ClassNest admins (app_config.report_admins): every report, with the reporter
 export async function isReportAdmin() {
   try {
     return !!must(await supabase.rpc('is_report_admin'));

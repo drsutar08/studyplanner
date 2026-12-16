@@ -1,4 +1,4 @@
-// Studyly: the welcome email, sent once to each new account through Gmail (SMTP).
+// ClassNest: the welcome email, sent once to each new account through Gmail (SMTP).
 //
 // Called by the database (supabase/migrations/20261102000000_welcome_email.sql) with { user_id } when an
 // account is ready: on sign-up, or once the email is confirmed when "Confirm email" is on. The function looks
@@ -28,9 +28,9 @@ type Copy = {
 
 export const COPY: Record<Lang, Copy> = {
   en: {
-    subject: (name) => `Welcome to Studyly, ${name}!`,
+    subject: (name) => `Welcome to ClassNest, ${name}!`,
     greeting: (name) => `Hi ${name},`,
-    intro: 'Welcome aboard! Your Studyly account is ready. Open the Studyly app on your phone and sign in. Here’s how to get going in a few minutes:',
+    intro: 'Welcome aboard! Your ClassNest account is ready. Open the ClassNest app on your phone and sign in. Here’s how to get going in a few minutes:',
     stepsTitle: 'Get started',
     steps: [
       ['Add your timetable', 'Calendar → Add class (or import your school’s .ics calendar). Classes then show up every day.'],
@@ -42,13 +42,13 @@ export const COPY: Record<Lang, Copy> = {
       'Everything syncs: sign in on your phone and your laptop and it’s all there.',
       'Studying with friends? Share your timetable as a study group link, or join theirs.',
     ],
-    signoff: 'Happy studying!\nThe Studyly team',
-    footer: (email) => `You’re receiving this because a Studyly account was created with ${email}. If that wasn’t you, you can ignore this email.`,
+    signoff: 'Happy studying!\nThe ClassNest team',
+    footer: (email) => `You’re receiving this because a ClassNest account was created with ${email}. If that wasn’t you, you can ignore this email.`,
   },
   hi: {
-    subject: (name) => `Studyly में आपका स्वागत है, ${name}!`,
+    subject: (name) => `ClassNest में आपका स्वागत है, ${name}!`,
     greeting: (name) => `नमस्ते ${name},`,
-    intro: 'स्वागत है! आपका Studyly अकाउंट तैयार है। कुछ ही मिनटों में शुरू करने का तरीका:',
+    intro: 'स्वागत है! आपका ClassNest अकाउंट तैयार है। कुछ ही मिनटों में शुरू करने का तरीका:',
     stepsTitle: 'शुरू करें',
     steps: [
       ['अपनी समय-सारणी जोड़ें', 'कैलेंडर → कक्षा जोड़ें (या अपने स्कूल का .ics कैलेंडर आयात करें)। फिर कक्षाएँ हर दिन दिखेंगी।'],
@@ -57,13 +57,13 @@ export const COPY: Record<Lang, Copy> = {
     ],
     extrasTitle: 'जानने योग्य',
     extras: ['सब कुछ सिंक होता है: फ़ोन और लैपटॉप पर साइन इन करें, सब वहीं मिलेगा।', 'दोस्तों के साथ पढ़ाई? अपनी समय-सारणी स्टडी ग्रुप लिंक से साझा करें, या उनके ग्रुप से जुड़ें।'],
-    signoff: 'शुभ अध्ययन!\nStudyly टीम',
-    footer: (email) => `आपको यह ईमेल इसलिए मिला क्योंकि ${email} से Studyly अकाउंट बनाया गया। अगर यह आपने नहीं किया, तो इस ईमेल को अनदेखा करें।`,
+    signoff: 'शुभ अध्ययन!\nClassNest टीम',
+    footer: (email) => `आपको यह ईमेल इसलिए मिला क्योंकि ${email} से ClassNest अकाउंट बनाया गया। अगर यह आपने नहीं किया, तो इस ईमेल को अनदेखा करें।`,
   },
   or: {
-    subject: (name) => `Studyly କୁ ସ୍ୱାଗତ, ${name}!`,
+    subject: (name) => `ClassNest କୁ ସ୍ୱାଗତ, ${name}!`,
     greeting: (name) => `ନମସ୍କାର ${name},`,
-    intro: 'ସ୍ୱାଗତ! ଆପଣଙ୍କ Studyly ଆକାଉଣ୍ଟ ପ୍ରସ୍ତୁତ। କିଛି ମିନିଟରେ ଆରମ୍ଭ କରିବାର ଉପାୟ:',
+    intro: 'ସ୍ୱାଗତ! ଆପଣଙ୍କ ClassNest ଆକାଉଣ୍ଟ ପ୍ରସ୍ତୁତ। କିଛି ମିନିଟରେ ଆରମ୍ଭ କରିବାର ଉପାୟ:',
     stepsTitle: 'ଆରମ୍ଭ କରନ୍ତୁ',
     steps: [
       ['ଆପଣଙ୍କ ସମୟସାରଣୀ ଯୋଡନ୍ତୁ', 'କ୍ୟାଲେଣ୍ଡର → କ୍ଲାସ୍ ଯୋଡନ୍ତୁ (କିମ୍ବା ସ୍କୁଲର .ics କ୍ୟାଲେଣ୍ଡର ଆମଦାନି କରନ୍ତୁ)। ତା’ପରେ କ୍ଲାସ୍ ପ୍ରତିଦିନ ଦେଖାଯିବ।'],
@@ -72,13 +72,13 @@ export const COPY: Record<Lang, Copy> = {
     ],
     extrasTitle: 'ଜାଣିବା ଦରକାର',
     extras: ['ସବୁକିଛି ସିଙ୍କ୍ ହୁଏ: ଫୋନ୍ ଓ ଲାପଟପରେ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ, ସବୁ ସେଠାରେ ମିଳିବ।', 'ବନ୍ଧୁଙ୍କ ସହ ପଢୁଛନ୍ତି? ଆପଣଙ୍କ ସମୟସାରଣୀ ଷ୍ଟଡି ଗ୍ରୁପ୍ ଲିଙ୍କ୍ ଭାବେ ସେୟାର କରନ୍ତୁ, କିମ୍ବା ସେମାନଙ୍କ ଗ୍ରୁପ୍‌ରେ ଯୋଗ ଦିଅନ୍ତୁ।'],
-    signoff: 'ଶୁଭ ଅଧ୍ୟୟନ!\nStudyly ଟିମ୍',
-    footer: (email) => `${email} ସହ Studyly ଆକାଉଣ୍ଟ ତିଆରି ହୋଇଥିବାରୁ ଆପଣ ଏହି ଇମେଲ୍ ପାଇଛନ୍ତି। ଯଦି ଏହା ଆପଣ କରିନାହାଁନ୍ତି, ଏହି ଇମେଲ୍‌କୁ ଅଣଦେଖା କରନ୍ତୁ।`,
+    signoff: 'ଶୁଭ ଅଧ୍ୟୟନ!\nClassNest ଟିମ୍',
+    footer: (email) => `${email} ସହ ClassNest ଆକାଉଣ୍ଟ ତିଆରି ହୋଇଥିବାରୁ ଆପଣ ଏହି ଇମେଲ୍ ପାଇଛନ୍ତି। ଯଦି ଏହା ଆପଣ କରିନାହାଁନ୍ତି, ଏହି ଇମେଲ୍‌କୁ ଅଣଦେଖା କରନ୍ତୁ।`,
   },
   es: {
-    subject: (name) => `¡Bienvenido a Studyly, ${name}!`,
+    subject: (name) => `¡Bienvenido a ClassNest, ${name}!`,
     greeting: (name) => `Hola, ${name}:`,
-    intro: '¡Te damos la bienvenida! Tu cuenta de Studyly está lista. Así empiezas en unos minutos:',
+    intro: '¡Te damos la bienvenida! Tu cuenta de ClassNest está lista. Así empiezas en unos minutos:',
     stepsTitle: 'Primeros pasos',
     steps: [
       ['Añade tu horario', 'Calendario → Añadir clase (o importa el calendario .ics de tu centro). Las clases aparecerán cada día.'],
@@ -87,8 +87,8 @@ export const COPY: Record<Lang, Copy> = {
     ],
     extrasTitle: 'Bueno saberlo',
     extras: ['Todo se sincroniza: inicia sesión en el móvil y en el portátil y lo tendrás todo.', '¿Estudias con amigos? Comparte tu horario con un enlace de grupo de estudio o únete al suyo.'],
-    signoff: '¡Feliz estudio!\nEl equipo de Studyly',
-    footer: (email) => `Recibes este correo porque se creó una cuenta de Studyly con ${email}. Si no fuiste tú, puedes ignorarlo.`,
+    signoff: '¡Feliz estudio!\nEl equipo de ClassNest',
+    footer: (email) => `Recibes este correo porque se creó una cuenta de ClassNest con ${email}. Si no fuiste tú, puedes ignorarlo.`,
   },
 };
 
@@ -115,7 +115,7 @@ export function welcomeEmail({ name, email, lang }: { name: string; email: strin
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF0F8;padding:24px 12px"><tr><td align="center">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;border-radius:20px;overflow:hidden">
       <tr><td style="background:#2A3A9E;background-image:linear-gradient(135deg,#151B33,#2A3A9E 55%,#7A5CFA);padding:28px 28px 26px 28px">
-        <div style="font:800 13px/18px Arial,sans-serif;letter-spacing:1px;color:#C9D0FF;text-transform:uppercase">Studyly</div>
+        <div style="font:800 13px/18px Arial,sans-serif;letter-spacing:1px;color:#C9D0FF;text-transform:uppercase">ClassNest</div>
         <div style="font:800 26px/32px Arial,sans-serif;color:#FFFFFF;margin-top:8px">${esc(c.subject(name))}</div>
       </td></tr>
       <tr><td style="padding:26px 28px 8px 28px;font:15px/23px Arial,sans-serif;color:#1C2240">
@@ -184,7 +184,7 @@ if (typeof Deno !== 'undefined' && Deno.serve) {
     // Gmail on port 465 (Edge Functions can't use port 587)
     const smtp = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: from, pass } });
     try {
-      await smtp.sendMail({ from: `Studyly <${from}>`, to: user.email, subject: mail.subject, text: mail.text, html: mail.html });
+      await smtp.sendMail({ from: `ClassNest <${from}>`, to: user.email, subject: mail.subject, text: mail.text, html: mail.html });
     } catch (e) {
       return json(502, { error: `sending failed: ${(e as Error).message}` });
     }

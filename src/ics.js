@@ -39,7 +39,7 @@ const fold = (line) => {
 // data: { classes, exams, vacations, subjects, term, rotation }. Class and activity sessions are written one by
 // one from fromKey to the end of their date range or term (at most \`days\` ahead), so breaks and Day A / Day B
 // rotation come out exactly as in the app. Returns the file text.
-export const buildIcs = ({ classes = [], exams = [], vacations = [], subjects = [], term = null, rotation = null }, { fromKey, days = 180, stamp = '20260101T000000Z', name = 'StudyPlanner' } = {}) => {
+export const buildIcs = ({ classes = [], exams = [], vacations = [], subjects = [], term = null, rotation = null }, { fromKey, days = 180, stamp = '20260101T000000Z', name = 'ClassNest' } = {}) => {
   const subjectName = Object.fromEntries(subjects.map((s) => [s.id, s.name]));
   const until = plusDays(fromKey, days);
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//StudyPlanner//Study planner//EN', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${esc(name)}`];

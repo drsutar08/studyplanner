@@ -8,6 +8,7 @@ import {
   Platform,
   Animated,
   useWindowDimensions,
+  Image,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -27,9 +28,9 @@ function Brand({ left = false }) {
   return (
     <View style={[styles.brand, left && { justifyContent: 'flex-start' }]}>
       <View style={styles.logo}>
-        <Ionicons name="school" size={22} color="#fff" />
+        <Image source={require('../../assets/logo-mark.png')} style={{ width: 34, height: 34 }} accessibilityIgnoresInvertColors />
       </View>
-      <Text style={styles.brandName}>Studyly</Text>
+      <Text style={styles.brandName}>ClassNest</Text>
     </View>
   );
 }

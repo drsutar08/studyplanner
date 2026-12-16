@@ -1,6 +1,6 @@
 {
-  "name": "Studyly",
-  "short_name": "Studyly",
+  "name": "ClassNest",
+  "short_name": "ClassNest",
   "description": "Plan tasks, exams and classes, focus with a timer and see your progress.",
   "start_url": "/",
   "scope": "/",

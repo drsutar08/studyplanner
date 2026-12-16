@@ -66,7 +66,7 @@ export default {
     inDays: { one: '1 दिन में', other: '{count} दिन में' },
     none: 'अभी दिखाने को कुछ नहीं।',
     cardsLine: '{count} में से {learnt} फ़्लैशकार्ड याद हुए।',
-    made: '{date} को Studyly से बनाया गया।',
+    made: '{date} को ClassNest से बनाया गया।',
     textTitle: '{name} की प्रगति रिपोर्ट, {from} – {to}',
     textFocus: '• फ़ोकस: {days} दिनों में {time}, {streak} दिन की लय',
     textTasks: '• टास्क: {done} पूरे, {overdue} बकाया',

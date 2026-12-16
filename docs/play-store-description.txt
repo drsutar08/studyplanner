@@ -1,4 +1,4 @@
-Studyly is the study planner that keeps your classes, homework, exams and revision in one place, so you always know what to do next.
+ClassNest is the study planner that keeps your classes, homework, exams and revision in one place, so you always know what to do next.
 
 PLAN YOUR WEEK
 • Tasks with due dates, times, time estimates, priorities and subtasks
@@ -38,6 +38,6 @@ PRIVACY
 Your study data is locked to your account, and you decide what to share. No tracking tools, and your data is never sold. Students under 18 sign up with a parent or guardian's agreement.
 
 FREE AND PREMIUM
-Studyly is free to use for planning, focus, grades and flashcards, and shows ads. Premium adds the AI study helper, removes ads and gives more room for flashcards, photos and study groups. It's a subscription, billed monthly or yearly through Google Play, and you can cancel any time in Google Play.
+ClassNest is free to use for planning, focus, grades and flashcards, and shows ads. Premium adds the AI study helper, removes ads and gives more room for flashcards, photos and study groups. It's a subscription, billed monthly or yearly through Google Play, and you can cancel any time in Google Play.
 
 Questions or feedback? Email drsutar08@gmail.com

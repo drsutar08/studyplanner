@@ -134,7 +134,7 @@ export default {
     push: 'फ़ोन सूचनाएँ',
     pushSub: 'टास्क वाले दिन सुबह 9:00 बजे रिमाइंडर',
     pushUnsupported: 'मोबाइल ऐप में उपलब्ध',
-    pushBlocked: 'सूचनाएँ बंद हैं। फ़ोन की सेटिंग्स में Studyly के लिए इन्हें चालू करें, फिर दोबारा कोशिश करें।',
+    pushBlocked: 'सूचनाएँ बंद हैं। फ़ोन की सेटिंग्स में ClassNest के लिए इन्हें चालू करें, फिर दोबारा कोशिश करें।',
     dailyReminder: 'रोज़ का पढ़ाई रिमाइंडर',
     dailyReminderAt: 'हर दिन {time} बजे',
     off: 'बंद',
@@ -249,7 +249,7 @@ export default {
   },
   // Free and Premium (PremiumSheet, plans.js, the limit messages)
   premium: {
-    title: 'Studyly Premium',
+    title: 'ClassNest Premium',
     sub: 'AI सहायक, ज़्यादा जगह, कोई विज्ञापन नहीं',
     rowPremium: 'आपके पास Premium है',
     rowFree: 'फ़्री प्लान · देखें Premium में क्या है',
@@ -258,7 +258,7 @@ export default {
     free: 'फ़्री',
     premiumOn: 'Premium चालू है।',
     premiumUntil: '{date} तक Premium।',
-    giftUntil: '{date} तक Premium: Studyly को शुरू से इस्तेमाल करने के लिए धन्यवाद।',
+    giftUntil: '{date} तक Premium: ClassNest को शुरू से इस्तेमाल करने के लिए धन्यवाद।',
     freeNow: 'प्लान करने और पढ़ने के लिए ज़रूरी सब कुछ फ़्री है। Premium में AI पढ़ाई सहायक और ज़्यादा जगह है।',
     allFreeForNow: 'फ़्री प्लान। AI पढ़ाई सहायक Premium का हिस्सा है; बाकी सीमाएँ जल्द शुरू होंगी।',
     feature: 'सुविधा',
@@ -333,7 +333,7 @@ export default {
     sub: 'क्या रखा जाता है, कौन देख सकता है और इसे कैसे हटाएँ',
     yours: {
       title: 'आपका पढ़ाई का डेटा',
-      text: 'आपके टास्क, परीक्षाएँ, क्लास, छुट्टियाँ, फ़ोकस सेशन, ग्रेड, हाज़िरी, फ़्लैशकार्ड, लक्ष्य और सेटिंग्स, आपका नाम और स्कूल, और आपकी जोड़ी गई फ़ोटो। ये Studyly के क्लाउड डेटाबेस (Supabase) में रखे जाते हैं ताकि आपके दूसरे डिवाइस पर सिंक हों। इन्हें सिर्फ़ आपका अकाउंट पढ़ सकता है।',
+      text: 'आपके टास्क, परीक्षाएँ, क्लास, छुट्टियाँ, फ़ोकस सेशन, ग्रेड, हाज़िरी, फ़्लैशकार्ड, लक्ष्य और सेटिंग्स, आपका नाम और स्कूल, और आपकी जोड़ी गई फ़ोटो। ये ClassNest के क्लाउड डेटाबेस (Supabase) में रखे जाते हैं ताकि आपके दूसरे डिवाइस पर सिंक हों। इन्हें सिर्फ़ आपका अकाउंट पढ़ सकता है।',
     },
     device: {
       title: 'इस डिवाइस पर',
@@ -345,7 +345,7 @@ export default {
     },
     ai: {
       title: 'AI सहायक',
-      text: 'सिर्फ़ जब आप पूछें: आपके चिपकाए नोट्स, या “क्या पढ़ूँ” के लिए आपके टास्क के नाम, तारीखें और फ़ोकस समय की छोटी सूची, Studyly के सर्वर से होकर Claude (Anthropic का AI) तक जाती है। जवाब रखा नहीं जाता; सर्वर सिर्फ़ यह गिनता है कि आज आपने कितनी बार पूछा।',
+      text: 'सिर्फ़ जब आप पूछें: आपके चिपकाए नोट्स, या “क्या पढ़ूँ” के लिए आपके टास्क के नाम, तारीखें और फ़ोकस समय की छोटी सूची, ClassNest के सर्वर से होकर Claude (Anthropic का AI) तक जाती है। जवाब रखा नहीं जाता; सर्वर सिर्फ़ यह गिनता है कि आज आपने कितनी बार पूछा।',
     },
     errors: {
       title: 'गड़बड़ी की रिपोर्ट',
@@ -381,10 +381,10 @@ export default {
   // Installing the web app (install.js, Settings → About)
   install: {
     row: 'ऐप इंस्टॉल करें',
-    sub: 'Studyly को होम स्क्रीन या डेस्कटॉप से, उसकी अपनी विंडो में खोलें',
-    iosSub: 'Studyly को होम स्क्रीन पर जोड़ें',
+    sub: 'ClassNest को होम स्क्रीन या डेस्कटॉप से, उसकी अपनी विंडो में खोलें',
+    iosSub: 'ClassNest को होम स्क्रीन पर जोड़ें',
     iosHow: 'Safari में शेयर बटन दबाएँ, फिर “होम स्क्रीन पर जोड़ें”।',
-    done: 'इंस्टॉल हो गया: Studyly को होम स्क्रीन या डेस्कटॉप से खोलें',
+    done: 'इंस्टॉल हो गया: ClassNest को होम स्क्रीन या डेस्कटॉप से खोलें',
   },
   // Quick add on the dashboard (quickAdd.js): the w* lists are the words it understands, | between them, ; between weekdays (Sunday first)
   quickAdd: {
@@ -401,7 +401,7 @@ export default {
       listening: 'सुन रहे हैं… टास्क बोलें',
       check: 'जाँच लें, फिर जोड़ने के लिए + दबाएँ।',
       denied: 'माइक्रोफ़ोन की अनुमति नहीं है। बोलकर टास्क जोड़ने के लिए ब्राउज़र की साइट सेटिंग्स में अनुमति दें।',
-      deniedApp: 'माइक्रोफ़ोन की अनुमति नहीं है। बोलकर टास्क जोड़ने के लिए फ़ोन की सेटिंग्स में Studyly को अनुमति दें।',
+      deniedApp: 'माइक्रोफ़ोन की अनुमति नहीं है। बोलकर टास्क जोड़ने के लिए फ़ोन की सेटिंग्स में ClassNest को अनुमति दें।',
       nothing: 'कुछ सुनाई नहीं दिया। माइक दबाकर फिर कोशिश करें।',
       failed: 'अभी आवाज़ से जोड़ना काम नहीं कर रहा। टास्क टाइप करें।',
     },
@@ -458,7 +458,7 @@ export default {
     cardsReview: { one: '1 कार्ड बना। जो न चाहिए उसका टिक हटाएँ।', other: '{count} कार्ड बने। जो न चाहिए उनका टिक हटाएँ।' },
     startOver: 'फिर से शुरू करें',
     score: '{count} में से {right} सही',
-    privacy: 'आपके नोट्स (या “क्या पढ़ें” के लिए आपके टास्क, परीक्षाओं और फ़ोकस समय की छोटी सूची) सिर्फ़ आपके पूछने पर, Studyly के सर्वर के ज़रिए Anthropic के AI, Claude को भेजे जाते हैं। जवाब जाँच लें: AI से गलती हो सकती है।',
+    privacy: 'आपके नोट्स (या “क्या पढ़ें” के लिए आपके टास्क, परीक्षाओं और फ़ोकस समय की छोटी सूची) सिर्फ़ आपके पूछने पर, ClassNest के सर्वर के ज़रिए Anthropic के AI, Claude को भेजे जाते हैं। जवाब जाँच लें: AI से गलती हो सकती है।',
     openCards: 'AI से बनाएँ',
     dashTitle: 'अभी मुझे क्या पढ़ना चाहिए?',
     dashSub: 'अगले सत्र के लिए AI सहायक से पूछें',
@@ -636,7 +636,7 @@ export default {
     copy: 'लिंक कॉपी करें',
     copied: 'कॉपी हुआ',
     send: 'साझा करें…',
-    shareMessage: 'Studyly में "{name}" से जुड़ें: {link}',
+    shareMessage: 'ClassNest में "{name}" से जुड़ें: {link}',
     nameLabel: 'ग्रुप का नाम',
     namePlaceholder: 'जैसे भौतिकी स्टडी ग्रुप',
     includeLabel: 'क्या साझा करें',
@@ -672,7 +672,7 @@ export default {
   },
   // Calendar files (.ics): Settings → Data
   ics: {
-    calendarName: 'स्टडी प्लानर',
+    calendarName: 'ClassNest',
     export: 'कैलेंडर निर्यात करें (.ics)',
     exportSub: 'Google, Apple या Outlook कैलेंडर के लिए कक्षाएँ, परीक्षाएँ और छुट्टियाँ',
     saved: 'कैलेंडर फ़ाइल सहेजी गई',
@@ -719,7 +719,7 @@ export default {
     errors: {
       tooLarge: 'यह बैकअप वापस लाने के लिए बहुत बड़ा है।',
       notJson: 'यह सही बैकअप टेक्स्ट नहीं है। फ़ाइल का पूरा टेक्स्ट पेस्ट करें।',
-      notOurs: 'यह Studyly का बैकअप नहीं लगता।',
+      notOurs: 'यह ClassNest का बैकअप नहीं लगता।',
       tooNew: 'यह बैकअप ऐप के नए वर्शन से बना है। ऐप अपडेट करें और दोबारा कोशिश करें।',
       missingList: 'बैकअप में {list} की सूची नहीं है।',
     },
@@ -741,7 +741,7 @@ export default {
     myReportsCount: { one: '1 रिपोर्ट', other: '{count} रिपोर्ट' },
     myReportsOpen: { one: '1 खुली', other: '{count} खुली' },
     myReportsAllResolved: 'सभी हल हो गईं',
-    myReportsHelp: 'खुली का मतलब है कि इसे अभी देखा नहीं गया। हल हुई का मतलब है कि आपके शिक्षक या Studyly टीम ने इस पर कार्रवाई की है।',
+    myReportsHelp: 'खुली का मतलब है कि इसे अभी देखा नहीं गया। हल हुई का मतलब है कि आपके शिक्षक या ClassNest टीम ने इस पर कार्रवाई की है।',
     noMyReports: 'आपने अभी तक कुछ रिपोर्ट नहीं किया है।',
     myReportOpenNote: 'देखे जाने का इंतज़ार',
     myReportDoneNote: '{when} हल किया गया',
@@ -769,7 +769,7 @@ export default {
     addMaterialSub: 'एक फ़ाइल, लिंक या नोट',
     askedOn: '{when} अनुरोध किया',
     joinedOn: '{when} शामिल हुए',
-    needsCloud: 'क्लासरूम के लिए इंटरनेट और Studyly अकाउंट चाहिए।',
+    needsCloud: 'क्लासरूम के लिए इंटरनेट और ClassNest अकाउंट चाहिए।',
     rowTeaching: { one: '1 क्लासरूम पढ़ा रहे हैं', other: '{count} क्लासरूम पढ़ा रहे हैं' },
     rowJoined: { one: '1 क्लासरूम में शामिल', other: '{count} क्लासरूम में शामिल' },
     rowRequested: { one: '1 अनुरोध बाकी', other: '{count} अनुरोध बाकी' },
@@ -785,14 +785,14 @@ export default {
     resolveA11y: '{title} की रिपोर्ट को हल हुआ चिह्नित करें',
     resolved: 'हल हो गई',
     deleteMaterial: 'सामग्री हटाएँ',
-    reportHelpMaterial: 'आपके शिक्षक देखेंगे कि आपने क्या रिपोर्ट किया, पर आपका नाम नहीं। Studyly टीम भी इसे देखेगी।',
-    reportHelpClassroom: 'यह रिपोर्ट सिर्फ़ Studyly टीम देखेगी, शिक्षक नहीं।',
+    reportHelpMaterial: 'आपके शिक्षक देखेंगे कि आपने क्या रिपोर्ट किया, पर आपका नाम नहीं। ClassNest टीम भी इसे देखेगी।',
+    reportHelpClassroom: 'यह रिपोर्ट सिर्फ़ ClassNest टीम देखेगी, शिक्षक नहीं।',
     admin: {
       inClassroom: '{name} में',
       teacher: 'शिक्षक: {who}',
       reportedBy: 'रिपोर्ट करने वाले: {who}',
       title: 'देखने के लिए रिपोर्ट',
-      sub: 'सभी क्लासरूम रिपोर्ट (सिर्फ़ Studyly एडमिन)',
+      sub: 'सभी क्लासरूम रिपोर्ट (सिर्फ़ ClassNest एडमिन)',
       open: { one: '1 खुली रिपोर्ट', other: '{count} खुली रिपोर्ट' },
       none: 'कुछ भी बाकी नहीं',
       openTab: 'खुली',
@@ -839,7 +839,7 @@ export default {
     codeA11y: 'क्लासरूम कोड {code}',
     codeHelp: 'यह कोड अपने छात्रों को दें। हर छात्र को आप छात्र टैब में मंज़ूरी देते हैं।',
     shareCode: 'साझा करें',
-    shareMessage: 'Studyly में मेरे क्लासरूम "{name}" से जुड़ें ({teacher})। मेनू → क्लासरूम → कोड से जुड़ें खोलें, और {code} डालें।',
+    shareMessage: 'ClassNest में मेरे क्लासरूम "{name}" से जुड़ें ({teacher})। मेनू → क्लासरूम → कोड से जुड़ें खोलें, और {code} डालें।',
     materialsTab: 'सामग्री',
     studentsTab: 'छात्र',
     studentsTabWaiting: 'छात्र ({count} इंतज़ार में)',
@@ -872,7 +872,7 @@ export default {
     reportTitle: 'क्या गड़बड़ है?',
     reportPlaceholder: 'जैसे छात्रों के लिए सही नहीं, मेरे शिक्षक नहीं, स्पैम',
     reportSend: 'रिपोर्ट भेजें',
-    reportSent: 'धन्यवाद। Studyly टीम इसे देखेगी।',
+    reportSent: 'धन्यवाद। ClassNest टीम इसे देखेगी।',
     add: {
       change: 'बदलने के लिए टैप करें',
       file: 'फ़ाइल',

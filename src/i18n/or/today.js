@@ -66,7 +66,7 @@ export default {
     inDays: { one: '1 ଦିନରେ', other: '{count} ଦିନରେ' },
     none: 'ଏପର୍ଯ୍ୟନ୍ତ ଦେଖାଇବାକୁ କିଛି ନାହିଁ।',
     cardsLine: '{count}ଟିରୁ {learnt}ଟି ଫ୍ଲାସକାର୍ଡ ମନେ ରହିଲା।',
-    made: '{date}ରେ Studyly ସହ ତିଆରି।',
+    made: '{date}ରେ ClassNest ସହ ତିଆରି।',
     textTitle: '{name}ଙ୍କ ପ୍ରଗତି ରିପୋର୍ଟ, {from} – {to}',
     textFocus: '• ଫୋକସ୍: {days} ଦିନରେ {time}, {streak} ଦିନର ଧାରା',
     textTasks: '• କାମ: {done}ଟି ସମ୍ପୂର୍ଣ୍ଣ, {overdue}ଟି ବାକି',

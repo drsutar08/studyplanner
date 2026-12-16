@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Studyly",
+    "name": "ClassNest",
     "slug": "study-planner-app",
     "version": "1.0.1",
     "orientation": "portrait",
@@ -11,8 +11,8 @@
       "bundleIdentifier": "com.studyly.studyplanner.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSSpeechRecognitionUsageDescription": "Studyly turns what you say into a task when you tap the mic.",
-        "NSMicrophoneUsageDescription": "Studyly uses the microphone only when you tap the mic to add a task by voice."
+        "NSSpeechRecognitionUsageDescription": "ClassNest turns what you say into a task when you tap the mic.",
+        "NSMicrophoneUsageDescription": "ClassNest uses the microphone only when you tap the mic to add a task by voice."
       }
     },
     "android": {
@@ -109,9 +109,9 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Studyly uses your photos so you can choose a profile picture.",
+          "photosPermission": "ClassNest uses your photos so you can choose a profile picture.",
           "cameraPermission": false,
-          "microphonePermission": "Studyly uses the microphone only when you tap the mic to add a task by voice."
+          "microphonePermission": "ClassNest uses the microphone only when you tap the mic to add a task by voice."
         }
       ],
       "expo-sqlite",
@@ -119,8 +119,8 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Studyly uses the microphone only when you tap the mic to add a task by voice.",
-          "speechRecognitionPermission": "Studyly turns what you say into a task when you tap the mic."
+          "microphonePermission": "ClassNest uses the microphone only when you tap the mic to add a task by voice.",
+          "speechRecognitionPermission": "ClassNest turns what you say into a task when you tap the mic."
         }
       ],
       [

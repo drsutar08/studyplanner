@@ -41,7 +41,7 @@ handing them to the phone's PDF, Office or photo app.
 - The teacher sees students' display names, not their tasks, grades or emails.
 - Report a material or a classroom (`20261118000000_classroom_reports.sql`). The teacher sees reports about their
   materials in the classroom's **Reports** tab, without the reporter's name, and can resolve them or delete the
-  material. Studyly admins (emails in `app_config.report_admins`, first `drsutar08@gmail.com`) see every report with
+  material. ClassNest admins (emails in `app_config.report_admins`, first `drsutar08@gmail.com`) see every report with
   the reporter under Menu → Classrooms → **Reports to review**, and can resolve, remove the material or delete
   the classroom. At most 20 reports per person a day. `20261119000000_classroom_reports_fix.sql` fills in reports sent
   before 20261118 was applied (they had no material title, so the teacher didn't see them).

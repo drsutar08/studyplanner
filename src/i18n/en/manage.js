@@ -138,7 +138,7 @@ export default {
     push: 'Phone notifications',
     pushSub: 'Reminder at 9:00 on the day a task is due',
     pushUnsupported: 'Available in the mobile app',
-    pushBlocked: 'Notifications are blocked. Allow them for Studyly in your phone settings, then try again.',
+    pushBlocked: 'Notifications are blocked. Allow them for ClassNest in your phone settings, then try again.',
     dailyReminder: 'Daily study reminder',
     dailyReminderAt: 'Every day at {time}',
     off: 'Off',
@@ -253,7 +253,7 @@ export default {
   },
   // Free and Premium (PremiumSheet, plans.js, the limit messages)
   premium: {
-    title: 'Studyly Premium',
+    title: 'ClassNest Premium',
     sub: 'The AI helper, more room, no ads',
     rowPremium: 'You have Premium',
     rowFree: 'Free plan · see what Premium adds',
@@ -262,7 +262,7 @@ export default {
     free: 'Free',
     premiumOn: 'Premium is on.',
     premiumUntil: 'Premium until {date}.',
-    giftUntil: 'Premium until {date}: a thank-you for using Studyly early.',
+    giftUntil: 'Premium until {date}: a thank-you for using ClassNest early.',
     freeNow: 'Everything you need to plan and study is free. Premium adds the AI study helper and more room.',
     allFreeForNow: 'Free plan. The AI study helper is part of Premium; the other limits start soon.',
     feature: 'Feature',
@@ -334,7 +334,7 @@ export default {
     sub: 'What’s kept, who can see it and how to remove it',
     yours: {
       title: 'Your study data',
-      text: 'Your tasks, exams, classes, breaks, focus sessions, grades, attendance, flashcards, goals and settings, your name and school, and the photos you attach. They’re kept in Studyly’s cloud database (Supabase) so they sync to your other devices. Only your account can read them.',
+      text: 'Your tasks, exams, classes, breaks, focus sessions, grades, attendance, flashcards, goals and settings, your name and school, and the photos you attach. They’re kept in ClassNest’s cloud database (Supabase) so they sync to your other devices. Only your account can read them.',
     },
     device: {
       title: 'On this device',
@@ -346,7 +346,7 @@ export default {
     },
     ai: {
       title: 'The AI helper',
-      text: 'Only when you ask it: the notes you paste, or for “What to study”, a short list of your task titles, dates and focus times, go through Studyly’s server to Claude, an AI by Anthropic. The answer isn’t stored; the server keeps only how many times you asked today.',
+      text: 'Only when you ask it: the notes you paste, or for “What to study”, a short list of your task titles, dates and focus times, go through ClassNest’s server to Claude, an AI by Anthropic. The answer isn’t stored; the server keeps only how many times you asked today.',
     },
     errors: {
       title: 'Error reports',
@@ -382,10 +382,10 @@ export default {
   // Installing the web app (install.js, Settings → About)
   install: {
     row: 'Install the app',
-    sub: 'Open Studyly from your home screen or desktop, in its own window',
-    iosSub: 'Add Studyly to your home screen',
+    sub: 'Open ClassNest from your home screen or desktop, in its own window',
+    iosSub: 'Add ClassNest to your home screen',
     iosHow: 'In Safari, tap the Share button, then “Add to Home Screen”.',
-    done: 'Installed: open Studyly from your home screen or desktop',
+    done: 'Installed: open ClassNest from your home screen or desktop',
   },
   // Quick add on the dashboard (quickAdd.js): the w* lists are the words it understands, | between them, ; between weekdays (Sunday first)
   quickAdd: {
@@ -402,7 +402,7 @@ export default {
       listening: 'Listening… say the task',
       check: 'Check it, then press + to add it.',
       denied: 'The microphone isn’t allowed. Allow it in the browser’s site settings to add tasks by voice.',
-      deniedApp: 'The microphone isn’t allowed. Allow it for Studyly in your phone’s settings to add tasks by voice.',
+      deniedApp: 'The microphone isn’t allowed. Allow it for ClassNest in your phone’s settings to add tasks by voice.',
       nothing: 'Didn’t hear anything. Tap the mic and try again.',
       failed: 'Voice input isn’t working right now. Type the task instead.',
     },
@@ -459,7 +459,7 @@ export default {
     cardsReview: { one: '1 card made. Untick any you don’t want.', other: '{count} cards made. Untick any you don’t want.' },
     startOver: 'Start over',
     score: '{right} of {count} right',
-    privacy: 'Your notes (or, for “What to study”, a short list of your tasks, exams and focus times) are sent to Claude, an AI by Anthropic, through Studyly’s server, only when you ask. Check what it says: AI can make mistakes.',
+    privacy: 'Your notes (or, for “What to study”, a short list of your tasks, exams and focus times) are sent to Claude, an AI by Anthropic, through ClassNest’s server, only when you ask. Check what it says: AI can make mistakes.',
     openCards: 'Make with AI',
     dashTitle: 'What should I study now?',
     dashSub: 'Ask the AI helper for your next session',
@@ -637,7 +637,7 @@ export default {
     copy: 'Copy link',
     copied: 'Copied',
     send: 'Share…',
-    shareMessage: 'Join "{name}" in Studyly: {link}',
+    shareMessage: 'Join "{name}" in ClassNest: {link}',
     nameLabel: 'Group name',
     namePlaceholder: 'e.g. Physics study group',
     includeLabel: 'What to share',
@@ -673,7 +673,7 @@ export default {
   },
   // Calendar files (.ics): Settings → Data
   ics: {
-    calendarName: 'Study planner',
+    calendarName: 'ClassNest',
     export: 'Export calendar (.ics)',
     exportSub: 'Classes, exams and breaks for Google, Apple or Outlook Calendar',
     saved: 'Calendar file saved',
@@ -722,7 +722,7 @@ export default {
     errors: {
       tooLarge: 'This backup is too large to restore.',
       notJson: 'That is not valid backup text. Paste the whole file contents.',
-      notOurs: 'This does not look like a Studyly backup.',
+      notOurs: 'This does not look like a ClassNest backup.',
       tooNew: 'This backup was made by a newer version of the app. Update the app and try again.',
       missingList: 'The backup is missing its {list} list.',
     },
@@ -746,7 +746,7 @@ export default {
     myReportsCount: { one: '1 report', other: '{count} reports' },
     myReportsOpen: { one: '1 open', other: '{count} open' },
     myReportsAllResolved: 'all resolved',
-    myReportsHelp: 'Open means it hasn’t been looked at yet. Resolved means your teacher or the Studyly team has dealt with it.',
+    myReportsHelp: 'Open means it hasn’t been looked at yet. Resolved means your teacher or the ClassNest team has dealt with it.',
     noMyReports: 'You haven’t reported anything.',
     myReportOpenNote: 'Waiting to be looked at',
     myReportDoneNote: 'Dealt with {when}',
@@ -774,7 +774,7 @@ export default {
     addMaterialSub: 'A file, a link or a note',
     askedOn: 'Asked {when}',
     joinedOn: 'Joined {when}',
-    needsCloud: 'Classrooms need an internet connection and a Studyly account.',
+    needsCloud: 'Classrooms need an internet connection and a ClassNest account.',
     rowTeaching: { one: 'Teaching 1 classroom', other: 'Teaching {count} classrooms' },
     rowJoined: { one: 'Joined 1 classroom', other: 'Joined {count} classrooms' },
     rowRequested: { one: '1 request waiting', other: '{count} requests waiting' },
@@ -790,14 +790,14 @@ export default {
     resolveA11y: 'Resolve the report about {title}',
     resolved: 'Resolved',
     deleteMaterial: 'Delete material',
-    reportHelpMaterial: 'Your teacher sees what you reported, but not your name. The Studyly team sees it too.',
-    reportHelpClassroom: 'Only the Studyly team sees this report, not the teacher.',
+    reportHelpMaterial: 'Your teacher sees what you reported, but not your name. The ClassNest team sees it too.',
+    reportHelpClassroom: 'Only the ClassNest team sees this report, not the teacher.',
     admin: {
       inClassroom: 'In {name}',
       teacher: 'Teacher: {who}',
       reportedBy: 'Reported by {who}',
       title: 'Reports to review',
-      sub: 'Every classroom report (Studyly admins only)',
+      sub: 'Every classroom report (ClassNest admins only)',
       open: { one: '1 open report', other: '{count} open reports' },
       none: 'Nothing open',
       openTab: 'Open',
@@ -844,7 +844,7 @@ export default {
     codeA11y: 'Classroom code {code}',
     codeHelp: 'Give this code to your students. You approve each one under Students.',
     shareCode: 'Share',
-    shareMessage: 'Join my classroom "{name}" in Studyly ({teacher}). Open the menu → Classrooms → Join with a code, and enter {code}.',
+    shareMessage: 'Join my classroom "{name}" in ClassNest ({teacher}). Open the menu → Classrooms → Join with a code, and enter {code}.',
     materialsTab: 'Materials',
     studentsTab: 'Students',
     studentsTabWaiting: 'Students ({count} waiting)',
@@ -877,7 +877,7 @@ export default {
     reportTitle: 'What’s wrong?',
     reportPlaceholder: 'e.g. not suitable for students, not my teacher, spam',
     reportSend: 'Send report',
-    reportSent: 'Thanks. The Studyly team will look at it.',
+    reportSent: 'Thanks. The ClassNest team will look at it.',
     add: {
       change: 'Tap to change',
       file: 'File',

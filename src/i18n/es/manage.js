@@ -137,7 +137,7 @@ export default {
     push: 'Notificaciones del teléfono',
     pushSub: 'Recordatorio a las 9:00 el día en que vence una tarea',
     pushUnsupported: 'Disponible en la app móvil',
-    pushBlocked: 'Las notificaciones están bloqueadas. Permítelas para Studyly en los ajustes del teléfono y vuelve a intentarlo.',
+    pushBlocked: 'Las notificaciones están bloqueadas. Permítelas para ClassNest en los ajustes del teléfono y vuelve a intentarlo.',
     dailyReminder: 'Recordatorio diario de estudio',
     dailyReminderAt: 'Todos los días a las {time}',
     off: 'Desactivado',
@@ -252,7 +252,7 @@ export default {
   },
   // Free and Premium (PremiumSheet, plans.js, the limit messages)
   premium: {
-    title: 'Studyly Premium',
+    title: 'ClassNest Premium',
     sub: 'Asistente de IA, más espacio, sin anuncios',
     rowPremium: 'Tienes Premium',
     rowFree: 'Plan gratuito · mira lo que añade Premium',
@@ -261,7 +261,7 @@ export default {
     free: 'Gratis',
     premiumOn: 'Premium está activado.',
     premiumUntil: 'Premium hasta el {date}.',
-    giftUntil: 'Premium hasta el {date}: un regalo por usar Studyly desde el principio.',
+    giftUntil: 'Premium hasta el {date}: un regalo por usar ClassNest desde el principio.',
     freeNow: 'Todo lo que necesitas para planificar y estudiar es gratis. Premium añade el asistente de IA y más espacio.',
     allFreeForNow: 'Plan gratuito. El asistente de IA es parte de Premium; los demás límites empiezan pronto.',
     feature: 'Función',
@@ -336,7 +336,7 @@ export default {
     sub: 'Qué se guarda, quién lo ve y cómo borrarlo',
     yours: {
       title: 'Tus datos de estudio',
-      text: 'Tus tareas, exámenes, clases, descansos, sesiones de concentración, notas, asistencia, tarjetas, objetivos y ajustes, tu nombre y centro, y las fotos que adjuntas. Se guardan en la base de datos en la nube de Studyly (Supabase) para que se sincronicen con tus otros dispositivos. Solo tu cuenta puede leerlos.',
+      text: 'Tus tareas, exámenes, clases, descansos, sesiones de concentración, notas, asistencia, tarjetas, objetivos y ajustes, tu nombre y centro, y las fotos que adjuntas. Se guardan en la base de datos en la nube de ClassNest (Supabase) para que se sincronicen con tus otros dispositivos. Solo tu cuenta puede leerlos.',
     },
     device: {
       title: 'En este dispositivo',
@@ -348,7 +348,7 @@ export default {
     },
     ai: {
       title: 'El asistente de IA',
-      text: 'Solo cuando le preguntas: los apuntes que pegas o, para «Qué estudiar», una lista corta de títulos de tareas, fechas y tiempos de concentración, pasan por el servidor de Studyly hasta Claude, una IA de Anthropic. La respuesta no se guarda; el servidor solo cuenta cuántas veces preguntaste hoy.',
+      text: 'Solo cuando le preguntas: los apuntes que pegas o, para «Qué estudiar», una lista corta de títulos de tareas, fechas y tiempos de concentración, pasan por el servidor de ClassNest hasta Claude, una IA de Anthropic. La respuesta no se guarda; el servidor solo cuenta cuántas veces preguntaste hoy.',
     },
     errors: {
       title: 'Informes de errores',
@@ -384,10 +384,10 @@ export default {
   // Installing the web app (install.js, Settings → About)
   install: {
     row: 'Instalar la app',
-    sub: 'Abre Studyly desde la pantalla de inicio o el escritorio, en su propia ventana',
-    iosSub: 'Añade Studyly a la pantalla de inicio',
+    sub: 'Abre ClassNest desde la pantalla de inicio o el escritorio, en su propia ventana',
+    iosSub: 'Añade ClassNest a la pantalla de inicio',
     iosHow: 'En Safari, toca Compartir y luego “Añadir a pantalla de inicio”.',
-    done: 'Instalada: abre Studyly desde la pantalla de inicio o el escritorio',
+    done: 'Instalada: abre ClassNest desde la pantalla de inicio o el escritorio',
   },
   // Quick add on the dashboard (quickAdd.js): the w* lists are the words it understands, | between them, ; between weekdays (Sunday first)
   quickAdd: {
@@ -404,7 +404,7 @@ export default {
       listening: 'Escuchando… di la tarea',
       check: 'Revísala y pulsa + para añadirla.',
       denied: 'El micrófono no está permitido. Permítelo en los ajustes del sitio del navegador para añadir tareas por voz.',
-      deniedApp: 'El micrófono no está permitido. Permítelo para Studyly en los ajustes del teléfono para añadir tareas por voz.',
+      deniedApp: 'El micrófono no está permitido. Permítelo para ClassNest en los ajustes del teléfono para añadir tareas por voz.',
       nothing: 'No se ha oído nada. Toca el micrófono y vuelve a intentarlo.',
       failed: 'La voz no funciona ahora mismo. Escribe la tarea.',
     },
@@ -461,7 +461,7 @@ export default {
     cardsReview: { one: '1 tarjeta creada. Desmarca las que no quieras.', other: '{count} tarjetas creadas. Desmarca las que no quieras.' },
     startOver: 'Empezar de nuevo',
     score: '{right} de {count} correctas',
-    privacy: 'Tus apuntes (o, para «Qué estudiar», una breve lista de tus tareas, exámenes y tiempos de estudio) se envían a Claude, una IA de Anthropic, a través del servidor de Studyly, solo cuando lo pides. Revisa lo que dice: la IA puede equivocarse.',
+    privacy: 'Tus apuntes (o, para «Qué estudiar», una breve lista de tus tareas, exámenes y tiempos de estudio) se envían a Claude, una IA de Anthropic, a través del servidor de ClassNest, solo cuando lo pides. Revisa lo que dice: la IA puede equivocarse.',
     openCards: 'Crear con IA',
     dashTitle: '¿Qué debería estudiar ahora?',
     dashSub: 'Pregunta al asistente de IA por tu próxima sesión',
@@ -639,7 +639,7 @@ export default {
     copy: 'Copiar enlace',
     copied: 'Copiado',
     send: 'Compartir…',
-    shareMessage: 'Únete a "{name}" en Studyly: {link}',
+    shareMessage: 'Únete a "{name}" en ClassNest: {link}',
     nameLabel: 'Nombre del grupo',
     namePlaceholder: 'p. ej. Grupo de estudio de Física',
     includeLabel: 'Qué compartir',
@@ -675,7 +675,7 @@ export default {
   },
   // Calendar files (.ics): Settings → Data
   ics: {
-    calendarName: 'Planificador de estudio',
+    calendarName: 'ClassNest',
     export: 'Exportar calendario (.ics)',
     exportSub: 'Clases, exámenes y vacaciones para Google, Apple u Outlook Calendar',
     saved: 'Archivo de calendario guardado',
@@ -723,7 +723,7 @@ export default {
     errors: {
       tooLarge: 'Esta copia es demasiado grande para restaurarla.',
       notJson: 'No es un texto de copia válido. Pega todo el contenido del archivo.',
-      notOurs: 'Esto no parece una copia de Studyly.',
+      notOurs: 'Esto no parece una copia de ClassNest.',
       tooNew: 'Esta copia se hizo con una versión más nueva de la app. Actualiza la app y vuelve a intentarlo.',
       missingList: 'A la copia le falta la lista de {list}.',
     },
@@ -745,7 +745,7 @@ export default {
     myReportsCount: { one: '1 reporte', other: '{count} reportes' },
     myReportsOpen: { one: '1 abierto', other: '{count} abiertos' },
     myReportsAllResolved: 'todos resueltos',
-    myReportsHelp: 'Abierto significa que aún no se ha revisado. Resuelto significa que tu profesor o el equipo de Studyly ya lo atendió.',
+    myReportsHelp: 'Abierto significa que aún no se ha revisado. Resuelto significa que tu profesor o el equipo de ClassNest ya lo atendió.',
     noMyReports: 'No has reportado nada.',
     myReportOpenNote: 'Esperando revisión',
     myReportDoneNote: 'Atendido {when}',
@@ -773,7 +773,7 @@ export default {
     addMaterialSub: 'Un archivo, un enlace o una nota',
     askedOn: 'Lo pidió {when}',
     joinedOn: 'Se unió {when}',
-    needsCloud: 'Las aulas necesitan conexión a internet y una cuenta de Studyly.',
+    needsCloud: 'Las aulas necesitan conexión a internet y una cuenta de ClassNest.',
     rowTeaching: { one: 'Enseñas en 1 aula', other: 'Enseñas en {count} aulas' },
     rowJoined: { one: 'Te uniste a 1 aula', other: 'Te uniste a {count} aulas' },
     rowRequested: { one: '1 solicitud pendiente', other: '{count} solicitudes pendientes' },
@@ -789,14 +789,14 @@ export default {
     resolveA11y: 'Resolver el reporte sobre {title}',
     resolved: 'Resuelto',
     deleteMaterial: 'Eliminar material',
-    reportHelpMaterial: 'Tu profesor verá lo que reportaste, pero no tu nombre. El equipo de Studyly también lo verá.',
-    reportHelpClassroom: 'Solo el equipo de Studyly verá este reporte, no el profesor.',
+    reportHelpMaterial: 'Tu profesor verá lo que reportaste, pero no tu nombre. El equipo de ClassNest también lo verá.',
+    reportHelpClassroom: 'Solo el equipo de ClassNest verá este reporte, no el profesor.',
     admin: {
       inClassroom: 'En {name}',
       teacher: 'Profesor: {who}',
       reportedBy: 'Reportado por {who}',
       title: 'Reportes por revisar',
-      sub: 'Todos los reportes de aulas (solo administradores de Studyly)',
+      sub: 'Todos los reportes de aulas (solo administradores de ClassNest)',
       open: { one: '1 reporte abierto', other: '{count} reportes abiertos' },
       none: 'Nada pendiente',
       openTab: 'Abiertos',
@@ -843,7 +843,7 @@ export default {
     codeA11y: 'Código del aula {code}',
     codeHelp: 'Da este código a tus alumnos. Apruebas a cada uno en Alumnos.',
     shareCode: 'Compartir',
-    shareMessage: 'Únete a mi aula "{name}" en Studyly ({teacher}). Abre el menú → Aulas → Unirse con un código e ingresa {code}.',
+    shareMessage: 'Únete a mi aula "{name}" en ClassNest ({teacher}). Abre el menú → Aulas → Unirse con un código e ingresa {code}.',
     materialsTab: 'Materiales',
     studentsTab: 'Alumnos',
     studentsTabWaiting: 'Alumnos ({count} esperando)',
@@ -876,7 +876,7 @@ export default {
     reportTitle: '¿Qué pasa?',
     reportPlaceholder: 'p. ej. no es apropiada para alumnos, no es mi profesor, spam',
     reportSend: 'Enviar denuncia',
-    reportSent: 'Gracias. El equipo de Studyly lo revisará.',
+    reportSent: 'Gracias. El equipo de ClassNest lo revisará.',
     add: {
       change: 'Toca para cambiar',
       file: 'Archivo',

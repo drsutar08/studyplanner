@@ -66,7 +66,7 @@ export default {
     inDays: { one: 'en 1 día', other: 'en {count} días' },
     none: 'Todavía no hay nada que mostrar.',
     cardsLine: '{learnt} de {count} tarjetas aprendidas.',
-    made: 'Hecho con Studyly el {date}.',
+    made: 'Hecho con ClassNest el {date}.',
     textTitle: 'Informe de progreso de {name}, {from} – {to}',
     textFocus: '• Estudio: {time} en {days} días, una racha de {streak} días',
     textTasks: '• Tareas: {done} hechas, {overdue} atrasadas',

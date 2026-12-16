@@ -45,7 +45,7 @@ export function reportHtml(r) {
   .muted { color: #5C6482; font-size: 13px; }
   .foot { margin-top: 26px; font-size: 11px; color: #5C6482; }
 </style></head><body>
-<div class="head"><div class="brand">STUDY PLANNER · ${esc(t('report2.kicker'))}</div><h1>${esc(r.student.name || t('report2.student'))}</h1>
+<div class="head"><div class="brand">CLASSNEST · ${esc(t('report2.kicker'))}</div><h1>${esc(r.student.name || t('report2.student'))}</h1>
 <div class="sub">${who ? `${esc(who)}<br>` : ''}${esc(t(`report2.periods.${r.period}`))}: ${esc(longDay(r.from))} – ${esc(longDay(r.to))}</div></div>
 <div class="stats">
 ${stat(hoursText(r.focus.minutes), t('report2.focus'))}${stat(r.focus.activeDays, t('report2.daysStudied', { count: r.days }))}${stat(t('report2.streakDays', { count: r.focus.streak }), t('report2.streak'))}${stat(r.tasks.done, t('report2.tasksDone'))}${stat(r.attendance.pct == null ? '–' : `${r.attendance.pct}%`, t('report2.attendance'))}${stat(r.grades.average == null ? '–' : `${r.grades.average}%`, t('report2.average'))}

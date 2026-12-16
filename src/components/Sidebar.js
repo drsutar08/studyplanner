@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, Pressable, ScrollView } from 'react-native';
+import { View, Text, Pressable, ScrollView, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, themedStyles } from '../theme';
 import { t } from '../i18n';
@@ -49,10 +49,10 @@ export default function Sidebar({
     <View style={[styles.wrap, { paddingTop: topInset + 18 }]}>
       <View style={styles.brand}>
         <LinearGradient colors={['#5B6CF0', '#7A5CFA']} style={styles.logo}>
-          <Ionicons name="school" size={20} color="#fff" />
+          <Image source={require('../../assets/logo-mark.png')} style={{ width: 34, height: 34 }} accessibilityIgnoresInvertColors />
         </LinearGradient>
         <View>
-          <Text style={styles.brandName}>Studyly</Text>
+          <Text style={styles.brandName}>ClassNest</Text>
           <Text style={styles.brandSub}>{t('brand.tagline')}</Text>
         </View>
       </View>

@@ -483,7 +483,7 @@ export default function SettingsScreen({ navigation }) {
           <View style={styles.aboutLogo}>
             <Ionicons name="school" size={16} color={colors.onAccent} />
           </View>
-          <Text style={styles.aboutName}>Studyly</Text>
+          <Text style={styles.aboutName}>ClassNest</Text>
           <Text style={styles.aboutVer}>{t('settings.version', { version: '1.0' })}</Text>
         </View>
         </View>

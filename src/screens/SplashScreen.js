@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Animated, Easing } from 'react-native';
+import { View, Text, Animated, Easing, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Ionicons } from '@expo/vector-icons';
 import { StarsDecor } from '../components/Illustrations';
 import { themedStyles } from '../theme';
 import { t } from '../i18n';
@@ -40,7 +39,7 @@ export default function SplashScreen() {
         ]}
       />
       <Animated.View style={[styles.logo, { opacity: pop, transform: [{ scale: pop.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }) }] }]}>
-        <Ionicons name="school" size={52} color="#fff" />
+        <Image source={require('../../assets/logo-mark.png')} style={{ width: 92, height: 92 }} accessibilityIgnoresInvertColors />
       </Animated.View>
 
       <Animated.View
@@ -50,7 +49,7 @@ export default function SplashScreen() {
           transform: [{ translateY: text.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }],
         }}
       >
-        <Text style={styles.name}>Studyly</Text>
+        <Text style={styles.name}>ClassNest</Text>
         <Text style={styles.tag}>{t('brand.tagline')}</Text>
       </Animated.View>
 

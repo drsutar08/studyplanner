@@ -225,7 +225,7 @@ const { default: manageEn } = await import(pathToFileURL(path.join(tmp, 'manage.
 test('every error code has an English message, with the original wording', () => {
   for (const code of Object.values(BACKUP_ERRORS)) assert.equal(typeof manageEn.backup.errors[code], 'string', code);
   assert.match(manageEn.backup.errors.notJson, /not valid backup text/i);
-  assert.match(manageEn.backup.errors.notOurs, /does not look like a StudyPlanner backup/i);
+  assert.match(manageEn.backup.errors.notOurs, /does not look like a ClassNest backup/i);
   assert.match(manageEn.backup.errors.missingList, /missing its \{list\} list/);
   for (const list of ['subjects', 'tasks', 'sessions']) assert.equal(typeof manageEn.backup.lists[list], 'string', list);
 });

@@ -45,7 +45,7 @@ export default function Classrooms({ active }) {
   const seen = useClassroomSeen();
   const wide = useWindowDimensions().width >= 900;
   const [view, setView] = useState('list'); // 'list' | 'create' | 'join' | 'room' | 'admin'
-  const [admin, setAdmin] = useState(null); // null, or { open } for Studyly admins (app_config.report_admins)
+  const [admin, setAdmin] = useState(null); // null, or { open } for ClassNest admins (app_config.report_admins)
   const [mine, setMine] = useState([]); // the reports this account sent
   const [roomId, setRoomId] = useState(null);
   const [roomSeenAt, setRoomSeenAt] = useState(null); // when the student last looked, before this visit
@@ -1036,7 +1036,7 @@ function ReportForm({ about, onBack, onSend }) {
   );
 }
 
-// ---------- Studyly admins: every report ----------
+// ---------- ClassNest admins: every report ----------
 function AdminReports() {
   const [list, setList] = useState(null);
   const [error, setError] = useState('');

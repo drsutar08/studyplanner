@@ -66,7 +66,7 @@ export default {
     inDays: { one: 'in 1 day', other: 'in {count} days' },
     none: 'Nothing to show yet.',
     cardsLine: '{learnt} of {count} flashcards learnt.',
-    made: 'Made with Studyly on {date}.',
+    made: 'Made with ClassNest on {date}.',
     textTitle: 'Progress report for {name}, {from} – {to}',
     textFocus: '• Focus: {time} on {days} days · streak: {streak} days',
     textTasks: '• Tasks: {done} done, {overdue} overdue',

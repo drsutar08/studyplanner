@@ -1,7 +1,7 @@
-// Builds docs/feature-guide/Study-Planner-Feature-Guide.docx from the screenshots and flow diagrams.
+// Builds docs/feature-guide/ClassNest-Feature-Guide.docx from the screenshots and flow diagrams.
 // When a feature is added or changed: add or edit it in AREAS below, take its screenshot (scripts/feature-screenshots.mjs),
 // then run: node scripts/build-feature-guide.cjs  (open it in Word once and update the contents page, or let Word ask)
-// --mobile builds the phone guide (Study-Planner-Mobile-Guide.docx) from the same content, with the Android and iPhone
+// --mobile builds the phone guide (ClassNest-Mobile-Guide.docx) from the same content, with the Android and iPhone
 // screenshots side by side (scripts/mobile-screenshots.mjs); features marked desktopOnly are left out of it.
 const path = require('path');
 const fs = require('fs');
@@ -118,7 +118,7 @@ const AREAS = [
         what: 'Each student has their own private account (email and password). Their plans are saved to it, so they can sign in on any phone or computer and find everything there.',
         how: [
           'Tap Create account and enter a name, email and password. A meter shows how strong the password is.',
-          'In the Development app (StudyPlanner Dev), tick “Start with sample data” to explore with example subjects, classes and tasks. The Production app starts empty, as real students expect.',
+          'In the Development app (ClassNest Dev), tick “Start with sample data” to explore with example subjects, classes and tasks. The Production app starts empty, as real students expect.',
           'Forgot the password? Tap “Forgot password?” and a reset link is emailed.',
         ],
         tip: 'New students get a welcome email (in their language) with a quick guide to the app.',
@@ -371,12 +371,12 @@ const AREAS = [
       {
         name: 'Home-screen widgets',
         what: 'Two widgets for the home screen of an Android phone or an iPhone. “Next class” shows the next class and when it starts. “Today” (new) shows how many tasks are left today, the first three of them, focus time against the daily goal, and how many flashcards are due.',
-        how: ['Long-press the home screen → Widgets → Study Planner, then pick “Next class” or “Today”.'],
+        how: ['Long-press the home screen → Widgets → ClassNest, then pick “Next class” or “Today”.'],
         tip: 'Widgets need the installed app (not Expo Go or the web). They refresh whenever the app opens or the tasks change.',
       },
       {
         name: 'Shortcuts on the app icon (new)',
-        what: 'Press and hold the Study Planner icon on the home screen for three shortcuts: New task (opens the new task sheet), Start focus (opens the focus timer) and Review flashcards. They show in the app’s language.',
+        what: 'Press and hold the ClassNest icon on the home screen for three shortcuts: New task (opens the new task sheet), Start focus (opens the focus timer) and Review flashcards. They show in the app’s language.',
         how: ['Long-press the app icon, then tap a shortcut.', 'On Android, a shortcut can also be dragged onto the home screen as an icon of its own.'],
         tip: 'Shortcuts need the installed app (not Expo Go or the web).',
       },
@@ -443,7 +443,7 @@ const AREAS = [
           'Menu → Classrooms → Join with a code → type the code from the teacher → Ask to join.',
           'Wait for the teacher to approve (a message says “You’re in!”), then open the classroom.',
           'Tap a file to open it in the phone’s PDF, Office or photo app; tap a link to open it in the browser.',
-          'The flag button reports a material: the teacher sees the report without the student’s name. “Report this classroom” goes only to the Studyly team.',
+          'The flag button reports a material: the teacher sees the report without the student’s name. “Report this classroom” goes only to the ClassNest team.',
         ],
         tip: 'Leave a classroom at any time from inside it. File links work for one hour, so a forwarded link stops working.',
       },
@@ -473,12 +473,12 @@ const AREAS = [
         what: 'Photos attached to tasks are stored privately in the cloud, so they appear on the student’s other devices too.',
       },
       {
-        name: 'Study Planner Premium (new)',
+        name: 'ClassNest Premium (new)',
         what: 'Everything needed to plan and study stays free. Premium adds more: 30 AI requests a day (Free: 5 a week), unlimited flashcards (Free: 200), 2,000 photos (Free: 50), up to 10 study groups to make (Free: 1), the progress report for a month or a term and as a PDF, and no ads. The Premium page shows the account’s plan, the two side by side and the prices. When a Free limit is reached, the app says so and offers a way to Premium.',
-        how: ['Settings → Account → Study Planner Premium.', 'In the phone apps: pick monthly or yearly (prices in your currency, from Google Play or the App Store) and buy. Restore purchases brings Premium back on a new phone; Manage opens the store to change or cancel.'],
+        how: ['Settings → Account → ClassNest Premium.', 'In the phone apps: pick monthly or yearly (prices in your currency, from Google Play or the App Store) and buy. Restore purchases brings Premium back on a new phone; Manage opens the store to change or cancel.'],
         tip: 'The limits are checked by the server, so they hold whatever the app does. Until buying Premium is ready, every account gets everything; at launch, existing accounts get 3 months of Premium as a thank-you.',
-        shots: [['49-premium.png', 'Study Planner Premium']],
-        mobileShots: [['50-premium.png', 'Study Planner Premium']],
+        shots: [['49-premium.png', 'ClassNest Premium']],
+        mobileShots: [['50-premium.png', 'ClassNest Premium']],
       },
       {
         name: 'Ads on the Free plan (new)',
@@ -643,7 +643,7 @@ if (MOBILE) {
 // ---------- the document ----------
 const count = AREAS.reduce((n, a) => n + a.features.length, 0);
 const children = [
-  new Paragraph({ spacing: { before: 2400, after: 200 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Study Planner', font: FONT, size: 72, bold: true, color: BLUE })] }),
+  new Paragraph({ spacing: { before: 2400, after: 200 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'ClassNest', font: FONT, size: 72, bold: true, color: BLUE })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [new TextRun({ text: MOBILE ? 'Mobile guide: Android and iPhone' : 'Feature guide', font: FONT, size: 40, color: INK })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: 'Plan · Focus · Grow', font: FONT, size: 26, italics: true, color: MUTED })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: MOBILE ? `${count} features, with Android and iPhone screenshots side by side` : `${count} features in ${AREAS.length} areas, with screenshots and flow diagrams`, font: FONT, size: 24, color: MUTED })] }),
@@ -653,8 +653,8 @@ const children = [
   new Paragraph({ heading: HeadingLevel.HEADING_1, spacing: { after: 160 }, children: [new TextRun({ text: 'Contents', font: FONT })] }),
   new TableOfContents('Contents', { hyperlink: true, headingStyleRange: '1-1' }),
 
-  h1('About Study Planner'),
-  p('Study Planner is an app that helps students organise their studies in one place: tasks and homework, exams, the class timetable, breaks, focused study sessions and progress. It works on the web, on Android phones and on iPhones, with the same account everywhere.'),
+  h1('About ClassNest'),
+  p('ClassNest is an app that helps students organise their studies in one place: tasks and homework, exams, the class timetable, breaks, focused study sessions and progress. It works on the web, on Android phones and on iPhones, with the same account everywhere.'),
   p('It is built for school and college students. It plans each day for them, reminds them at the right time, shows how their studies are going, and lets classmates share timetables and assignments.'),
   ...(MOBILE
     ? [p([run('About the screenshots: ', { bold: true }), run('they show the app at the screen size of an Android phone (Pixel 7) and an iPhone (iPhone 15). The app is the same on both; only the phone’s own frame (status bar, notch) differs.')])]
@@ -684,14 +684,14 @@ AREAS.forEach((a, i) => {
 const margins = { top: 1440, bottom: 1440, left: 1440, right: 1440 };
 const section = (kids, landscape = false) => ({
   properties: { page: { margin: margins, ...(landscape ? { size: { width: 11906, height: 16838, orientation: PageOrientation.LANDSCAPE } } : {}) } },
-  headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: `Study Planner · ${DOC_NAME}`, font: FONT, size: 16, color: MUTED })] })] }) },
+  headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: `ClassNest · ${DOC_NAME}`, font: FONT, size: 16, color: MUTED })] })] }) },
   footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: ['Page ', PageNumber.CURRENT], font: FONT, size: 16, color: MUTED })] })] }) },
   children: kids,
 });
 const doc = new Document({
-  creator: 'Study Planner',
-  title: `Study Planner: ${DOC_NAME.toLowerCase()}`,
-  description: 'Every feature of the Study Planner app, with screenshots and flow diagrams',
+  creator: 'ClassNest',
+  title: `ClassNest: ${DOC_NAME.toLowerCase()}`,
+  description: 'Every feature of the ClassNest app, with screenshots and flow diagrams',
   styles: {
     default: { document: { run: { font: FONT, size: 22 } } },
     paragraphStyles: [
@@ -707,7 +707,7 @@ const doc = new Document({
   ],
 });
 Packer.toBuffer(doc).then((buf) => {
-  const out = `${ROOT}/${MOBILE ? 'Study-Planner-Mobile-Guide' : 'Study-Planner-Feature-Guide'}.docx`;
+  const out = `${ROOT}/${MOBILE ? 'ClassNest-Mobile-Guide' : 'ClassNest-Feature-Guide'}.docx`;
   fs.writeFileSync(out, buf);
   console.log(`${out} (${Math.round(buf.length / 1024)} KB, ${count} features)`);
 });

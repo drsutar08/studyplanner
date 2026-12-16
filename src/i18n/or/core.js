@@ -8,7 +8,7 @@ export default {
     exam: { one: '{title} କାଲି', other: '{title} {count} ଦିନରେ' },
   },
   brand: {
-    // Tagline under the "Studyly" name in the menu and on the splash screen
+    // Tagline under the "ClassNest" name in the menu and on the splash screen
     tagline: 'ଯୋଜନା · ଧ୍ୟାନ · ଉନ୍ନତି',
   },
   nav: {
@@ -135,9 +135,9 @@ export default {
   },
   appUpdate: {
     requiredTitle: 'ଅପଡେଟ୍ ଆବଶ୍ୟକ',
-    requiredBody: 'Studyly ର ଏହି ସଂସ୍କରଣ ଆଉ ସମର୍ଥିତ ନୁହେଁ। ଆପ୍ ବ୍ୟବହାର ଜାରି ରଖିବାକୁ ନୂଆ ସଂସ୍କରଣକୁ ଅପଡେଟ୍ କରନ୍ତୁ। ଆପଣଙ୍କ କାମ ଓ ବିଷୟ ସୁରକ୍ଷିତ ଅଛି।',
+    requiredBody: 'ClassNest ର ଏହି ସଂସ୍କରଣ ଆଉ ସମର୍ଥିତ ନୁହେଁ। ଆପ୍ ବ୍ୟବହାର ଜାରି ରଖିବାକୁ ନୂଆ ସଂସ୍କରଣକୁ ଅପଡେଟ୍ କରନ୍ତୁ। ଆପଣଙ୍କ କାମ ଓ ବିଷୟ ସୁରକ୍ଷିତ ଅଛି।',
     availableTitle: 'ଅପଡେଟ୍ ଉପଲବ୍ଧ',
-    availableBody: 'Studyly ର ଏକ ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ, ଉନ୍ନତି ଓ ସମାଧାନ ସହିତ।',
+    availableBody: 'ClassNest ର ଏକ ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ, ଉନ୍ନତି ଓ ସମାଧାନ ସହିତ।',
     update: 'ଏବେ ଅପଡେଟ୍ କରନ୍ତୁ',
     later: 'ପରେ',
   },
@@ -164,7 +164,7 @@ export default {
       ageLabel: 'ଆପଣଙ୍କ ବୟସ',
       adult: '18 କିମ୍ବା ଅଧିକ',
       minor: '18 ରୁ କମ୍',
-      guardian: 'ମୋ ବାପାମା କିମ୍ବା ଅଭିଭାବକ ଜାଣନ୍ତି ମୁଁ Studyly ବ୍ୟବହାର କରୁଛି ଏବଂ ଏଥିରେ ସହମତ',
+      guardian: 'ମୋ ବାପାମା କିମ୍ବା ଅଭିଭାବକ ଜାଣନ୍ତି ମୁଁ ClassNest ବ୍ୟବହାର କରୁଛି ଏବଂ ଏଥିରେ ସହମତ',
       agreeStart: 'ମୁଁ ',
       terms: 'ବ୍ୟବହାର ସର୍ତ୍ତାବଳୀ',
       agreeAnd: ' ଏବଂ ',
@@ -194,7 +194,7 @@ export default {
       title: 'ପୁଣି ସ୍ୱାଗତ',
       subtitle: 'ଯେଉଁଠି ଛାଡ଼ିଥିଲେ ସେଠାରୁ ଆରମ୍ଭ କରିବାକୁ ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।',
       passwordPlaceholder: 'ଆପଣଙ୍କ ପାସୱାର୍ଡ',
-      newHere: 'Studyly ରେ ନୂଆ କି?',
+      newHere: 'ClassNest ରେ ନୂଆ କି?',
       createFree: 'ମାଗଣା ଆକାଉଣ୍ଟ ତିଆରି କରନ୍ତୁ',
       forgot: 'ପାସୱାର୍ଡ ଭୁଲିଗଲେ?',
       resetSent: 'ଯଦି {email}ର ଆକାଉଣ୍ଟ ଅଛି, ପାସୱାର୍ଡ ରିସେଟ୍ ଲିଙ୍କ୍ ପଠାଯାଉଛି।',

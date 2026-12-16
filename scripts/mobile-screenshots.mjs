@@ -248,9 +248,9 @@ for (const key of which) {
       await page.getByText('Privacy & data', { exact: true }).first().click();
     });
     await closeSheets(page);
-    await shot(page, '50-premium.png', 'Study Planner Premium', async () => {
-      await page.getByText('Study Planner Premium', { exact: true }).first().scrollIntoViewIfNeeded();
-      await page.getByText('Study Planner Premium', { exact: true }).first().click();
+    await shot(page, '50-premium.png', 'ClassNest Premium', async () => {
+      await page.getByText('ClassNest Premium', { exact: true }).first().scrollIntoViewIfNeeded();
+      await page.getByText('ClassNest Premium', { exact: true }).first().click();
     });
     await closeSheets(page);
     await menu(page, 'View profile');

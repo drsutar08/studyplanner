@@ -8,7 +8,7 @@ export default {
     exam: { one: '{title} tomorrow', other: '{title} in {count} days' },
   },
   brand: {
-    // Tagline under the "Studyly" name in the menu and on the splash screen
+    // Tagline under the "ClassNest" name in the menu and on the splash screen
     tagline: 'Plan · Focus · Grow',
   },
   nav: {
@@ -134,9 +134,9 @@ export default {
   },
   appUpdate: {
     requiredTitle: 'Update required',
-    requiredBody: 'This version of Studyly is no longer supported. Update to the latest version to keep using the app. Your tasks and subjects are safe.',
+    requiredBody: 'This version of ClassNest is no longer supported. Update to the latest version to keep using the app. Your tasks and subjects are safe.',
     availableTitle: 'Update available',
-    availableBody: 'A new version of Studyly is ready, with improvements and fixes.',
+    availableBody: 'A new version of ClassNest is ready, with improvements and fixes.',
     update: 'Update now',
     later: 'Later',
   },
@@ -163,7 +163,7 @@ export default {
       ageLabel: 'Your age',
       adult: '18 or older',
       minor: 'Under 18',
-      guardian: 'A parent or guardian knows I’m using Studyly and agrees to it',
+      guardian: 'A parent or guardian knows I’m using ClassNest and agrees to it',
       agreeStart: 'I agree to the ',
       terms: 'Terms of use',
       agreeAnd: ' and the ',
@@ -193,7 +193,7 @@ export default {
       title: 'Welcome back',
       subtitle: 'Sign in to pick up where you left off.',
       passwordPlaceholder: 'Your password',
-      newHere: 'New to Studyly?',
+      newHere: 'New to ClassNest?',
       createFree: 'Create a free account',
       forgot: 'Forgot password?',
       resetSent: 'If {email} has an account, a link to reset the password is on its way.',
