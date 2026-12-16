@@ -64,6 +64,9 @@ import UpdateGate from './src/components/UpdateGate';
 import { installGlobalHandlers } from './src/monitoring';
 import './src/install'; // catches the browser's install offer as soon as the app loads
 import { PremiumHost } from './src/components/PremiumSheet';
+import { ShareCardHost, openShareCard } from './src/components/ShareCard';
+import { openClassroomJoin } from './src/components/Classrooms';
+import { askForReview, noteAppOpened } from './src/review';
 
 installGlobalHandlers();
 
@@ -111,6 +114,7 @@ function Shell({ route }) {
   // live groups: this account's own ones published as its timetable changes, joined ones taken as they change
   // a live group's board: its shared tasks become the member's own, and a new note pops up
   const { show } = useToast();
+  useEffect(noteAppOpened, []); // the rating prompt waits until the app has been in use a few days (review.js)
 
   // a badge earned (achievements.js): recorded once, with a toast (one for several at once)
   useEffect(() => {
@@ -119,13 +123,18 @@ function Shell({ route }) {
     const fresh = newlyEarned(badges(state, today, settings.weekStart || 0), today);
     if (!fresh.length) return;
     dispatch({ type: 'EARN_ACHIEVEMENTS', items: fresh });
+    // one badge: Share opens its card (ShareCard.js); several: See badges
+    const one = fresh.length === 1;
     show({
       tone: 'success',
-      message: fresh.length === 1 ? t('badges.earnedOne', { name: badgeName(fresh[0].id) }) : t('badges.earnedMany', { count: fresh.length }),
-      actionLabel: t('badges.see'),
-      onAction: () => go('Progress'),
-      duration: 7000,
+      message: one ? t('badges.earnedOne', { name: badgeName(fresh[0].id) }) : t('badges.earnedMany', { count: fresh.length }),
+      actionLabel: one ? t('badges.share') : t('badges.see'),
+      onAction: () => (one ? openShareCard({ kind: 'badge', id: fresh[0].id }) : go('Progress')),
+      duration: 8000,
     });
+    // a badge is a happy moment: the store's rating prompt may show (review.js decides if it's time)
+    const ask = setTimeout(askForReview, 2500);
+    return () => clearTimeout(ask);
   }, [state.ready, state.sessions, state.tasks, state.exams, state.cards, state.archive, state.achievements]); // eslint-disable-line react-hooks/exhaustive-deps
   useGroupBoards({
     enabled: cloudConfigured && !!user && state.ready,
@@ -180,6 +189,14 @@ function Shell({ route }) {
     }
     const open = (url) => {
       if (url && url.startsWith(appUrl('share')) && /[?&][dg]=/.test(url)) setIncoming(url);
+      // a classroom invite (the website's /join page): Classrooms → Join, with the code filled in
+      const room = url && url.startsWith(appUrl('classroom')) && url.match(/[?&]c=([A-Za-z0-9-]{4,12})/);
+      if (room) {
+        openClassroomJoin(room[1]);
+        let tries = 0;
+        const goJoin = () => (navRef.isReady() ? navRef.navigate('Classrooms') : ++tries < 20 && setTimeout(goJoin, 250));
+        goJoin();
+      }
       const shortcut = shortcutFromUrl(url); // a long-press shortcut on Android arrives as a link
       if (shortcut) runShortcut.current(shortcut);
     };
@@ -359,6 +376,7 @@ function Shell({ route }) {
 
       <ShortcutsSheet visible={shortcutHelp} onClose={() => setShortcutHelp(false)} />
       <PremiumHost />
+      <ShareCardHost />
       <JoinGroupSheet
         visible={!!incoming}
         initialText={incoming || ''}

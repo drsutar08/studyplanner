@@ -311,9 +311,12 @@ const AREAS = [
       {
         name: 'Achievements and streak protection (new)',
         what: 'Badges for study streaks, hours of focus, sessions, tasks done, finished exam prep plans and flashcards learnt, 18 in all. Badges not yet earned show how close they are, and a new badge pops up once when it’s earned. Streak protection means one missed day a week doesn’t break a streak, as long as the days either side were studied.',
-        how: ['Progress → Achievements. “Almost there” lists the badges closest to being earned.'],
+        how: [
+          'Progress → Achievements. “Almost there” lists the badges closest to being earned.',
+          'Share a win (new): tap an earned badge, or “Share my streak”, to get a picture of it with the ClassNest name and website, then Share it to a story, WhatsApp and so on. The message for a new badge has a Share button too.',
+        ],
         tip: 'Two missed days in a row still end a streak. The dashboard, profile and report all count the streak the same way.',
-        shots: [['41-achievements.png', 'Achievements, with the badges closest to being earned']],
+        shots: [['41-achievements.png', 'Achievements, with the badges closest to being earned'], ['60-share-card.png', 'A badge as a picture to share']],
         mobileShots: [['42-achievements.png', 'Achievements']],
       },
       {
@@ -389,7 +392,7 @@ const AREAS = [
       {
         name: 'Live study groups',
         what: 'A student shares their classes, exams and breaks with classmates through a link or QR code. Classmates who join get them in their own calendar, and when the owner changes something, everyone’s copy updates by itself. Private things (attendance, scores, notes, homework, tasks) are never shared.',
-        how: ['Settings → Share my timetable → choose what to share → Create live link, then copy, share or show the QR code.', 'The owner sees how many members each group has, and can stop sharing.'],
+        how: ['Settings → Share my timetable → choose what to share → Create live link, then copy, share or show the QR code.', 'The owner sees how many members each group has, and can stop sharing.', 'On a phone the link is an invite page on the ClassNest website (new): it opens the app for a classmate who has it, and sends one who doesn’t to Google Play first.'],
         shots: [['33-share-live-group.png', 'Sharing a live group with a link and QR code']],
       },
       {
@@ -429,7 +432,7 @@ const AREAS = [
         what: 'A teacher makes a classroom and shares study materials with their own students only: PDFs, photos of the board, Word, PowerPoint and Excel files (up to 20 MB each), web links such as videos, and notes. Students join with the classroom’s 8-letter code, and the teacher approves each one. Students who aren’t approved, and anyone else, can’t see anything.',
         how: [
           'Menu → Classrooms → Create → give it a name (e.g. “Physics 10-B”) and a subject → Create classroom.',
-          'Share the code with the class (the Share button sends it by WhatsApp, email and so on).',
+          'Share the code with the class (the Share button sends it by WhatsApp, email and so on). The message now carries an invite link too: tapping it opens Join with the code already filled in, or Google Play for a student without the app.',
           'Students tab: Approve or Decline each request. Remove a student at any time, or make a new code if the old one is passed around.',
           'Materials tab → Add material → File, Link or Note. Pin important ones to the top; the bin deletes one (tap twice).',
           'Reports tab: what students reported about your materials (never who sent it). Resolve a report, or delete the material.',
@@ -515,6 +518,10 @@ const AREAS = [
           'The student’s tasks and subjects are safe: they are in their account and appear again after the update.',
         ],
         tip: 'Only in the phone apps. The web version is always the newest.',
+      },
+      {
+        name: 'Rate the app (new)',
+        what: 'Now and then, at a good moment (a new badge, a finished flashcard review), the phone shows Google Play’s own “Rate this app” box, without leaving the app. It never shows in the first 3 days, during a focus session or a review, or together with an ad, at most once every 4 months and 3 times in all; Google Play may show it less often.',
       },
     ],
   },

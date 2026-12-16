@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassNest for teachers: share notes and files with your class</title>
+<meta name="description" content="Create a free ClassNest classroom, share one link with your class, and give every student your notes, files and links in the same app they use to plan homework and exams.">
+<meta property="og:title" content="ClassNest for teachers">
+<meta property="og:description" content="One link for your whole class: notes, files and links next to their homework and exam plans. Free.">
+<meta property="og:image" content="/img/feature-graphic.png">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FAFAFC">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FAFAFC; color: #111827; font-family: Inter, 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  .w { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header.site { position: sticky; top: 0; z-index: 20; background: rgba(250, 250, 252, .82); -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid rgba(17, 24, 39, .06); }
+  .bar { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -.2px; text-decoration: none; color: #111827; }
+  .brand img { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 2px 6px rgba(91, 108, 240, .25); }
+  .right { display: flex; align-items: center; gap: 6px; }
+  .links { display: flex; gap: 2px; font-size: 15px; }
+  .links a { text-decoration: none; color: #4B5563; padding: 8px 14px; border-radius: 999px; transition: background .15s, color .15s; }
+  .links a:hover, .links a.on { background: #EEF0FF; color: #3730A3; }
+  .get { margin-left: 8px; text-decoration: none; background: #111827; color: #fff; font-size: 14.5px; font-weight: 600; padding: 9px 16px; border-radius: 999px; transition: transform .15s; }
+  .get:hover { transform: translateY(-1px); }
+  .hero { padding-top: 48px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; }
+  .kicker { display: inline-block; font-size: 13px; font-weight: 700; color: #4F46E5; background: #EEF0FF; padding: 6px 12px; border-radius: 999px; margin-bottom: 16px; }
+  h1 { font-size: 56px; line-height: 1.05; letter-spacing: -1.7px; font-weight: 800; }
+  h1 span { color: #5B6CF0; }
+  .lead { font-size: 18px; color: #6B7280; line-height: 1.55; margin-top: 18px; max-width: 520px; }
+  .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .play { display: inline-flex; align-items: center; gap: 10px; background: #111827; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; transition: transform .15s; }
+  .play:hover, .soft:hover { transform: translateY(-2px); }
+  .play span { line-height: 1.15; }
+  .play small { display: block; font-size: 11px; font-weight: 400; opacity: .75; letter-spacing: .3px; }
+  .soft { display: inline-flex; align-items: center; background: #fff; border: 1px solid #E5E7EB; color: #111827; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; transition: transform .15s; }
+  .invite { border-radius: 28px; background: linear-gradient(150deg, #5B6CF0, #7B5CF6); color: #fff; padding: 30px; position: relative; overflow: hidden; box-shadow: 0 30px 60px rgba(91, 108, 240, .25); }
+  .invite::before { content: ''; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: rgba(255, 255, 255, .09); top: -120px; right: -100px; }
+  .invite small { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; opacity: .8; }
+  .invite .name { font-size: 22px; font-weight: 800; margin-top: 6px; }
+  .invite .code { margin-top: 18px; background: rgba(255, 255, 255, .16); border-radius: 16px; padding: 16px; text-align: center; font-size: 32px; font-weight: 800; letter-spacing: 4px; }
+  .invite .row { display: flex; gap: 10px; margin-top: 14px; }
+  .invite .row div { flex: 1; background: rgba(255, 255, 255, .12); border-radius: 14px; padding: 12px; font-size: 14px; }
+  .invite .row b { display: block; font-size: 22px; }
+  .chat { margin-top: 14px; background: #fff; color: #111827; border-radius: 16px 16px 16px 4px; padding: 12px 14px; font-size: 14px; line-height: 1.45; }
+  .chat u { color: #4F46E5; text-decoration: none; font-weight: 600; }
+  section { margin-top: 80px; }
+  h2 { font-size: 36px; letter-spacing: -.8px; }
+  .sub { color: #6B7280; font-size: 17px; margin-top: 8px; line-height: 1.5; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  .step { background: #fff; border: 1px solid #ECEEF5; border-radius: 22px; padding: 26px; }
+  .step .n { width: 36px; height: 36px; border-radius: 12px; background: #EEF0FF; color: #4F46E5; display: grid; place-items: center; font-weight: 800; }
+  .step h3 { font-size: 19px; margin: 16px 0 6px; }
+  .step p { color: #6B7280; line-height: 1.55; }
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+  .tile { border-radius: 24px; padding: 26px; }
+  .tile h3 { font-size: 20px; margin: 10px 0 6px; letter-spacing: -.2px; }
+  .tile p { line-height: 1.5; }
+  .tile svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .wide { grid-column: span 2; }
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .faq div { background: #fff; border: 1px solid #ECEEF5; border-radius: 20px; padding: 22px 24px; }
+  .faq h3 { font-size: 17px; margin-bottom: 6px; }
+  .faq p { color: #6B7280; line-height: 1.55; }
+  .cta { margin-top: 80px; border-radius: 28px; background: #111827; color: #fff; padding: 48px 32px; text-align: center; }
+  .cta h2 { margin-bottom: 10px; }
+  .cta p { color: #9CA3AF; font-size: 18px; margin: 0 auto 26px; max-width: 620px; line-height: 1.5; }
+  .cta .ctas { justify-content: center; }
+  .cta .play { background: #fff; color: #111827; }
+  .cta .soft { background: transparent; color: #fff; border-color: #374151; }
+  footer { border-top: 1px solid #ECEEF5; margin-top: 72px; }
+  footer .w { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: #6B7280; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: #111827; }
+  @media (max-width: 860px) {
+    h1 { font-size: 40px; letter-spacing: -1.2px; }
+    .links { display: none; }
+    .get { margin-left: 0; }
+    .hero, .steps, .faq { grid-template-columns: 1fr; }
+    .bento { grid-template-columns: 1fr; }
+    .wide { grid-column: auto; }
+    section { margin-top: 56px; }
+    h2 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="w bar">
+    <a class="brand" href="/"><img src="/icon-192.png" alt="">ClassNest</a>
+    <div class="right">
+      <nav class="links"><a href="/#features">Features</a><a class="on" href="/teachers">For teachers</a><a href="/privacy">Privacy</a><a href="mailto:drsutar08@gmail.com">Support</a></nav>
+      <a class="get" href="https://play.google.com/store/apps/details?id=com.studyly.studyplanner.app&amp;referrer=utm_source%3Dteachers">Get the app</a>
+    </div>
+  </div>
+</header>
+
+<main class="w">
+  <div class="hero">
+    <div>
+      <span class="kicker">For teachers and tutors</span>
+      <h1>One link, and your <span>whole class</span> is set up.</h1>
+      <p class="lead">Create a classroom in ClassNest for free, send one link to your class group, and every student gets your notes, files and links in the same app they already use to plan homework and exams.</p>
+      <div class="ctas">
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.studyly.studyplanner.app&amp;referrer=utm_source%3Dteachers">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17 8.4-3.5 3.6L17 15.6l3.9-2.2c1.1-.6 1.1-2.2 0-2.8z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.3 0L17 8.4 13.5 12z"/><path fill="#EA4335" d="M13.5 12 17 15.6 4.9 22.2c-.5.3-1 .3-1.3 0z"/></svg>
+          <span><small>GET IT ON</small>Google Play</span>
+        </a>
+        <a class="soft" href="#how">How it works</a>
+      </div>
+    </div>
+    <div class="invite" aria-hidden="true">
+      <small>Classroom</small>
+      <div class="name">Physics 10-B</div>
+      <div class="code">K7QM-2XHD</div>
+      <div class="row"><div><b>32</b>students</div><div><b>18</b>materials</div></div>
+      <div class="chat">Join my classroom "Physics 10-B" on ClassNest. Tap to join: <u>classnest-2hy.pages.dev/join</u></div>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2>Set up in two minutes</h2>
+    <p class="sub">No school IT, no spreadsheets of student emails.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Create a classroom</h3><p>Open the menu, then Classrooms, then Create. Give it a name like "Physics 10-B". You get a classroom code and an invite link.</p></div>
+      <div class="step"><div class="n">2</div><h3>Send the link</h3><p>Share it in your class WhatsApp group or on the board. Students tap it, get the app if they need it, and ask to join.</p></div>
+      <div class="step"><div class="n">3</div><h3>Approve and share</h3><p>Approve your students, then add notes, files and links. Pin the important ones. Students see what’s new as soon as they open the app.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Built for a real class</h2>
+    <p class="sub">Everything a student needs from you, next to the plan they already follow.</p>
+    <div class="bento">
+      <div class="tile wide" style="background:#EEF0FF">
+        <span style="color:#4F46E5"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+        <h3>Notes, files and links in one place</h3>
+        <p style="color:#3730A3">PDFs, slides, Word and Excel files, photos, web links and short notes. Pin what matters, so it stays at the top.</p>
+      </div>
+      <div class="tile" style="background:#E7F8EF">
+        <span style="color:#059669"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3>Only your students</h3>
+        <p style="color:#065F46">Nobody sees a thing until you approve them. Students see your name, never each other's.</p>
+      </div>
+      <div class="tile" style="background:#FFF4DE">
+        <span style="color:#D97706"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+        <h3>They don't miss it</h3>
+        <p style="color:#92400E">Anything new shows up with a "new" badge and an alert when students open the app, so you don't have to chase anyone.</p>
+      </div>
+      <div class="tile" style="background:#FCE8F3">
+        <span style="color:#DB2777"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        <h3>Homework and exams planned</h3>
+        <p style="color:#9D174D">Students plan homework, exam revision and focus time in the same app, with reminders.</p>
+      </div>
+      <div class="tile" style="background:#111827;color:#fff">
+        <span style="color:#FFC861"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span>
+        <h3>Progress reports</h3>
+        <p style="opacity:.75">A student can send you a progress report with focus time, attendance and grades.</p>
+      </div>
+      <div class="tile wide" style="background:#E8F4FD">
+        <span style="color:#2563EB"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg></span>
+        <h3>Safe by design</h3>
+        <p style="color:#1E40AF">Students can report a material that looks wrong, without their name showing, and you resolve it. ClassNest never sells data or shows personalised ads, and under-18s only ever see ads rated for general audiences.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions teachers ask</h2>
+    <div class="faq">
+      <div><h3>Does it cost anything?</h3><p>No. A classroom with up to 200 MB of files is free, and joining one is always free for students. Premium is optional: it adds the AI study helper, removes ads, and lets a teacher run more classrooms.</p></div>
+      <div><h3>What do students need?</h3><p>An Android phone and a free ClassNest account. They join with your link or by typing the classroom code.</p></div>
+      <div><h3>Can I teach more than one class?</h3><p>Yes. The free plan includes one classroom; with Premium you can run up to 10, one for each class or batch, with 5 GB of files. Each has its own code, students and materials.</p></div>
+      <div><h3>Who can see student data?</h3><p>Only the student. You see the names of students who ask to join, and anything a student chooses to send you. Read the <a href="/privacy">privacy policy</a>.</p></div>
+      <div><h3>Can I remove a student?</h3><p>Yes, at any time. You can also reset the classroom code, so the old one stops working.</p></div>
+      <div><h3>We're a school or a coaching centre.</h3><p>Great. Email us and we'll help you set up a classroom for every batch.</p></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Bring ClassNest to your class</h2>
+    <p>Set up your first classroom today, or tell us about your school or coaching centre and we'll help you get every batch started.</p>
+    <div class="ctas">
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.studyly.studyplanner.app&amp;referrer=utm_source%3Dteachers">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17 8.4-3.5 3.6L17 15.6l3.9-2.2c1.1-.6 1.1-2.2 0-2.8z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.3 0L17 8.4 13.5 12z"/><path fill="#EA4335" d="M13.5 12 17 15.6 4.9 22.2c-.5.3-1 .3-1.3 0z"/></svg>
+        <span><small>GET IT ON</small>Google Play</span>
+      </a>
+      <a class="soft" href="mailto:drsutar08@gmail.com?subject=ClassNest%20for%20our%20school">Email us about your school</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <span>© 2026 ClassNest</span>
+    <nav><a href="/">Home</a><a href="/teachers">For teachers</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a><a href="/delete-account">Delete your account</a></nav>
+  </div>
+</footer>
+</body>
+</html>

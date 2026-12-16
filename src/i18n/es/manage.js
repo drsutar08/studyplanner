@@ -843,7 +843,7 @@ export default {
     codeA11y: 'Código del aula {code}',
     codeHelp: 'Da este código a tus alumnos. Apruebas a cada uno en Alumnos.',
     shareCode: 'Compartir',
-    shareMessage: 'Únete a mi aula "{name}" en ClassNest ({teacher}). Abre el menú → Aulas → Unirse con un código e ingresa {code}.',
+    shareMessage: 'Únete a mi aula "{name}" en ClassNest ({teacher}). Abre el menú → Aulas → Unirse con un código e ingresa {code}.\n{link}',
     materialsTab: 'Materiales',
     studentsTab: 'Alumnos',
     studentsTabWaiting: 'Alumnos ({count} esperando)',

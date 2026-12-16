@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're invited to ClassNest</title>
+<meta name="description" content="Someone invited you to study together on ClassNest, the free study planner for homework, exams and your timetable.">
+<meta property="og:title" content="You're invited to study together on ClassNest">
+<meta property="og:description" content="Tap to join. ClassNest is the free study planner for homework, exams and your timetable.">
+<meta property="og:image" content="/img/feature-graphic.png">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FAFAFC">
+<!-- The invite page that study-group and classroom links point at (src/site.js):
+       /join#g=<id>.<code>   a live study group   -> opens studyplanner://share?g=<id>.<code>
+       /join#c=ABCDEFGH      a classroom's code   -> opens studyplanner://classroom?c=ABCDEFGH
+     On Android, "Open in ClassNest" is an intent link: it opens the app if it's installed, Google Play if not.
+     The code stays after the #, so it's never sent to the server. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FAFAFC; color: #111827; font-family: Inter, 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, p { margin: 0; }
+  a { color: inherit; }
+  .w { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header.site { position: sticky; top: 0; z-index: 20; background: rgba(250, 250, 252, .82); -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid rgba(17, 24, 39, .06); }
+  .bar { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -.2px; text-decoration: none; color: #111827; }
+  .brand img { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 2px 6px rgba(91, 108, 240, .25); }
+  main { padding: 48px 24px 72px; display: flex; justify-content: center; }
+  .card { width: 100%; max-width: 520px; border-radius: 28px; overflow: hidden; background: #fff; border: 1px solid #ECEEF5; box-shadow: 0 30px 60px rgba(17, 24, 39, .08); }
+  .top { position: relative; overflow: hidden; background: linear-gradient(150deg, #5B6CF0, #7B5CF6); color: #fff; padding: 36px 32px 32px; text-align: center; }
+  .top::before, .top::after { content: ''; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .09); }
+  .top::before { width: 260px; height: 260px; top: -110px; right: -90px; }
+  .top::after { width: 170px; height: 170px; bottom: -80px; left: -60px; }
+  .top img { width: 72px; height: 72px; border-radius: 20px; box-shadow: 0 10px 24px rgba(17, 24, 39, .25); position: relative; }
+  .pill { display: inline-block; margin-top: 18px; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .18); }
+  h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.6px; font-weight: 800; margin-top: 12px; position: relative; }
+  .top p { margin-top: 8px; opacity: .88; line-height: 1.5; position: relative; }
+  .body { padding: 28px 32px 32px; }
+  .code { text-align: center; margin-bottom: 22px; }
+  .code small { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #6B7280; margin-bottom: 6px; }
+  .code b { font-size: 34px; letter-spacing: 4px; font-variant-numeric: tabular-nums; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px 20px; border-radius: 14px; font-size: 16px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; transition: transform .15s; font-family: inherit; }
+  .btn:hover { transform: translateY(-1px); }
+  .primary { background: #5B6CF0; color: #fff; }
+  .dark { background: #111827; color: #fff; margin-top: 10px; }
+  .ghost { background: #F3F4F8; color: #111827; margin-top: 10px; }
+  .dark span { line-height: 1.15; text-align: left; }
+  .dark small { display: block; font-size: 11px; font-weight: 400; opacity: .75; letter-spacing: .3px; }
+  ol { margin: 24px 0 0; padding: 18px 18px 18px 38px; background: #F7F8FC; border-radius: 16px; color: #4B5563; line-height: 1.6; font-size: 15px; }
+  .note { margin-top: 16px; font-size: 13px; color: #9CA3AF; text-align: center; line-height: 1.5; }
+  .hidden { display: none !important; }
+  footer { border-top: 1px solid #ECEEF5; }
+  footer .w { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: #6B7280; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: #111827; }
+  @media (max-width: 560px) { main { padding: 24px 16px 48px; } .top, .body { padding-left: 22px; padding-right: 22px; } h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="w bar">
+    <a class="brand" href="/"><img src="/icon-192.png" alt="">ClassNest</a>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="top">
+      <img src="/icon-192.png" alt="">
+      <div><span class="pill" id="kind">Invitation</span></div>
+      <h1 id="title">You're invited to ClassNest</h1>
+      <p id="sub">The free study planner for homework, exams and your timetable.</p>
+    </div>
+    <div class="body">
+      <div class="code hidden" id="codeBox"><small>Classroom code</small><b id="code"></b></div>
+      <a class="btn primary" id="open" href="#">Open in ClassNest</a>
+      <a class="btn dark" id="play" href="https://play.google.com/store/apps/details?id=com.studyly.studyplanner.app&amp;referrer=utm_source%3Dinvite">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17 8.4-3.5 3.6L17 15.6l3.9-2.2c1.1-.6 1.1-2.2 0-2.8z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.3 0L17 8.4 13.5 12z"/><path fill="#EA4335" d="M13.5 12 17 15.6 4.9 22.2c-.5.3-1 .3-1.3 0z"/></svg>
+        <span><small>DON'T HAVE IT YET?</small>Get it on Google Play</span>
+      </a>
+      <button class="btn ghost hidden" id="copy" type="button">Copy the invite link</button>
+      <ol id="steps">
+        <li>Get ClassNest from Google Play (it's free) and sign in.</li>
+        <li>Come back to this page and tap <b>Open in ClassNest</b>.</li>
+      </ol>
+      <p class="note" id="note">ClassNest is on Android now. On a computer? Open this page on your phone.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="w">
+    <span>© 2026 ClassNest</span>
+    <nav><a href="/">Home</a><a href="/teachers">For teachers</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var PKG = 'com.studyly.studyplanner.app';
+    var PLAY = 'https://play.google.com/store/apps/details?id=' + PKG + '&referrer=utm_source%3Dinvite';
+    var hash = location.hash.slice(1);
+    var g = hash.match(/(?:^|&)g=([0-9a-f-]{36}\.[0-9a-f]{16,64})/i);
+    var c = hash.match(/(?:^|&)c=([A-Za-z0-9]{4,12})/);
+    var $ = function (id) { return document.getElementById(id); };
+    var path = null;
+    if (g) {
+      path = 'share?g=' + g[1].toLowerCase();
+      $('kind').textContent = 'Study group';
+      $('title').textContent = "You're invited to a study group";
+      $('sub').textContent = "Get the group's timetable, exams and shared tasks, and see when friends are studying.";
+    } else if (c) {
+      var code = c[1].toUpperCase();
+      path = 'classroom?c=' + code;
+      $('kind').textContent = 'Classroom';
+      $('title').textContent = "You're invited to a classroom";
+      $('sub').textContent = 'Your teacher shares notes, files and links here, only with the students they approve.';
+      $('code').textContent = code.length === 8 ? code.slice(0, 4) + '-' + code.slice(4) : code;
+      $('codeBox').classList.remove('hidden');
+      $('steps').innerHTML = '<li>Get ClassNest from Google Play (it\'s free) and sign in.</li><li>Tap <b>Open in ClassNest</b> here, or in the app open the menu → Classrooms → Join with a code, and enter the code above.</li>';
+    }
+    var android = /Android/i.test(navigator.userAgent);
+    if (!path) {
+      // no invite in the link: just the app
+      $('open').classList.add('hidden');
+      $('steps').classList.add('hidden');
+      $('play').querySelector('small').textContent = 'GET IT ON';
+      $('play').querySelector('span').lastChild.textContent = 'Google Play';
+      return;
+    }
+    // Android: open the app if it's there, otherwise Google Play. Elsewhere: the app's own link.
+    $('open').href = android
+      ? 'intent://' + path + '#Intent;scheme=studyplanner;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end'
+      : 'studyplanner://' + path;
+    if (android) $('note').classList.add('hidden');
+    if (navigator.clipboard) {
+      $('copy').classList.remove('hidden');
+      $('copy').addEventListener('click', function () {
+        navigator.clipboard.writeText(location.href).then(function () { $('copy').textContent = 'Copied'; });
+      });
+    }
+  })();
+</script>
+</body>
+</html>

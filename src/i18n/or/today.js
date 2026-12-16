@@ -14,6 +14,9 @@ export default {
     earnedOne: 'ନୂଆ ବ୍ୟାଜ୍: {name}',
     earnedMany: { one: 'ଆପଣ 1ଟି ବ୍ୟାଜ୍ ପାଇଲେ', other: 'ଆପଣ {count}ଟି ବ୍ୟାଜ୍ ପାଇଲେ' },
     see: 'ବ୍ୟାଜ୍ ଦେଖନ୍ତୁ',
+    share: 'ସେୟାର କରନ୍ତୁ',
+    shareStreak: 'ମୋ ଷ୍ଟ୍ରିକ୍ ସେୟାର କରନ୍ତୁ',
+    shareA11y: '{name} କୁ ଛବି ଭାବେ ସେୟାର କରନ୍ତୁ',
     names: {
       streak: { one: '1 ଦିନର ଧାରା', other: '{count} ଦିନର ଧାରା' },
       hours: { one: '1 ଘଣ୍ଟା ଫୋକସ୍', other: '{count} ଘଣ୍ଟା ଫୋକସ୍' },
@@ -21,6 +24,23 @@ export default {
       tasks: { one: '1ଟି କାମ ସମ୍ପୂର୍ଣ୍ଣ', other: '{count}ଟି କାମ ସମ୍ପୂର୍ଣ୍ଣ' },
       prep: { one: 'ପ୍ରଥମ ପ୍ରସ୍ତୁତି ଯୋଜନା ସମ୍ପୂର୍ଣ୍ଣ', other: '{count}ଟି ପ୍ରସ୍ତୁତି ଯୋଜନା ସମ୍ପୂର୍ଣ୍ଣ' },
       cards: { one: '1ଟି ଫ୍ଲାସକାର୍ଡ ମନେ ରହିଲା', other: '{count}ଟି ଫ୍ଲାସକାର୍ଡ ମନେ ରହିଲା' },
+    },
+  },
+  // Share cards (ShareCard.js): a picture of a win to post or send
+  shareCard: {
+    title: 'ଆପଣଙ୍କ ସଫଳତା ସେୟାର କରନ୍ତୁ',
+    share: 'ସେୟାର କରନ୍ତୁ',
+    notNow: 'ଏବେ ନୁହେଁ',
+    shareA11y: '{name} କୁ ଛବି ଭାବେ ସେୟାର କରନ୍ତୁ',
+    tagline: 'ହୋମୱର୍କ, ପରୀକ୍ଷା ଓ ଫୋକସ୍ ଗୋଟିଏ ଆପରେ',
+    text: '{line}, ClassNest ସହିତ, ମାଗଣା ଷ୍ଟଡି ପ୍ଲାନର: {url}',
+    lines: {
+      streak: { one: 'ମୁଁ ଆଜି ପଢ଼ିଲି ଓ ମୋ ଷ୍ଟ୍ରିକ୍ ଆରମ୍ଭ କଲି', other: 'ମୁଁ ଲଗାତାର {count} ଦିନ ପଢ଼ିଛି' },
+      hours: { one: 'ଧ୍ୟାନ ଦେଇ ପଢ଼ିବାର ମୋ ପ୍ରଥମ ଘଣ୍ଟା', other: 'ଏପର୍ଯ୍ୟନ୍ତ {count} ଘଣ୍ଟା ଧ୍ୟାନ ଦେଇ ପଢ଼ା' },
+      sessions: { one: 'ମୋ ପ୍ରଥମ ଫୋକସ୍ ସେସନ୍ ସରିଲା', other: '{count}ଟି ଫୋକସ୍ ସେସନ୍ ସରିଲା' },
+      tasks: { one: 'ମୋ ପ୍ରଥମ କାମ ସରିଲା', other: '{count}ଟି କାମ ସରିଲା' },
+      prep: { one: 'ମୁଁ ମୋ ପ୍ରଥମ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି ପ୍ଲାନ୍ ସାରିଲି', other: '{count}ଟି ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି ପ୍ଲାନ୍ ସରିଲା' },
+      cards: { one: 'ମୋ ପ୍ରଥମ ଫ୍ଲାସକାର୍ଡ ମନେ ରହିଲା', other: '{count}ଟି ଫ୍ଲାସକାର୍ଡ ମନେ ରହିଲା' },
     },
   },
   // The progress report to share (progressReport.js, ProgressReportSheet)

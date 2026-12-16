@@ -14,6 +14,9 @@ export default {
     earnedOne: 'नया बैज: {name}',
     earnedMany: { one: 'आपको 1 बैज मिला', other: 'आपको {count} बैज मिले' },
     see: 'बैज देखें',
+    share: 'शेयर करें',
+    shareStreak: 'मेरी स्ट्रीक शेयर करें',
+    shareA11y: '{name} को तस्वीर के रूप में शेयर करें',
     names: {
       streak: { one: '1 दिन की लय', other: '{count} दिन की लय' },
       hours: { one: '1 घंटा फ़ोकस', other: '{count} घंटे फ़ोकस' },
@@ -21,6 +24,23 @@ export default {
       tasks: { one: '1 टास्क पूरा', other: '{count} टास्क पूरे' },
       prep: { one: 'पहली तैयारी योजना पूरी', other: '{count} तैयारी योजनाएँ पूरी' },
       cards: { one: '1 फ़्लैशकार्ड याद', other: '{count} फ़्लैशकार्ड याद' },
+    },
+  },
+  // Share cards (ShareCard.js): a picture of a win to post or send
+  shareCard: {
+    title: 'अपनी जीत शेयर करें',
+    share: 'शेयर करें',
+    notNow: 'अभी नहीं',
+    shareA11y: '{name} को तस्वीर के रूप में शेयर करें',
+    tagline: 'होमवर्क, परीक्षा और फ़ोकस एक ही ऐप में',
+    text: '{line}, ClassNest के साथ, मुफ़्त स्टडी प्लानर: {url}',
+    lines: {
+      streak: { one: 'मैंने आज पढ़ाई की और अपनी स्ट्रीक शुरू की', other: 'मैंने लगातार {count} दिन पढ़ाई की' },
+      hours: { one: 'ध्यान से पढ़ाई का मेरा पहला घंटा', other: 'अब तक {count} घंटे ध्यान से पढ़ाई' },
+      sessions: { one: 'मेरा पहला फ़ोकस सेशन पूरा', other: '{count} फ़ोकस सेशन पूरे' },
+      tasks: { one: 'मेरा पहला काम पूरा', other: '{count} काम पूरे' },
+      prep: { one: 'मैंने अपना पहला परीक्षा तैयारी प्लान पूरा किया', other: '{count} परीक्षा तैयारी प्लान पूरे' },
+      cards: { one: 'मेरा पहला फ़्लैशकार्ड याद हुआ', other: '{count} फ़्लैशकार्ड याद हुए' },
     },
   },
   // The progress report to share (progressReport.js, ProgressReportSheet)

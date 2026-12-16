@@ -1,13 +1,14 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, themedStyles } from '../theme';
 import { t } from '../i18n';
 import { formatDate, parseKey } from '../dates';
 import { badges, nextUp, BADGE_ICONS } from '../achievements';
 import { protectedStreak } from '../stats';
+import { openShareCard, BADGE_TINT } from './ShareCard';
 
-const TINT = { streak: '#E8590C', hours: '#2E86DE', sessions: '#5B3FD9', tasks: '#157A52', prep: '#B93636', cards: '#7A5CFA' };
+const TINT = BADGE_TINT;
 
 // "7-day streak", "10 hours of focus"... from a badge id (`${group}-${target}`)
 export const badgeName = (id) => {
@@ -39,6 +40,14 @@ export default function AchievementsCard({ state, today, weekStart = 0 }) {
       ) : (
         <Text style={styles.hint}>{t('badges.protectionHint')}</Text>
       )}
+      {streak.days >= 2 ? (
+        <Pressable onPress={() => openShareCard({ kind: 'streak', days: streak.days })} style={styles.shareStreak} accessibilityRole="button" accessibilityLabel={t('badges.shareA11y', { name: t('badges.names.streak', { count: streak.days }) })}>
+          <Ionicons name="flame" size={16} color="#E8590C" />
+          <Text style={styles.shareStreakText}>{t('badges.names.streak', { count: streak.days })}</Text>
+          <Ionicons name="share-social-outline" size={16} color={colors.accent} />
+          <Text style={styles.shareStreakLink}>{t('badges.shareStreak')}</Text>
+        </Pressable>
+      ) : null}
 
       {next.length ? <Text style={styles.section}>{t('badges.nextUp')}</Text> : null}
       {next.map((b) => (
@@ -58,13 +67,14 @@ export default function AchievementsCard({ state, today, weekStart = 0 }) {
 
       <View style={styles.grid}>
         {list.map((b) => (
-          <View key={b.id} style={[styles.badge, !b.earned && styles.locked]} accessibilityLabel={b.earned ? t('badges.earnedA11y', { name: badgeName(b.id), date: b.earnedAt ? shortDay(b.earnedAt) : t('badges.today') }) : t('badges.lockedA11y', { name: badgeName(b.id), value: b.value, target: b.target })}>
+          // an earned badge can be shared as a picture (ShareCard.js)
+          <Pressable key={b.id} disabled={!b.earned} onPress={() => openShareCard({ kind: 'badge', id: b.id })} style={[styles.badge, !b.earned && styles.locked]} accessibilityRole={b.earned ? 'button' : undefined} accessibilityHint={b.earned ? t('badges.shareA11y', { name: badgeName(b.id) }) : undefined} accessibilityLabel={b.earned ? t('badges.earnedA11y', { name: badgeName(b.id), date: b.earnedAt ? shortDay(b.earnedAt) : t('badges.today') }) : t('badges.lockedA11y', { name: badgeName(b.id), value: b.value, target: b.target })}>
             <View style={[styles.medal, { backgroundColor: b.earned ? TINT[b.group] : colors.line }]}>
               <Ionicons name={b.earned ? BADGE_ICONS[b.group] : 'lock-closed'} size={18} color={b.earned ? '#fff' : colors.muted} />
             </View>
             <Text style={styles.badgeName} numberOfLines={2}>{badgeName(b.id)}</Text>
             <Text style={styles.badgeMeta}>{b.earned ? (b.earnedAt ? shortDay(b.earnedAt) : t('badges.today')) : `${b.value} / ${b.target}`}</Text>
-          </View>
+          </Pressable>
         ))}
       </View>
     </View>
@@ -79,6 +89,9 @@ const styles = themedStyles(() => ({
   saved: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 12, backgroundColor: colors.successSoft, marginTop: 12 },
   savedText: { flex: 1, fontSize: 13, color: colors.ink, lineHeight: 18 },
   hint: { fontSize: 12, color: colors.muted, marginTop: 8, lineHeight: 17 },
+  shareStreak: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10, paddingVertical: 9, paddingHorizontal: 12, borderRadius: 999, backgroundColor: colors.bg, alignSelf: 'flex-start' },
+  shareStreakText: { fontSize: 13, fontWeight: '800', color: colors.ink, marginRight: 6 },
+  shareStreakLink: { fontSize: 13, fontWeight: '700', color: colors.accent },
   section: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.muted, textTransform: 'uppercase', marginTop: 14, marginBottom: 6 },
   next: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6 },
   icon: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },

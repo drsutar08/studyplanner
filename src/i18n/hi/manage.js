@@ -839,7 +839,7 @@ export default {
     codeA11y: 'क्लासरूम कोड {code}',
     codeHelp: 'यह कोड अपने छात्रों को दें। हर छात्र को आप छात्र टैब में मंज़ूरी देते हैं।',
     shareCode: 'साझा करें',
-    shareMessage: 'ClassNest में मेरे क्लासरूम "{name}" से जुड़ें ({teacher})। मेनू → क्लासरूम → कोड से जुड़ें खोलें, और {code} डालें।',
+    shareMessage: 'ClassNest में मेरे क्लासरूम "{name}" से जुड़ें ({teacher})। मेनू → क्लासरूम → कोड से जुड़ें खोलें, और {code} डालें।\n{link}',
     materialsTab: 'सामग्री',
     studentsTab: 'छात्र',
     studentsTabWaiting: 'छात्र ({count} इंतज़ार में)',

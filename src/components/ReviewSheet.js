@@ -7,6 +7,7 @@ import { dateKey } from '../dates';
 import { useStore } from '../store';
 import { dueCards, nextInterval, intervalUnit, GRADES } from '../flashcards';
 import { useBreakAd } from '../ads';
+import { askForReview } from '../review';
 
 const GRADE_TONE = { again: 'danger', hard: 'warn', good: 'success', easy: 'accent' };
 
@@ -109,7 +110,8 @@ export default function ReviewSheet({ visible, subjectId, title, onClose }) {
               <Pressable
                 onPress={() => {
                   onClose();
-                  if (total) breakAd.atBreak();
+                  // a full-screen ad, or else (never both at once) maybe the store's rating prompt
+                  if (total && !breakAd.atBreak()) askForReview();
                 }}
                 style={styles.show}
                 accessibilityRole="button"

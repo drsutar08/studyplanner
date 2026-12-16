@@ -844,7 +844,7 @@ export default {
     codeA11y: 'କ୍ଲାସରୁମ୍ କୋଡ୍ {code}',
     codeHelp: 'ଏହି କୋଡ୍ ଆପଣଙ୍କ ଛାତ୍ରଛାତ୍ରୀଙ୍କୁ ଦିଅନ୍ତୁ। ଆପଣ ପ୍ରତ୍ୟେକଙ୍କୁ ଛାତ୍ରଛାତ୍ରୀ ଅଧୀନରେ ଅନୁମୋଦନ କରନ୍ତି।',
     shareCode: 'ସେୟାର କରନ୍ତୁ',
-    shareMessage: 'ClassNest ରେ ମୋ କ୍ଲାସରୁମ୍ "{name}"ରେ ଯୋଗ ଦିଅନ୍ତୁ ({teacher})। ମେନୁ → କ୍ଲାସରୁମ୍ → କୋଡ୍ ଦ୍ୱାରା ଯୋଗ ଦିଅନ୍ତୁ ଖୋଲି {code} ଦିଅନ୍ତୁ।',
+    shareMessage: 'ClassNest ରେ ମୋ କ୍ଲାସରୁମ୍ "{name}"ରେ ଯୋଗ ଦିଅନ୍ତୁ ({teacher})। ମେନୁ → କ୍ଲାସରୁମ୍ → କୋଡ୍ ଦ୍ୱାରା ଯୋଗ ଦିଅନ୍ତୁ ଖୋଲି {code} ଦିଅନ୍ତୁ।\n{link}',
     materialsTab: 'ସାମଗ୍ରୀ',
     studentsTab: 'ଛାତ୍ରଛାତ୍ରୀ',
     studentsTabWaiting: 'ଛାତ୍ରଛାତ୍ରୀ ({count} ଅପେକ୍ଷାରେ)',

@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as DocumentPicker from 'expo-document-picker';
 import { colors, radius, shadow, themedStyles } from '../theme';
 import { t } from '../i18n';
+import { classroomInviteUrl } from '../site';
 import { useAuth } from '../auth';
 import { dateKey, formatDue } from '../dates';
 import { openPremium } from './PremiumSheet';
@@ -39,6 +40,15 @@ const initials = (name) => {
 const when = (iso) => formatDue(dateKey(new Date(iso)));
 
 // active: the page is on screen (it reloads each time it comes back)
+// A classroom invite opened from outside (studyplanner://classroom?c=CODE, from the website's /join page): App.js calls
+// openClassroomJoin(code) and goes to Classrooms, which shows Join with the code filled in.
+let pendingCode = '';
+const codeListeners = new Set();
+export const openClassroomJoin = (code) => {
+  pendingCode = cleanCode(code || '');
+  codeListeners.forEach((f) => f());
+};
+
 export default function Classrooms({ active }) {
   const { user } = useAuth();
   const rooms = useClassroomList();
@@ -49,6 +59,19 @@ export default function Classrooms({ active }) {
   const [mine, setMine] = useState([]); // the reports this account sent
   const [roomId, setRoomId] = useState(null);
   const [roomSeenAt, setRoomSeenAt] = useState(null); // when the student last looked, before this visit
+  const [joinCode, setJoinCode] = useState('');
+  useEffect(() => {
+    const take = () => {
+      if (!pendingCode) return;
+      setJoinCode(pendingCode);
+      pendingCode = '';
+      setRoomId(null);
+      setView('join');
+    };
+    take();
+    codeListeners.add(take);
+    return () => codeListeners.delete(take);
+  }, []);
   useEffect(() => {
     if (!active) return undefined;
     let alive = true;
@@ -96,7 +119,7 @@ export default function Classrooms({ active }) {
   } else if (view === 'join') {
     body = (
       <Panel icon="enter" tint="#16A085" title={t('classroom.joinTitle')} sub={t('classroom.joinSub')} onBack={back}>
-        <JoinForm onDone={(c) => reloadClassrooms().then(() => openRoom({ ...c, role: 'student' }))} onBack={back} />
+        <JoinForm initialCode={joinCode} onDone={(c) => reloadClassrooms().then(() => openRoom({ ...c, role: 'student' }))} onBack={back} />
       </Panel>
     );
   } else if (view === 'mine') {
@@ -354,8 +377,8 @@ function CreateForm({ onDone, onBack }) {
 }
 
 // ---------- joining with a code ----------
-function JoinForm({ onDone, onBack }) {
-  const [code, setCode] = useState('');
+function JoinForm({ initialCode = '', onDone, onBack }) {
+  const [code, setCode] = useState(initialCode);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const join = async () => {
@@ -493,7 +516,7 @@ function Room({ room, user, seenAt, wide, onBack }) {
   };
 
   const share = async () => {
-    const message = t('classroom.shareMessage', { name: room.name, teacher: room.teacher_name || t('classroom.aTeacher'), code: formatCode(code) });
+    const message = t('classroom.shareMessage', { name: room.name, teacher: room.teacher_name || t('classroom.aTeacher'), code: formatCode(code), link: classroomInviteUrl(code) });
     try {
       if (Platform.OS === 'web' && navigator.clipboard) {
         await navigator.clipboard.writeText(message);

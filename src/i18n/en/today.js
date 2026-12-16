@@ -14,6 +14,9 @@ export default {
     earnedOne: 'New badge: {name}',
     earnedMany: { one: 'You earned 1 badge', other: 'You earned {count} badges' },
     see: 'See badges',
+    share: 'Share',
+    shareStreak: 'Share my streak',
+    shareA11y: 'Share {name} as a picture',
     names: {
       streak: { one: '1-day streak', other: '{count}-day streak' },
       hours: { one: '1 hour of focus', other: '{count} hours of focus' },
@@ -21,6 +24,23 @@ export default {
       tasks: { one: '1 task done', other: '{count} tasks done' },
       prep: { one: 'First prep plan finished', other: '{count} prep plans finished' },
       cards: { one: '1 flashcard learnt', other: '{count} flashcards learnt' },
+    },
+  },
+  // Share cards (ShareCard.js): a picture of a win to post or send
+  shareCard: {
+    title: 'Share your win',
+    share: 'Share',
+    notNow: 'Not now',
+    shareA11y: 'Share {name} as a picture',
+    tagline: 'Homework, exams & focus in one app',
+    text: '{line} with ClassNest, the free study planner: {url}',
+    lines: {
+      streak: { one: 'I studied today and started my streak', other: 'I’ve studied {count} days in a row' },
+      hours: { one: 'My first hour of focused study', other: '{count} hours of focused study so far' },
+      sessions: { one: 'My first focus session is done', other: '{count} focus sessions done' },
+      tasks: { one: 'My first task ticked off', other: '{count} tasks ticked off' },
+      prep: { one: 'I finished my first exam prep plan', other: '{count} exam prep plans finished' },
+      cards: { one: 'My first flashcard learnt', other: '{count} flashcards learnt' },
     },
   },
   // The progress report to share (progressReport.js, ProgressReportSheet)

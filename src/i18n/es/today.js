@@ -14,6 +14,9 @@ export default {
     earnedOne: 'Nueva insignia: {name}',
     earnedMany: { one: 'Has conseguido 1 insignia', other: 'Has conseguido {count} insignias' },
     see: 'Ver insignias',
+    share: 'Compartir',
+    shareStreak: 'Compartir mi racha',
+    shareA11y: 'Compartir {name} como imagen',
     names: {
       streak: { one: 'Racha de 1 día', other: 'Racha de {count} días' },
       hours: { one: '1 hora de estudio', other: '{count} horas de estudio' },
@@ -21,6 +24,23 @@ export default {
       tasks: { one: '1 tarea hecha', other: '{count} tareas hechas' },
       prep: { one: 'Primer plan de estudio terminado', other: '{count} planes de estudio terminados' },
       cards: { one: '1 tarjeta aprendida', other: '{count} tarjetas aprendidas' },
+    },
+  },
+  // Share cards (ShareCard.js): a picture of a win to post or send
+  shareCard: {
+    title: 'Comparte tu logro',
+    share: 'Compartir',
+    notNow: 'Ahora no',
+    shareA11y: 'Compartir {name} como imagen',
+    tagline: 'Tareas, exámenes y concentración en una app',
+    text: '{line} con ClassNest, el planificador de estudio gratis: {url}',
+    lines: {
+      streak: { one: 'Hoy estudié y empecé mi racha', other: 'Llevo {count} días seguidos estudiando' },
+      hours: { one: 'Mi primera hora de estudio concentrado', other: '{count} horas de estudio concentrado' },
+      sessions: { one: 'Terminé mi primera sesión de concentración', other: '{count} sesiones de concentración terminadas' },
+      tasks: { one: 'Mi primera tarea completada', other: '{count} tareas completadas' },
+      prep: { one: 'Terminé mi primer plan de preparación de examen', other: '{count} planes de preparación de examen terminados' },
+      cards: { one: 'Mi primera tarjeta aprendida', other: '{count} tarjetas aprendidas' },
     },
   },
   // The progress report to share (progressReport.js, ProgressReportSheet)

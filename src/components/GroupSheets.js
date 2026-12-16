@@ -8,6 +8,7 @@ import QrCode from './QrCode';
 import { shareable, readShare, joinPlan, withoutGroup } from '../share';
 import GroupBoardSheet from './GroupBoardSheet';
 import { appUrl } from '../appScheme';
+import { groupInviteUrl } from '../site';
 import { createGroup, ownedGroups, stopSharing, openGroup, groupLink, readGroupLink, reloadOwnedGroups, groupErrorKind } from '../cloud/liveGroups';
 import { usePlan } from '../cloud/plan';
 import { limited } from '../plans';
@@ -92,7 +93,8 @@ export function ShareGroupSheet({ visible, onClose, state, user }) {
 
   const avail = useMemo(() => shareable(state, today), [state, today]);
   const total = (include.classes ? avail.classes.length : 0) + (include.exams ? avail.exams.length : 0) + (include.vacations ? avail.vacations.length : 0);
-  const link = picked ? groupLink(picked, linkBase()) : '';
+  // on a phone, the website's invite page: it opens the app, or gets it from Google Play for someone without it
+  const link = picked ? (Platform.OS === 'web' ? groupLink(picked, linkBase()) : groupInviteUrl(picked)) : '';
 
   const create = async () => {
     if (busy || !total || !name.trim()) return;
