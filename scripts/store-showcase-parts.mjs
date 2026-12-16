@@ -117,3 +117,31 @@ export const tablet = (shot, sw = 1460) => {
     <img src="${img('docs/store/screenshots-tablet/' + shot)}" style="width:${sw}px;display:block">
   </div></div>`;
 };
+
+// a Chromebook: a dark purple-edged lid with a webcam, the 16:9 app screen (sw wide) with a ChromeOS-style shelf
+// along the bottom (launcher, the ClassNest icon, the clock and status icons), and a lighter keyboard base
+export const LAPTOP_BASE = 120; // how far the base reaches past the lid on each side
+export const laptop = (shot, sw = 1440) => {
+  const bz = 24, top = 34, shelf = 44, sh = Math.round(sw * 9 / 16) + shelf, lw = sw + bz * 2, lh = sh + top + bz;
+  const dot = (c) => `<div style="width:26px;height:26px;border-radius:50%;background:${c}"></div>`;
+  return `<div style="position:relative;width:${lw + LAPTOP_BASE * 2}px;height:${lh + 40}px">
+  <div style="position:absolute;left:${LAPTOP_BASE}px;top:0;width:${lw}px;height:${lh}px;border-radius:40px 40px 10px 10px;
+    background:linear-gradient(135deg,#6E57C9 0%,#2B2350 14%,#191530 60%,#4A3B8F 100%);
+    box-shadow:0 50px 100px rgba(50,30,130,.35), inset 0 0 0 3px rgba(255,255,255,.18)">
+    <div style="position:absolute;left:50%;top:12px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#0B0B14;box-shadow:0 0 0 3px #2A2446"></div>
+    <div style="position:absolute;left:${bz}px;top:${top}px;width:${sw}px;height:${sh}px;border-radius:8px;overflow:hidden;background:#fff">
+      <img src="${img('docs/store/screenshots-chromebook/' + shot)}" style="width:${sw}px;display:block">
+      <div style="height:${shelf}px;background:#ECE7FA;border-top:1px solid #DDD5F5;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:600 19px ${FONT};color:${INK}">
+        <div style="width:28px;height:28px;border-radius:50%;border:3px solid ${INK};box-sizing:border-box;opacity:.75"></div>
+        <div style="display:flex;gap:14px;align-items:center">${dot('#C9BEF0')}
+          <img src="${img('assets/splash-icon.png')}" style="width:32px;height:32px;border-radius:9px;box-shadow:0 0 0 3px #fff">${dot('#BFD9F2')}${dot('#F5D3B8')}</div>
+        <div style="display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:4px 14px">
+          <svg width="22" height="18" viewBox="0 0 24 20" fill="${INK}"><path d="M2 7a14 14 0 0 1 20 0l-2.4 2.4a10.6 10.6 0 0 0-15.2 0zM6.2 11.2a8.5 8.5 0 0 1 11.6 0L12 17z"/></svg>
+          <svg width="26" height="14" viewBox="0 0 26 14"><rect x="1" y="1" width="21" height="12" rx="3" fill="none" stroke="${INK}" stroke-width="2"/><rect x="4" y="4" width="13" height="6" rx="1" fill="${INK}"/><rect x="23" y="5" width="2" height="4" rx="1" fill="${INK}"/></svg>
+          <span>9:41</span></div></div>
+    </div></div>
+  <div style="position:absolute;left:0;top:${lh - 4}px;width:${lw + LAPTOP_BASE * 2}px;height:38px;border-radius:6px 6px 30px 30px;
+    background:linear-gradient(180deg,#E7E1FA 0%,#C9BEEE 55%,#A99CDB 100%);box-shadow:0 24px 40px rgba(60,40,140,.28)">
+    <div style="position:absolute;left:50%;top:0;width:240px;height:12px;margin-left:-120px;border-radius:0 0 14px 14px;background:#B5A8E2"></div></div>
+</div>`;
+};

@@ -6,6 +6,8 @@
 // Text: docs/store/listing.json (title, shortDescription, website) and docs/play-store-description.txt (the full description).
 // Images: docs/store/playstore-icon-512.png, docs/store/feature-graphic-1024x500.png, docs/store/listing/*.png (from scripts/make-store-showcase.mjs),
 //         docs/store/listing-tablet/*.png (from scripts/make-store-showcase-tablet.mjs, for the 7- and 10-inch tablet slots).
+// Not here: the Chromebook screenshots (docs/store/listing-chromebook/). The API has no Chromebook slot, so upload
+// them by hand on the main store listing in Play Console (the Chromebook section under the graphics).
 import { Buffer } from 'node:buffer';
 import crypto from 'node:crypto';
 import fs from 'node:fs';

@@ -1,14 +1,18 @@
-// Google Play tablet screenshots (2560 x 1440, 16:9 landscape) in the "showcase" style of the phone slides
-// (scripts/make-store-showcase.mjs): a one-line headline (its second half in the brand colour with a swoosh under it),
-// the app's tablet layout in a landscape tablet on a podium, and floating 3D-style icons on either side.
-// Uses the plain tablet screens from scripts/store-tablet-screenshots.mjs (run that first). One set serves both the
-// 7-inch and the 10-inch tablet slots in Play Console.
-//   node scripts/make-store-showcase-tablet.mjs   -> docs/store/listing-tablet/
+// Google Play tablet and Chromebook screenshots (2560 x 1440, 16:9 landscape) in the "showcase" style of the phone
+// slides (scripts/make-store-showcase.mjs): a one-line headline (its second half in the brand colour with a swoosh
+// under it), the app's wide layout in a landscape tablet or a Chromebook on a podium, and floating 3D-style icons on
+// either side. Uses the plain screens from scripts/store-tablet-screenshots.mjs (run that first, with the same flag).
+// One tablet set serves both the 7-inch and the 10-inch tablet slots in Play Console. The Play API has no Chromebook
+// slot, so the Chromebook set is uploaded by hand (Play Console, Store listing, Chromebook screenshots).
+//   node scripts/make-store-showcase-tablet.mjs                -> docs/store/listing-tablet/
+//   node scripts/make-store-showcase-tablet.mjs --chromebook   -> docs/store/listing-chromebook/
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
-import { ROOT, FONT, INK, BG, BRAND_TEXT, swoosh, disc, card, books, twinkle, tablet, at } from './store-showcase-parts.mjs';
+import { ROOT, FONT, INK, BG, BRAND_TEXT, swoosh, disc, card, books, twinkle, tablet, laptop, LAPTOP_BASE, at } from './store-showcase-parts.mjs';
 
-const OUT = `${ROOT}docs/store/listing-tablet/`;
+const CHROMEBOOK = process.argv.includes('--chromebook');
+const OUT_DIR = CHROMEBOOK ? 'listing-chromebook' : 'listing-tablet';
+const OUT = `${ROOT}docs/store/${OUT_DIR}/`;
 fs.mkdirSync(OUT, { recursive: true });
 const W = 2560, H = 1440;
 
@@ -25,8 +29,11 @@ const SLIDES = [
   ['09-grades.png', 'Track Grades', 'And Your GPA', 'Know the score you need in the next exam.', 'grade', 'chart', 'right'],
 ];
 
-// tablet geometry (matches tablet() in store-showcase-parts.mjs with its default width)
-const TW = 1460 + 60, TX = (W - TW) / 2, TY = 372;
+// device geometry: the width of the part that stands on the podium (the tablet, or the Chromebook's lid) and where the
+// whole drawing goes (matches tablet() and laptop() in store-showcase-parts.mjs with their default widths)
+const TW = CHROMEBOOK ? 1440 + 48 : 1460 + 60;
+const TX = (W - TW) / 2, TY = CHROMEBOOK ? 372 : 372;
+const device = (shot) => (CHROMEBOOK ? `<div style="position:absolute;left:${TX - LAPTOP_BASE}px;top:${TY}px">${laptop(shot)}</div>` : `<div style="position:absolute;left:${TX}px;top:${TY}px">${tablet(shot)}</div>`);
 
 const page = ([shot, l1, l2, sub, left, right, booksSide], i) => `<html><body style="margin:0">
 <div style="width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:${FONT};background:${BG}">
@@ -50,7 +57,7 @@ const page = ([shot, l1, l2, sub, left, right, booksSide], i) => `<html><body st
   <div style="position:absolute;left:${TX - 120}px;top:1236px;width:${TW + 240}px;height:250px;border-radius:50%;background:linear-gradient(180deg,#C4B2FF,#A992F7);box-shadow:0 30px 60px rgba(80,50,180,.25)"></div>
   <div style="position:absolute;left:${TX - 120}px;top:1196px;width:${TW + 240}px;height:230px;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#F7F3FF,#D9CCFF 75%)"></div>
 
-  <div style="position:absolute;left:${TX}px;top:${TY}px">${tablet(shot)}</div>
+  ${device(shot)}
 
   ${at(150, 470, 1.25, disc(left, 'left', 0))}
   ${at(2140, i % 2 ? 560 : 700, 1.25, card(right, 'left', 0, i % 2 ? -10 : 10))}
@@ -74,6 +81,6 @@ for (const [i, slide] of SLIDES.entries()) {
   await p.waitForTimeout(300);
   const name = `${String(i + 1).padStart(2, '0')}-${slide[0].slice(3)}`;
   await p.screenshot({ path: OUT + name });
-  console.log(`  ✓ docs/store/listing-tablet/${name}`);
+  console.log(`  ✓ docs/store/${OUT_DIR}/${name}`);
 }
 await browser.close();

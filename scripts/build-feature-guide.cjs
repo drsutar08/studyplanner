@@ -59,9 +59,12 @@ const phonePair = (file, cap) => {
     caption(cap),
   ];
 };
+// store-*.png and tablet-*.png (scripts/store-guide-images.mjs) are one image in both guides, not an Android/iPhone pair
+const single = (file) => /^(store|tablet)-/.test(file);
 const shot = (file, cap) => {
-  if (MOBILE) return phonePair(file, cap);
   const f = `${SHOTS}/${file}`;
+  if (single(file)) return fs.existsSync(f) ? [image(f, 560, 500), caption(cap)] : [];
+  if (MOBILE) return phonePair(file, cap);
   if (!fs.existsSync(f)) return [];
   const phone = file.includes('phone');
   return [image(f, phone ? 200 : 560, phone ? 400 : 330), caption(cap)];
@@ -550,9 +553,9 @@ const AREAS = [
       },
       {
         name: 'Phone, tablet and computer',
-        what: 'On a phone the app has a bottom tab bar and a + button; on a computer it has a side menu and two columns. The same account works on the web, Android and iPhone.',
-        shots: [['32-phone.png', 'On a phone']],
-        mobileShots: [], // the menu is shown under Getting around on a phone
+        what: 'On a phone the app has a bottom tab bar and a + button; on a tablet held sideways or a computer it has a side menu and two columns. The same account works on the web, Android (phones and tablets) and iPhone.',
+        shots: [['32-phone.png', 'On a phone'], ['tablet-dashboard.png', 'On a tablet: the side menu and two columns']],
+        mobileShots: [['tablet-dashboard.png', 'On an Android tablet: the side menu and two columns']], // the phone's menu is under Getting around on a phone
       },
       {
         name: 'Text size and an easier-to-read font (new)',
@@ -586,7 +589,24 @@ const AREAS = [
     ],
   },
   {
-    title: '9. Quality behind the scenes',
+    title: '9. On Google Play',
+    intro: 'How ClassNest looks to someone finding it in the Google Play store, before they install it.',
+    features: [
+      {
+        name: 'The store page (new)',
+        what: 'The ClassNest page on Google Play opens with a wide banner, then eight pictures, one per feature: planning the day, the smart plan, exam prep, the calendar, the focus timer, flashcards, progress and grades. Each has a short headline above the app’s real screen.',
+        tip: 'The same banner is the picture that appears when someone shares a link to the ClassNest website.',
+        shots: [['store-feature-graphic.png', 'The banner at the top of the store page'], ['store-phone-screenshots.png', 'The eight pictures for phones']],
+      },
+      {
+        name: 'Pictures for tablets and Chromebooks (new)',
+        what: 'Someone browsing on an Android tablet or a Chromebook sees the same eight features in wide pictures, with the app in its wide layout: the side menu and two columns.',
+        shots: [['store-tablet-screenshots.png', 'The eight pictures for tablets'], ['store-chromebook-screenshots.png', 'The eight pictures for Chromebooks']],
+      },
+    ],
+  },
+  {
+    title: '10. Quality behind the scenes',
     intro: 'How the app is kept working as it grows. Useful for a technical reviewer.',
     features: [
       {
