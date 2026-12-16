@@ -2,9 +2,11 @@
 // in Play Console, the same one eas submit uses).
 //   PLAY_KEY=<path to key.json> node scripts/play-listing.mjs                 show the listing as it is now
 //   PLAY_KEY=<path to key.json> node scripts/play-listing.mjs --apply         update it (text, icon, feature graphic,
-//                                                                               phone screenshots) and publish the edit
+//                                                                               phone and tablet screenshots) and publish the edit
 // Text: docs/store/listing.json (title, shortDescription, website) and docs/play-store-description.txt (the full description).
-// Images: docs/store/playstore-icon-512.png, docs/store/feature-graphic-1024x500.png, docs/store/listing/*.png.
+// Images: docs/store/playstore-icon-512.png, docs/store/feature-graphic-1024x500.png, docs/store/listing/*.png (from scripts/make-store-showcase.mjs),
+//         docs/store/listing-tablet/*.png (from scripts/make-store-showcase-tablet.mjs, for the 7- and 10-inch tablet slots).
+import { Buffer } from 'node:buffer';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -45,7 +47,7 @@ console.log(`Website: ${details.contactWebsite || '(none)'}`);
 console.log(`Default language: ${lang}; listings: ${listings.map((l) => l.language).join(', ')}`);
 for (const l of listings) {
   console.log(`\n[${l.language}] title: ${l.title}\n  short: ${l.shortDescription}\n  full: ${(l.fullDescription || '').slice(0, 120).replace(/\n/g, ' ')}…`);
-  for (const t of ['icon', 'featureGraphic', 'phoneScreenshots']) {
+  for (const t of ['icon', 'featureGraphic', 'phoneScreenshots', 'sevenInchScreenshots', 'tenInchScreenshots']) {
     const { images = [] } = await call('GET', `${E}/listings/${l.language}/${t}`);
     console.log(`  ${t}: ${images.length}`);
   }
@@ -73,7 +75,13 @@ if (!APPLY) {
   };
   await put('icon', ['docs/store/playstore-icon-512.png']);
   await put('featureGraphic', ['docs/store/feature-graphic-1024x500.png']);
-  await put('phoneScreenshots', fs.readdirSync(`${ROOT}docs/store/listing`).filter((f) => f.endsWith('.png')).sort().map((f) => `docs/store/listing/${f}`));
+  const SHOTS = 'docs/store/listing';
+  await put('phoneScreenshots', fs.readdirSync(ROOT + SHOTS).filter((f) => f.endsWith('.png')).sort().map((f) => `${SHOTS}/${f}`));
+  // one tablet set (2560 x 1440) for both tablet slots
+  const TABLET = 'docs/store/listing-tablet';
+  const tabletShots = fs.readdirSync(ROOT + TABLET).filter((f) => f.endsWith('.png')).sort().map((f) => `${TABLET}/${f}`);
+  await put('sevenInchScreenshots', tabletShots);
+  await put('tenInchScreenshots', tabletShots);
   const done = await call('POST', `${E}:commit`);
   console.log(`\nPublished (edit ${done.id}). Google reviews listing changes before they show.`);
 }

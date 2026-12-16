@@ -1,6 +1,7 @@
 // The Google Play feature graphic (1024 x 500): the ClassNest icon, name and tagline, with two phone screens from
 // the store screenshots. Run scripts/store-screenshots.mjs first if the screens have changed.
-//   node scripts/make-feature-graphic.mjs     -> docs/store/feature-graphic-1024x500.png (+ -A, -B to choose from)
+//   node scripts/make-feature-graphic.mjs     -> docs/store/feature-graphic-A.png and -B.png (older designs, kept to choose from;
+//   the one in use comes from scripts/make-feature-graphic-showcase.mjs)
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -57,6 +58,4 @@ for (const [name, html] of [['A', A], ['B', B]]) {
   await page.screenshot({ path: `${ROOT}docs/store/feature-graphic-${name}.png` });
   console.log(`  ✓ docs/store/feature-graphic-${name}.png`);
 }
-fs.copyFileSync(`${ROOT}docs/store/feature-graphic-A.png`, `${ROOT}docs/store/feature-graphic-1024x500.png`);
-console.log('  ✓ docs/store/feature-graphic-1024x500.png  (= A)');
 await browser.close();
