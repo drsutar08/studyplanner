@@ -25,14 +25,6 @@
       "title": "Quick add: a task from one line"
     },
     {
-      "file": "42-ai-advice.png",
-      "title": "AI study helper: what to study now"
-    },
-    {
-      "file": "43-ai-cards.png",
-      "title": "AI study helper: flashcards from notes"
-    },
-    {
       "file": "06-new-task.png",
       "title": "New task sheet"
     },
@@ -67,6 +59,18 @@
     {
       "file": "14-exam-prep.png",
       "title": "Exam prep plan"
+    },
+    {
+      "file": "14b-task-exam-link.png",
+      "title": "Linking a task to an exam"
+    },
+    {
+      "file": "14c-exam-link-tasks.png",
+      "title": "Linking tasks from an exam"
+    },
+    {
+      "file": "14d-task-exam-badge.png",
+      "title": "A task showing the exam it is for"
     },
     {
       "file": "15-timetable.png",
@@ -146,7 +150,7 @@
     },
     {
       "file": "49-premium.png",
-      "title": "Study Planner Premium"
+      "title": "ClassNest Premium"
     },
     {
       "file": "27-profile.png",
@@ -163,10 +167,6 @@
     {
       "file": "31-not-synced-dot.png",
       "title": "The \"not synced\" dot (offline)"
-    },
-    {
-      "file": "30-hindi.png",
-      "title": "Four languages (Hindi shown)"
     },
     {
       "file": "32-phone.png",
@@ -197,5 +197,16 @@
       "title": "Replies on the group board"
     }
   ],
-  "failed": []
+  "failed": [
+    {
+      "file": "42-ai-advice.png",
+      "title": "AI study helper: what to study now",
+      "why": "locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "file": "43-ai-cards.png",
+      "title": "AI study helper: flashcards from notes",
+      "why": "locator.click: Timeout 30000ms exceeded."
+    }
+  ]
 }

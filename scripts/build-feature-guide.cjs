@@ -161,7 +161,7 @@ const AREAS = [
       },
       {
         name: 'Quick add and voice (new)',
-        what: 'A task from one line on the dashboard. Type “Physics worksheet fri 45 min 5pm !” and the app picks up the day (today, tomorrow or a weekday), the time, how long it takes, the subject (by name, or #maths) and ! for important, and shows what it found as you type. It understands the words in all four languages.',
+        what: 'A task from one line on the dashboard. Type “Physics worksheet fri 45 min 5pm !” and the app picks up the day (today, tomorrow or a weekday), the time, how long it takes, the subject (by name, or #maths) and ! for important, and shows what it found as you type. It understands the words in every language the app offers.',
         how: ['Dashboard → the quick add box at the top. Type, then press Enter or +. There is an Undo.', 'Or say it (new): tap the mic, say “Biology revision tomorrow 40 minutes at 4 pm”, check what it heard, then press +.', 'Without a day the task is due today; without a length it gets the usual focus length.'],
         tip: 'The mic is in the Android and iPhone apps, and in Chrome, Edge and Safari on the web. The first time, the phone or browser asks to use the microphone.',
         shots: [['46-quick-add.png', 'Quick add, with what it picked up shown under the box']],
@@ -534,10 +534,10 @@ const AREAS = [
         shots: [['29-dark-mode.png', 'Dark mode']],
       },
       {
-        name: 'Four languages',
-        what: 'English, Hindi, Odia and Spanish, including dates and times in the local style.',
-        how: ['Settings → Language.'],
-        shots: [['30-hindi.png', 'The dashboard in Hindi']],
+        name: 'Languages',
+        what: 'The app is in English for now. Hindi, Odia and Spanish are translated already and will be switched on in a later update, with dates and times in the local style.',
+        shots: [],
+        mobileShots: [],
       },
       {
         name: 'Phone, tablet and computer',
@@ -647,7 +647,7 @@ const children = [
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [new TextRun({ text: MOBILE ? 'Mobile guide: Android and iPhone' : 'Feature guide', font: FONT, size: 40, color: INK })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: 'Plan · Focus · Grow', font: FONT, size: 26, italics: true, color: MUTED })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: MOBILE ? `${count} features, with Android and iPhone screenshots side by side` : `${count} features in ${AREAS.length} areas, with screenshots and flow diagrams`, font: FONT, size: 24, color: MUTED })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'November 2026', font: FONT, size: 24, color: MUTED })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }), font: FONT, size: 24, color: MUTED })] }),
 
   new Paragraph({ children: [new PageBreak()] }),
   new Paragraph({ heading: HeadingLevel.HEADING_1, spacing: { after: 160 }, children: [new TextRun({ text: 'Contents', font: FONT })] }),
@@ -664,7 +664,7 @@ const children = [
   bullet([run('It plans for you: ', { bold: true }), run('a smart daily plan, exam prep plans and a weekly review.')]),
   bullet([run('Works anywhere: ', { bold: true }), run('phone or computer, online or offline, kept in step through the cloud.')]),
   bullet([run('Better together: ', { bold: true }), run('live study groups with a shared board of notes and tasks.')]),
-  bullet([run('For everyone: ', { bold: true }), run('four languages, light and dark mode, and accessible to people using screen readers or keyboards.')]),
+  bullet([run('For everyone: ', { bold: true }), run('light and dark mode, bigger text, and accessible to people using screen readers or keyboards.')]),
   label('At a glance'),
   p([run('Features marked ', { color: MUTED }), run('(new)', { bold: true, color: BLUE }), run(' are the most recent additions.', { color: MUTED })], { spacing: { after: 100 } }),
   table([['Area', 'Features'], ...AREAS.map((a) => [a.title.replace(/^\d+\.\s*/, ''), a.features.map((f) => f.name.replace(' (new)', '')).join(', ')])], [2600, CONTENT_W - 2600]),

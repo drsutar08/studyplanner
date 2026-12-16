@@ -189,6 +189,7 @@ const nav = (page, label) =>
     await pick.scrollIntoViewIfNeeded();
     await pick.click();
   });
+  await closeSheets(page); // the new task sheet from the shot above
   // link two tasks from the exam's side (undone afterwards, so the account stays as it was)
   await shot(page, '14c-exam-link-tasks.png', 'Linking tasks from an exam', async () => {
     await page.getByRole('tab', { name: /Upcoming exams/ }).first().click();
@@ -301,10 +302,7 @@ const nav = (page, label) =>
   await s.ctx.unroute(/\.supabase\.co\/rest\//);
   await page.evaluate(() => window.dispatchEvent(new Event('online')));
   await page.waitForTimeout(4000);
-  await page.locator('[aria-label="Settings"]').first().click();
-  await page.getByText('हिन्दी', { exact: true }).first().click();
-  await page.waitForTimeout(1500);
-  await shot(page, '30-hindi.png', 'Four languages (Hindi shown)', () => page.locator('[aria-label^="डैशबोर्ड"]').first().click());
+  // (no Hindi shot while the app is English only: src/i18n/index.js ENABLED_LANGUAGES)
   await s.ctx.close();
 }
 
@@ -336,9 +334,16 @@ await resetShowcase(); // back to English after the Hindi shot
   await s.ctx.close();
 }
 {
-  const s = await session({ email: 'demo.arjun@example.com' });
+  // Arjun joins through the link, as a member does (the seed adds him on the server only, not to his app's list)
+  const s = await session({ email: 'demo.arjun@example.com', url: `${APP}#group=${DEMO_GROUP}` });
   const { page } = s;
   await s.signin();
+  const joinBtn = page.getByText('Join group', { exact: true }).last();
+  if (await joinBtn.waitFor({ timeout: 20000 }).then(() => true, () => false)) {
+    await joinBtn.click();
+    await page.waitForTimeout(3000);
+  }
+  await closeSheets(page);
   await page.locator('[aria-label="Settings"]').first().click();
   await shot(page, '35-group-member.png', 'A member’s view of the board', async () => {
     await page.locator('[aria-label="Open the board for Physics study group"]').first().click();

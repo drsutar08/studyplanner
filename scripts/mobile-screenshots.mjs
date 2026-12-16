@@ -275,12 +275,7 @@ for (const key of which) {
     await ctx.unroute(/\.supabase\.co\/rest\//);
     await page.evaluate(() => window.dispatchEvent(new Event('online')));
     await page.waitForTimeout(4000);
-    // another language (last: the language is put back at the end, see resetShowcase)
-    await menu(page, 'Settings');
-    await page.getByText('हिन्दी', { exact: true }).first().scrollIntoViewIfNeeded();
-    await page.getByText('हिन्दी', { exact: true }).first().click();
-    await page.waitForTimeout(1500);
-    await shot(page, '30-hindi.png', 'Hindi', () => page.locator('[aria-label^="होम"]').first().click());
+    // (no Hindi shot while the app is English only: src/i18n/index.js ENABLED_LANGUAGES)
     await ctx.close();
   }
 
