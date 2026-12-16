@@ -8,6 +8,7 @@ import { t, weekdayName } from '../i18n';
 import { useStore } from '../store';
 import { addDays, dateKey, lastNDays, weekdayLetter, parseKey } from '../dates';
 import { useAuth } from '../auth';
+import { useGradeSystem } from '../gradeSystem';
 import { FlameIcon, Donut, EmptyIllustration } from '../components/Illustrations';
 import GradesCard from '../components/GradesCard';
 import { useTwoColumns } from '../layout';
@@ -34,6 +35,7 @@ const BAR_MAX = 120;
 export default function ProgressScreen() {
   const { state, dispatch } = useStore();
   const { settings, updateSettings } = useAuth();
+  const [gradeSystem, setGradeSystem] = useGradeSystem();
   const DAILY_GOAL = settings.dailyGoal;
   const twoColumns = useTwoColumns();
   const { show } = useToast();
@@ -260,8 +262,8 @@ export default function ProgressScreen() {
         <GradesCard
           exams={state.exams}
           subjectById={subjectById}
-          scale={settings.gradeScale || 'percent'}
-          onScale={(gradeScale) => updateSettings({ gradeScale })}
+          system={gradeSystem}
+          onSystem={setGradeSystem}
           onEditExam={(e) => setEditingExam(e)}
           onWhatIf={(subjectId) => setWhatIf(subjectId)}
         />
@@ -270,7 +272,7 @@ export default function ProgressScreen() {
         {/* a banner ad at the very end, for an account that is shown ads (ads.native.js) */}
         <AdBanner />
       </ScrollView>
-      <WhatIfSheet visible={whatIf !== undefined} onClose={() => setWhatIf(undefined)} exams={state.exams} subjects={state.subjects} initialSubjectId={whatIf} today={today} scale={settings.gradeScale || 'percent'} />
+      <WhatIfSheet visible={whatIf !== undefined} onClose={() => setWhatIf(undefined)} exams={state.exams} subjects={state.subjects} initialSubjectId={whatIf} today={today} system={gradeSystem} />
       <AddExamSheet
         visible={!!editingExam}
         editing={editingExam}

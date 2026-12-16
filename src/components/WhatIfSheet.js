@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, radius, themedStyles, readable } from '../theme';
 import { t } from '../i18n';
 import { formatDue } from '../dates';
-import { isGraded, letterOf, gpa4Of, gpa10Of } from '../grades';
+import { isGraded, gradeSummary } from '../grades';
 import { TARGETS, neededScore, projectedAverage, projectedOverall } from '../whatIf';
 
 const WEIGHTS = [1, 2, 3];
@@ -13,7 +13,7 @@ const pct = (v) => `${Math.round(v)}%`;
 // Grade "what-if" for one subject: pick a target average and see the score needed on the exams still to
 // come (each with its weight, which can be changed here to try things), then "what if I score…" to see the
 // subject and overall averages that would give. Nothing here is saved.
-export default function WhatIfSheet({ visible, onClose, exams, subjects, initialSubjectId, today, scale = 'percent' }) {
+export default function WhatIfSheet({ visible, onClose, exams, subjects, initialSubjectId, today, system = 'percent' }) {
   // subjects worth asking about: with a score or an exam still to come
   const choices = useMemo(() => subjects.filter((s) => exams.some((e) => e.subjectId === s.id && (isGraded(e) || e.date >= today))), [subjects, exams, today]);
   const [subjectId, setSubjectId] = useState(null);
@@ -45,7 +45,8 @@ export default function WhatIfSheet({ visible, onClose, exams, subjects, initial
   const score = tryScore ?? Math.min(100, Math.round(need.needed));
   const subjectAvg = projectedAverage({ graded, upcoming: upcomingWeights, score });
   const overall = projectedOverall(exams, subjectId, subjectAvg);
-  const gpa = (v) => (scale === 'gpa4' ? ` · ${gpa4Of(v).toFixed(1)} / 4.0` : scale === 'gpa10' ? ` · ${gpa10Of(v).toFixed(1)} / 10` : '');
+  // the grade on the school's system beside a percentage ('' for percent systems)
+  const grade = (v) => gradeSummary(system, v);
 
   const chip = (on, label, onPress, a11y) => (
     <Pressable key={label} onPress={onPress} style={[styles.chip, on && { backgroundColor: tint, borderColor: tint }]} accessibilityRole="button" aria-pressed={!!on} accessibilityState={{ selected: on }} accessibilityLabel={a11y || label}>
@@ -91,7 +92,7 @@ export default function WhatIfSheet({ visible, onClose, exams, subjects, initial
               <View style={styles.row}>{choices.map((s) => chip(s.id === subjectId, s.name, () => { setSubjectId(s.id); setWeights({}); setTryScore(null); }))}</View>
 
               <Text style={styles.now}>
-                {need.current === null ? t('whatIf.noScores') : t('whatIf.current', { avg: pct(need.current), letter: letterOf(need.current), count: graded.length })}
+                {need.current === null ? t('whatIf.noScores') : (grade(need.current) ? t('whatIf.current', { avg: pct(need.current), letter: grade(need.current), count: graded.length }) : t('whatIf.currentPlain', { avg: pct(need.current), count: graded.length }))}
               </Text>
 
               <Text style={styles.label}>{t('whatIf.target')}</Text>
@@ -137,12 +138,12 @@ export default function WhatIfSheet({ visible, onClose, exams, subjects, initial
                 <View style={styles.result}>
                   <Text style={styles.resultLabel}>{subject.name}</Text>
                   <Text style={[styles.resultValue, { color: readable(tint) }]}>{pct(subjectAvg)}</Text>
-                  <Text style={styles.resultSub}>{`${letterOf(subjectAvg)}${gpa(subjectAvg)}`}</Text>
+                  {grade(subjectAvg) ? <Text style={styles.resultSub}>{grade(subjectAvg)}</Text> : null}
                 </View>
                 <View style={styles.result}>
                   <Text style={styles.resultLabel}>{t('whatIf.overall')}</Text>
                   <Text style={styles.resultValue}>{pct(overall)}</Text>
-                  <Text style={styles.resultSub}>{`${letterOf(overall)}${gpa(overall)}`}</Text>
+                  {grade(overall) ? <Text style={styles.resultSub}>{grade(overall)}</Text> : null}
                 </View>
               </View>
               <Text style={styles.note}>{t('whatIf.note')}</Text>

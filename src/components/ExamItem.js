@@ -5,7 +5,8 @@ import { colors, themedStyles, readable } from '../theme';
 import { t } from '../i18n';
 import { dateKey, daysBetween, formatDue, formatTime } from '../dates';
 import { endTime, examKindLabel } from './AddExamSheet';
-import { isGraded, percentOf, letterOf } from '../grades';
+import { isGraded, percentOf, gradeOf } from '../grades';
+import { useGradeSystem } from '../gradeSystem';
 import AttendanceStrip from './AttendanceStrip';
 import ExamPrepSheet from './ExamPrepSheet';
 import ExamTasksSheet from './ExamTasksSheet';
@@ -31,6 +32,7 @@ export const examDayStatus = (exam, now = new Date()) => {
 // `onMark(status)` adds the attendance strip (sat / missed / excused / cancelled), `attendance` being the current mark.
 // An exam still to come shows its prep plan's progress, and (where it can be edited) a button to make one.
 export default function ExamItem({ exam, subject, onEdit, onDelete, onPress, flat = false, attendance = null, onMark }) {
+  const [gradeSystem] = useGradeSystem();
   const n = daysBetween(dateKey(), exam.date);
   const { state } = useStore();
   const [prepping, setPrepping] = useState(false);
@@ -62,7 +64,7 @@ export default function ExamItem({ exam, subject, onEdit, onDelete, onPress, fla
         ) : n < 0 && isGraded(exam) ? (
           <>
             <Text style={[styles.num, { color: colors.accent, fontSize: 18 }]}>{Math.round(percentOf(exam))}%</Text>
-            <Text style={[styles.unit, { color: colors.accent }]}>{letterOf(percentOf(exam))}</Text>
+            {gradeOf(gradeSystem, percentOf(exam)) ? <Text style={[styles.unit, { color: colors.accent }]}>{gradeOf(gradeSystem, percentOf(exam))}</Text> : null}
           </>
         ) : mark ? (
           <Text style={[styles.unit, { color: colors[MARK_TONE[mark]] }]} numberOfLines={2}>{t(`attendance.${mark}`)}</Text>

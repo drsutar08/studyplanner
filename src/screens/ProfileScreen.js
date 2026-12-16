@@ -13,23 +13,23 @@ import Field from '../components/Field';
 import Avatar, { AVATAR_COLORS } from '../components/Avatar';
 import { StarsDecor } from '../components/Illustrations';
 import { protectedStreak, bestStreak, focusMinutes } from '../stats';
-import { overallAverage, overallGpa } from '../grades';
+import { overallAverage, overallPoints, resultText } from '../grades';
+import { useGradeSystem } from '../gradeSystem';
 import { attendanceSummary } from '../attendance';
 import { onlyClasses } from '../classes';
 import { pickAvatarPhoto } from '../avatarPhoto';
 import { useTwoColumns } from '../layout';
 
-// The grade average on the scale chosen on Progress: "84%", "3.0" or "8.8"
-const gradeValue = (exams, scale) => {
+// The grade average on the school's grading system (chosen on Progress): "84%", "3.3", "8.6"
+const gradeValue = (exams, system) => {
   const avg = overallAverage(exams);
-  if (avg === null) return null;
-  if (scale === 'gpa4' || scale === 'gpa10') return overallGpa(exams, scale).toFixed(1);
-  return `${Math.round(avg)}%`;
+  return avg === null ? null : resultText(system, avg, overallPoints(exams, system));
 };
 
 export default function ProfileScreen({ navigation }) {
   const { state } = useStore();
   const { user, settings, updateProfile, updateSettings, changePassword } = useAuth();
+  const [gradeSystem] = useGradeSystem();
   const { signOut } = useAccountActions();
   const twoColumns = useTwoColumns();
 
@@ -57,10 +57,10 @@ export default function ProfileScreen({ navigation }) {
       hours: (mins / 60).toFixed(mins >= 600 ? 0 : 1),
       streak: protectedStreak(state.sessions, dateKey(), settings.weekStart || 0).days,
       best: bestStreak(state.sessions),
-      grade: gradeValue(state.exams, settings.gradeScale || 'percent'),
+      grade: gradeValue(state.exams, gradeSystem),
       attendance: att.pct === null ? null : `${Math.round(att.pct)}%`,
     };
-  }, [state.sessions, state.classes, state.exams, settings.gradeScale, settings.weekStart]);
+  }, [state.sessions, state.classes, state.exams, gradeSystem, settings.weekStart]);
 
   const saveDetails = async () => {
     if (form.name.trim() !== user.name) {

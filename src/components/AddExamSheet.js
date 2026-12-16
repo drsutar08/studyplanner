@@ -16,7 +16,9 @@ import { t } from '../i18n';
 import { addDays, dateKey, monthOf, formatDue, formatTime, countdownLabel } from '../dates';
 import MonthGrid from './MonthGrid';
 import TimeField from './TimeField';
-import { validateResult, letterOf } from '../grades';
+import { validateResult, gradeSummary } from '../grades';
+import { useGradeSystem } from '../gradeSystem';
+import { presetsFor } from '../examPresets';
 
 const WEIGHTS = [1, 2, 3];
 const toNumber = (text) => Number(String(text).trim().replace(',', '.'));
@@ -50,6 +52,7 @@ export const examWhenWhere = (exam) => {
 // focus="result" opens the sheet scrolled to Result with the cursor in Score (used by "Add score" on Progress)
 export default function AddExamSheet({ visible, onClose, subjects, onSave, defaultDate, editing, focus }) {
   const breakAd = useBreakAd();
+  const [gradeSystem] = useGradeSystem();
   const scrollRef = useRef(null);
   const scoreRef = useRef(null);
   const [jumpToResult, setJumpToResult] = useState(false); // set on open, used once the Result group has been laid out
@@ -191,6 +194,35 @@ export default function AddExamSheet({ visible, onClose, subjects, onSave, defau
               />
             </View>
 
+            {/* a new exam: one tap for a common one on the school's system (examPresets.js) */}
+            {!editing ? (
+              <>
+                <Text style={styles.label}>{t('examSheet.common')}</Text>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+                  {presetsFor(gradeSystem).map((p) => {
+                    const on = title === p.title;
+                    return (
+                      <Pressable
+                        key={p.title}
+                        onPress={() => {
+                          setTitle(p.title);
+                          setKind(p.kind);
+                          setOutOf(String(p.outOf || 100));
+                          setDuration(p.duration || DEFAULT_DURATION);
+                        }}
+                        style={[styles.chip, styles.preset, on && styles.chipOn]}
+                        accessibilityRole="button"
+                        aria-pressed={on}
+                        accessibilityState={{ selected: on }}
+                      >
+                        <Text style={[styles.chipText, on && { color: colors.accent }]}>{p.title}</Text>
+                      </Pressable>
+                    );
+                  })}
+                </ScrollView>
+              </>
+            ) : null}
+
             {subjects.length > 0 && (
               <>
                 <Text style={styles.label}>{t('sheet.subject')}</Text>
@@ -331,7 +363,7 @@ export default function AddExamSheet({ visible, onClose, subjects, onSave, defau
               <View style={styles.resultHead}>
                 <Text style={styles.groupTitle}>{t('grades.resultTitle')}</Text>
                 {pct !== null ? (
-                  <Text style={styles.resultPct}>{t('grades.preview', { pct: Math.round(pct), letter: letterOf(pct) })}</Text>
+                  <Text style={styles.resultPct}>{gradeSummary(gradeSystem, pct) ? t('grades.preview', { pct: Math.round(pct), letter: gradeSummary(gradeSystem, pct) }) : t('grades.previewPlain', { pct: Math.round(pct) })}</Text>
                 ) : (
                   <Text style={styles.optional}>{t('common.optional')}</Text>
                 )}
@@ -412,6 +444,7 @@ const styles = themedStyles(() => ({
   subjText: { fontSize: 14, fontWeight: '700', color: colors.ink },
   row: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   chip: { paddingVertical: 9, paddingHorizontal: 14, borderRadius: 12, backgroundColor: colors.bg, borderWidth: 1.5, borderColor: 'transparent' },
+  preset: { marginRight: 8 },
   chipLight: { backgroundColor: colors.surface },
   chipOn: { backgroundColor: colors.accentSoft, borderColor: colors.accent },
   chipText: { fontWeight: '700', color: colors.muted, fontSize: 14 },

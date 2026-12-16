@@ -63,6 +63,7 @@ export default {
     linkOrPlatform: 'लिंक या प्लेटफ़ॉर्म',
   },
   examSheet: {
+    common: 'आम परीक्षाएँ',
     newTitle: 'नई परीक्षा',
     editTitle: 'परीक्षा बदलें',
     newSub: 'काउंटडाउन और रिमाइंडर पाएँ',

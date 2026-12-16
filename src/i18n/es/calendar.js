@@ -65,6 +65,7 @@ export default {
     linkOrPlatform: 'Enlace o plataforma',
   },
   examSheet: {
+    common: 'Exámenes habituales',
     newTitle: 'Nuevo examen',
     editTitle: 'Editar examen',
     newSub: 'Recibe una cuenta regresiva y recordatorios',

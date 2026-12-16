@@ -68,6 +68,7 @@ export default {
     linkOrPlatform: 'ଲିଙ୍କ୍ ବା ପ୍ଲାଟଫର୍ମ',
   },
   examSheet: {
+    common: 'ସାଧାରଣ ପରୀକ୍ଷା',
     newTitle: 'ନୂଆ ପରୀକ୍ଷା',
     editTitle: 'ପରୀକ୍ଷା ଏଡିଟ୍ କରନ୍ତୁ',
     newSub: 'କାଉଣ୍ଟଡାଉନ୍ ଓ ରିମାଇଣ୍ଡର୍ ପାଆନ୍ତୁ',

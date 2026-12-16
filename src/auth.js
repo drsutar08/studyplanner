@@ -29,7 +29,7 @@ export const DEFAULT_SETTINGS = {
   theme: 'light', // 'light' (the default) | 'dark' | 'system' (follows the device)
   language: 'system', // 'system' | a code from i18n LANGUAGES
   calendarView: 'month', // 'month' | 'week'
-  gradeScale: 'percent', // 'percent' | 'gpa4' | 'gpa10'
+  gradeScale: 'percent', // the old setting, still read once: gradeSystem (grades.js GRADE_SYSTEMS) replaces it
   attendanceTarget: 75, // minimum attendance, percent
   workHourLimit: null, // weekly limit on work activities, hours (null = none)
   shortBreak: 5, // focus timer: minutes, see focusTimer.js

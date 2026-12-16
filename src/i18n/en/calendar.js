@@ -68,6 +68,7 @@ export default {
     linkOrPlatform: 'Link or platform',
   },
   examSheet: {
+    common: 'Common exams',
     newTitle: 'New exam',
     editTitle: 'Edit exam',
     newSub: 'Get a countdown and reminders',

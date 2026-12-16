@@ -209,8 +209,8 @@ const AREAS = [
       {
         name: 'Exams',
         what: 'Each exam has a date, time, length, place (or online link) and subject, with a countdown in days. After the exam the score can be added, and whether the student attended.',
-        how: ['Calendar → Upcoming exams → Add exam.'],
-        shots: [['13-upcoming-exams.png', 'Upcoming exams with countdowns']],
+        how: ['Calendar → Upcoming exams → Add exam.', 'Common exams (new): one tap fills in a usual exam for the school’s grading system, with its type, total marks and length where they’re fixed: CBSE or ICSE/ISC board exams, JEE Main and NEET; GCSE, AS and A-Level exams and mocks; IB papers; the SAT, PSAT, ACT and AP exams; mid- and end-semester exams.'],
+        shots: [['13-upcoming-exams.png', 'Upcoming exams with countdowns'], ['62-common-exams.png', 'Common exams for the CBSE system']],
       },
       {
         name: 'Exam prep plans (new)',
@@ -339,10 +339,11 @@ const AREAS = [
         mobileShots: [['44-ai-cards.png', 'Flashcards made from notes']],
       },
       {
-        name: 'Grades and GPA',
-        what: 'Scores from exams give an average per subject (as a percentage, a 4-point GPA or a 10-point CGPA) and a trend over time.',
-        how: ['Add a score to an exam after it has happened.'],
-        shots: [['22-grades.png', 'Grades on Progress']],
+        name: 'Grades and GPA, on the school’s own system (new)',
+        what: 'Scores from exams give an average per subject and a trend over time, shown the way the student’s school grades: a percentage; US letter grades with a 4.0 GPA; CBSE grades A1–E2 with a CGPA out of 10; ICSE/ISC percentages with the 33% pass mark; a university’s 10-point CGPA; GCSE grades 9–1; A-Level A*–E; or IB grades 1–7. The app starts on the usual one for the phone’s country (CBSE in India, GCSE in the UK, A–F in the US).',
+        how: ['Add a score to an exam after it has happened.', 'Progress → Grades → tap the grading button (for example “CBSE”) and pick the school’s system. Profile, exam rows and the “What do I need?” calculator follow it.'],
+        tip: 'GCSE, A-Level and IB grades are estimates from the percentage: the real grade boundaries are set for each exam paper. A subject below the CBSE or ICSE pass mark shows in red.',
+        shots: [['22-grades.png', 'Grades on Progress'], ['61-grading-systems.png', 'Choosing the grading system']],
       },
       {
         name: '“What do I need?” calculator',

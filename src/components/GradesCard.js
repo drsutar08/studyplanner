@@ -4,46 +4,74 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, type, themedStyles, readable } from '../theme';
 import { t } from '../i18n';
 import { dateKey, formatDue } from '../dates';
-import { subjectAverages, overallAverage, overallGpa, gpa4Of, gpa10Of, letterOf, percentOf, needsScore, gradeTrend } from '../grades';
+import { subjectAverages, overallAverage, overallPoints, gradeOf, pointsOf, resultText, resultOutOf, systemInfo, belowPass, percentOf, needsScore, gradeTrend, GRADE_SYSTEMS } from '../grades';
 import TrendChart from './TrendChart';
 
-const SCALES = ['percent', 'gpa4', 'gpa10'];
 const SHOW_NEEDS = 3;
-
-// A subject's (or the overall) result on the chosen scale: "84%", "3.0" or "8.8"
-const valueOn = (scale, pct, gpa) => {
-  if (scale === 'gpa4') return (gpa ?? gpa4Of(pct)).toFixed(1);
-  if (scale === 'gpa10') return (gpa ?? gpa10Of(pct)).toFixed(1);
-  return `${Math.round(pct)}%`;
+// a subject's number beside its grade: points ("9.0 A2", "3.3 B+"), or the percentage where the grade is its
+// points already (GCSE "84% 8", IB "72% 6")
+const subjectValue = (system, pct) => {
+  const g = gradeOf(system, pct);
+  return g && String(pointsOf(system, pct)) === g ? `${Math.round(pct)}%` : resultText(system, pct);
 };
+// what the big number is called: OVERALL AVERAGE, OVERALL GPA, OVERALL CGPA, AVERAGE GRADE
+const KICKER = { percent: 'overallAvg', icse: 'overallAvg', alevel: 'overallAvg', us: 'overallGpa', cbse: 'overallCgpa', cgpa10: 'overallCgpa', gcse: 'overallGrade', ib: 'overallGrade' };
 
 // Grades on the Progress screen: overall result, an average per subject (tap to see its exams), and the
-// past exams that still need a score. `onEditExam` opens the exam sheet to add or change a score;
-// `onWhatIf(subjectId | null)` opens the "what do I need?" calculator.
-export default function GradesCard({ exams, subjectById, scale = 'percent', onScale, onEditExam, onWhatIf }) {
+// past exams that still need a score, on the school's grading system (`system`, grades.js; `onSystem` changes it).
+// `onEditExam` opens the exam sheet to add or change a score; `onWhatIf(subjectId | null)` opens the "what do I need?"
+// calculator.
+export default function GradesCard({ exams, subjectById, system = 'percent', onSystem, onEditExam, onWhatIf }) {
   const [open, setOpen] = useState(null); // subjectId whose exams are listed
+  const [picking, setPicking] = useState(false); // the list of grading systems is open
+  const info = systemInfo(system);
   const today = dateKey();
   const subjects = subjectAverages(exams);
   const pending = needsScore(exams, today);
   const graded = subjects.reduce((n, s) => n + s.count, 0);
   const overall = overallAverage(exams);
-  const overallValue = overall === null ? null : valueOn(scale, overall, scale === 'percent' ? null : overallGpa(exams, scale));
+  const overallValue = overall === null ? null : resultText(system, overall, overallPoints(exams, system));
+  const overallGrade = overall === null ? null : gradeOf(system, overall);
 
   return (
     <View style={styles.card}>
       <View style={styles.head}>
         <Text style={type.h2}>{t('grades.title')}</Text>
-        <View style={styles.seg}>
-          {SCALES.map((s) => {
-            const on = scale === s;
+        <Pressable onPress={() => setPicking(!picking)} style={styles.pill} accessibilityRole="button" aria-expanded={picking} accessibilityState={{ expanded: picking }} accessibilityLabel={t('grades.systemA11y', { name: t(`grades.systems.${system}.name`) })}>
+          <Ionicons name="ribbon-outline" size={14} color={colors.accent} />
+          <Text style={styles.pillText}>{t(`grades.systems.${system}.short`)}</Text>
+          <Ionicons name={picking ? 'chevron-up' : 'chevron-down'} size={14} color={colors.accent} />
+        </Pressable>
+      </View>
+
+      {picking ? (
+        <View style={styles.picker}>
+          <Text style={styles.pickerTitle}>{t('grades.systemPick')}</Text>
+          {GRADE_SYSTEMS.map((id) => {
+            const on = id === system;
             return (
-              <Pressable key={s} onPress={() => onScale(s)} style={[styles.segItem, on && styles.segOn]} accessibilityRole="button" aria-pressed={!!on} accessibilityState={{ selected: on }} accessibilityLabel={t('grades.scaleA11y', { name: t(`grades.scale.${s}`) })}>
-                <Text style={[styles.segText, on && { color: colors.onAccent }]}>{t(`grades.scale.${s}`)}</Text>
+              <Pressable
+                key={id}
+                onPress={() => {
+                  onSystem(id);
+                  setPicking(false);
+                }}
+                style={[styles.option, on && styles.optionOn]}
+                accessibilityRole="radio"
+                aria-checked={on}
+                accessibilityState={{ checked: on }}
+                accessibilityLabel={`${t(`grades.systems.${id}.name`)}: ${t(`grades.systems.${id}.sub`)}`}
+              >
+                <Ionicons name={on ? 'radio-button-on' : 'radio-button-off'} size={18} color={on ? colors.accent : colors.muted} />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.optionName}>{t(`grades.systems.${id}.name`)}</Text>
+                  <Text style={styles.optionSub}>{t(`grades.systems.${id}.sub`)}</Text>
+                </View>
               </Pressable>
             );
           })}
         </View>
-      </View>
+      ) : null}
 
       {overall === null ? (
         <View style={styles.empty}>
@@ -52,19 +80,23 @@ export default function GradesCard({ exams, subjectById, scale = 'percent', onSc
         </View>
       ) : (
         <>
-          <View style={styles.overall} accessibilityLabel={t('grades.overallA11y', { value: overallValue, letter: letterOf(overall) })}>
+          <View style={styles.overall} accessibilityLabel={overallGrade ? t('grades.overallA11y', { value: overallValue, letter: overallGrade }) : t('grades.overallNoGradeA11y', { value: overallValue })}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.overallKicker}>{scale === 'percent' ? t('grades.overallAvg') : t('grades.overallGpa')}</Text>
+              <Text style={styles.overallKicker}>{t(`grades.${KICKER[system] || 'overallAvg'}`)}</Text>
               <Text style={styles.overallValue}>
                 {overallValue}
-                {scale === 'gpa4' ? <Text style={styles.overallOf}> / 4.0</Text> : scale === 'gpa10' ? <Text style={styles.overallOf}> / 10</Text> : null}
+                {resultOutOf(system) ? <Text style={styles.overallOf}>{resultOutOf(system)}</Text> : null}
               </Text>
               <Text style={styles.overallSub}>{t('grades.overallSub', { subjects: subjects.length, count: graded })}</Text>
             </View>
-            <View style={styles.letterBox}>
-              <Text style={styles.letter}>{letterOf(overall)}</Text>
-            </View>
+            {overallGrade ? (
+              <View style={styles.letterBox}>
+                <Text style={[styles.letter, overallGrade.length > 2 && { fontSize: 18 }]}>{overallGrade}</Text>
+              </View>
+            ) : null}
           </View>
+          {info.estimate ? <Text style={styles.note}>{t('grades.estimateNote')}</Text> : null}
+          {info.pass ? <Text style={styles.note}>{t('grades.passNote', { pass: info.pass })}</Text> : null}
 
           {subjects.map((s) => {
             const sub = subjectById[s.subjectId];
@@ -77,13 +109,13 @@ export default function GradesCard({ exams, subjectById, scale = 'percent', onSc
                   style={styles.subjectRow}
                   accessibilityRole="button"
                   accessibilityState={{ expanded: isOpen }}
-                  accessibilityLabel={t('grades.subjectA11y', { name: sub ? sub.name : t('common.noSubject'), value: valueOn(scale, s.average), count: s.count })}
+                  accessibilityLabel={t('grades.subjectA11y', { name: sub ? sub.name : t('common.noSubject'), value: [subjectValue(system, s.average), gradeOf(system, s.average)].filter(Boolean).join(', '), count: s.count })}
                 >
                   <View style={[styles.dot, { backgroundColor: tint }]} />
                   <Text style={styles.subjectName} numberOfLines={1}>{sub ? sub.name : t('common.noSubject')}</Text>
                   <Text style={styles.subjectCount}>{t('grades.examCount', { count: s.count })}</Text>
-                  <Text style={[styles.subjectValue, { color: readable(tint) }]}>{valueOn(scale, s.average)}</Text>
-                  <Text style={styles.subjectLetter}>{letterOf(s.average)}</Text>
+                  <Text style={[styles.subjectValue, { color: belowPass(system, s.average) ? colors.danger : readable(tint) }]}>{subjectValue(system, s.average)}</Text>
+                  {gradeOf(system, s.average) ? <Text style={styles.subjectLetter}>{gradeOf(system, s.average)}</Text> : null}
                   <Ionicons name={isOpen ? 'chevron-up' : 'chevron-down'} size={14} color={colors.muted} />
                 </Pressable>
                 <View style={styles.track}>
@@ -144,10 +176,15 @@ export default function GradesCard({ exams, subjectById, scale = 'percent', onSc
 const styles = themedStyles(() => ({
   card: { backgroundColor: colors.surface, borderRadius: 24, padding: 18, marginTop: 16, borderWidth: 1, borderColor: colors.line },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 14, flexWrap: 'wrap' },
-  seg: { flexDirection: 'row', backgroundColor: colors.bg, borderRadius: 12, padding: 3 },
-  segItem: { paddingVertical: 5, paddingHorizontal: 9, borderRadius: 9 },
-  segOn: { backgroundColor: colors.accentFill },
-  segText: { fontSize: 11, fontWeight: '800', color: colors.muted },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999, backgroundColor: colors.accentSoft },
+  pillText: { fontSize: 12, fontWeight: '800', color: colors.accent },
+  picker: { borderRadius: 16, borderWidth: 1, borderColor: colors.line, padding: 6, marginBottom: 14, backgroundColor: colors.surfaceAlt },
+  pickerTitle: { fontSize: 10, fontWeight: '800', letterSpacing: 1, color: colors.muted, textTransform: 'uppercase', paddingHorizontal: 8, paddingTop: 6, paddingBottom: 4 },
+  option: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 9, paddingHorizontal: 8, borderRadius: 12 },
+  optionOn: { backgroundColor: colors.accentSoft },
+  optionName: { fontSize: 14, fontWeight: '700', color: colors.ink },
+  optionSub: { fontSize: 12, color: colors.muted, marginTop: 1 },
+  note: { fontSize: 11, color: colors.muted, marginTop: -8, marginBottom: 12, lineHeight: 15 },
   whatIf: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4, paddingVertical: 11, paddingHorizontal: 14, borderRadius: 14, backgroundColor: colors.accentSoft },
   whatIfText: { flex: 1, fontSize: 13, fontWeight: '800', color: colors.accent },
   empty: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 16, borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.accentBorder, backgroundColor: colors.surfaceAlt },
