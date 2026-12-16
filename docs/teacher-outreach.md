@@ -60,11 +60,37 @@ Best regards,
 [Your name]
 ClassNest · drsutar08@gmail.com
 
-## WhatsApp message (short)
+## WhatsApp message: now, while ClassNest is in testing
 
-Hi [Name]! I've made a free app called ClassNest. Teachers can create a classroom, send one link to the class
-group, and share notes, PDFs and links only with students they approve. Students also plan homework and exams in
-it. Would you try it with one class? 2-minute setup: https://classnest-2hy.pages.dev/teachers
+Until ClassNest is public on Google Play, only testers can install it (the Play link on the teachers page won't
+open for anyone else). So invite teachers to test it, with a few of their students. Each of them counts towards
+the 12 testers Google needs (docs/tester-recruitment.md), and the teacher sees Classrooms working with a real class.
+
+> Hi [Name]! 👋 I've built a free study app called ClassNest, with a Classrooms feature for teachers:
+>
+> 📚 Create a classroom and share one link with your class
+> ✅ Approve each student, so only your students see anything
+> 📎 Share notes, PDFs, slides, photos of the board and links in one place
+> 🗓️ Students plan their homework and exam revision in the same app
+>
+> It's about to go live on the Play Store, and I'm looking for a few teachers to try it first. Could you test it
+> for 2 weeks with 3 or 4 of your students? It's free, and your feedback would shape it.
+>
+> If yes, send me the Gmail you all use on the Play Store (Android phones) and I'll send the link 🙏
+
+Then add their emails to the closed test and send the joining steps from docs/tester-recruitment.md (section 3).
+
+## WhatsApp message: after the public launch
+
+> Hi [Name]! 👋 I've made a free app called ClassNest. With Classrooms you can:
+>
+> 📚 Send one link to your class group
+> ✅ Approve each student, so only your students see anything
+> 📎 Share notes, PDFs, slides and links in one place
+> 🗓️ Students plan their homework and exams in the same app
+>
+> Would you try it with one class this term? It takes 2 minutes to set up:
+> https://classnest-2hy.pages.dev/teachers
 
 ## Follow up
 
