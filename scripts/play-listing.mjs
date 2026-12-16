@@ -3,7 +3,7 @@
 //   PLAY_KEY=<path to key.json> node scripts/play-listing.mjs                 show the listing as it is now
 //   PLAY_KEY=<path to key.json> node scripts/play-listing.mjs --apply         update it (text, icon, feature graphic,
 //                                                                               phone screenshots) and publish the edit
-// Text: docs/store/listing.json (title, shortDescription) and docs/play-store-description.txt (the full description).
+// Text: docs/store/listing.json (title, shortDescription, website) and docs/play-store-description.txt (the full description).
 // Images: docs/store/playstore-icon-512.png, docs/store/feature-graphic-1024x500.png, docs/store/listing/*.png.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -41,6 +41,7 @@ const EU = `${UPLOAD}/edits/${edit.id}`;
 const details = await call('GET', `${E}/details`);
 const { listings = [] } = await call('GET', `${E}/listings`);
 const lang = details.defaultLanguage;
+console.log(`Website: ${details.contactWebsite || '(none)'}`);
 console.log(`Default language: ${lang}; listings: ${listings.map((l) => l.language).join(', ')}`);
 for (const l of listings) {
   console.log(`\n[${l.language}] title: ${l.title}\n  short: ${l.shortDescription}\n  full: ${(l.fullDescription || '').slice(0, 120).replace(/\n/g, ' ')}…`);
@@ -59,6 +60,11 @@ if (!APPLY) {
   if (text.title.length > 30 || text.shortDescription.length > 80 || fullDescription.length > 4000) throw new Error('text too long for Play');
   await call('PUT', `${E}/listings/${lang}`, { language: lang, title: text.title, shortDescription: text.shortDescription, fullDescription });
   console.log(`\nText updated for ${lang}`);
+  // the developer website: AdMob reads app-ads.txt from its root
+  if (text.website && text.website !== details.contactWebsite) {
+    await call('PATCH', `${E}/details`, { contactWebsite: text.website });
+    console.log(`Website set to ${text.website}`);
+  }
   const png = (f) => fs.readFileSync(ROOT + f);
   const put = async (type, files) => {
     await call('DELETE', `${E}/listings/${lang}/${type}`);
