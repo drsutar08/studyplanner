@@ -54,6 +54,13 @@ for (const l of listings) {
     console.log(`  ${t}: ${images.length}`);
   }
 }
+// where the app is released: production is public; internal, closed (alpha) and open (beta) testing are not
+const { tracks = [] } = await call('GET', `${E}/tracks`);
+console.log('\nTracks:');
+for (const t of tracks) {
+  const rel = (t.releases || []).map((r) => `${r.name || r.versionCodes?.join(',') || '?'} ${r.status}${r.userFraction ? ` ${Math.round(r.userFraction * 100)}%` : ''}`);
+  console.log(`  ${t.track}: ${rel.length ? rel.join('; ') : '(no release)'}`);
+}
 
 if (!APPLY) {
   await call('DELETE', E); // only looked
