@@ -4,115 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ClassNest: homework planner, exam prep and timetable</title>
-<meta name="description" content="ClassNest is the study planner that keeps your classes, homework, exams and revision in one place, with a focus timer, flashcards and an AI study helper.">
-<meta property="og:title" content="ClassNest: homework planner, exam prep and timetable">
-<meta property="og:description" content="Your classes, homework and exams in one place. Plan. Focus. Grow.">
+<meta name="description" content="ClassNest is the study planner that keeps your homework, exams and timetable in one app, with a focus timer, flashcards and an AI study helper.">
+<meta property="og:title" content="ClassNest: the study planner that keeps you on track">
+<meta property="og:description" content="Homework, exam prep and your timetable in one app, plus a focus timer and flashcards.">
 <meta property="og:image" content="/img/feature-graphic.png">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#5B6CF0">
+<meta name="theme-color" content="#FAFAFC">
 <style>
-  :root { --bg:#ffffff; --ink:#1b1f3b; --muted:#555b7a; --line:#dfe2f0; --accent:#3b4cca; --soft:#f4f5fb; --gold:#FFC861; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#12142a; --ink:#eceefb; --muted:#a6abc9; --line:#2c3052; --accent:#9aa6ff; --soft:#1b1e3a; } }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  a { color:var(--accent); }
-  .hero { background:linear-gradient(135deg,#4E5FE8 0%,#6A5CF4 55%,#7B5CF6 100%); color:#fff; position:relative; overflow:hidden; }
-  .hero::before, .hero::after { content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.07); }
-  .hero::before { width:520px; height:520px; right:-160px; top:-220px; }
-  .hero::after { width:360px; height:360px; left:-140px; bottom:-200px; }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; position:relative; z-index:1; }
-  .top { display:flex; align-items:center; gap:14px; padding:22px 0; }
-  .top img { width:52px; height:52px; border-radius:14px; }
-  .top strong { font-size:24px; letter-spacing:-.3px; }
-  .lead { display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:center; padding:28px 0 64px; }
-  h1 { font-size:52px; line-height:1.08; margin:0 0 14px; letter-spacing:-1.2px; }
-  h1 span { color:var(--gold); }
-  .sub { font-size:20px; color:#DCE0FF; margin:0 0 22px; max-width:520px; }
-  .tags { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 28px; padding:0; list-style:none; }
-  .tags li { padding:7px 16px; border-radius:999px; background:rgba(255,255,255,.16); font-weight:600; font-size:15px; }
-  .play { display:inline-flex; align-items:center; gap:12px; background:#151B33; color:#fff; text-decoration:none; padding:12px 22px; border-radius:14px; font-weight:600; box-shadow:0 10px 24px rgba(20,20,60,.3); }
-  .play svg { width:26px; height:26px; }
-  .play small { display:block; font-size:12px; font-weight:400; opacity:.8; line-height:1.1; }
-  .play b { display:block; font-size:19px; line-height:1.2; }
-  .phones { display:flex; justify-content:center; gap:0; }
-  .phones img { width:46%; max-width:220px; border-radius:26px; border:8px solid #151B33; box-shadow:0 24px 50px rgba(20,20,60,.45); }
-  .phones img:first-child { transform:rotate(-6deg) translateX(14px); }
-  .phones img:last-child { transform:rotate(6deg) translate(-14px, 24px); }
-  section { padding:56px 0 8px; }
-  h2 { font-size:30px; letter-spacing:-.5px; margin:0 0 24px; text-align:center; }
-  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
-  .card { background:var(--soft); border:1px solid var(--line); border-radius:18px; padding:22px; }
-  .card h3 { margin:0 0 6px; font-size:19px; }
-  .card p { margin:0; color:var(--muted); font-size:15.5px; }
-  .card .ico { font-size:28px; line-height:1; margin-bottom:10px; display:block; }
-  .shots { display:flex; gap:16px; overflow-x:auto; padding:4px 2px 12px; scroll-snap-type:x mandatory; }
-  .shots img { width:220px; flex:none; border-radius:18px; scroll-snap-align:start; box-shadow:0 8px 20px rgba(20,20,60,.18); }
-  .note { text-align:center; color:var(--muted); max-width:640px; margin:0 auto; }
-  footer { margin-top:56px; padding:24px 0 40px; border-top:1px solid var(--line); color:var(--muted); font-size:15px; }
-  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:space-between; }
-  footer nav { display:flex; flex-wrap:wrap; gap:8px 20px; }
-  @media (max-width: 780px) {
-    .lead { grid-template-columns:1fr; padding-bottom:48px; }
-    h1 { font-size:38px; }
-    .phones img { max-width:170px; }
-    .grid { grid-template-columns:1fr; }
+  body { margin: 0; background: #FAFAFC; color: #111827; font-family: Inter, 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  .w { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 22px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; }
+  .links { display: flex; gap: 28px; font-size: 15px; }
+  .links a { text-decoration: none; color: #4B5563; }
+  .links a:hover { color: #111827; }
+  .hero { padding-top: 36px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  h1 { font-size: 60px; line-height: 1.05; letter-spacing: -1.8px; font-weight: 800; max-width: 640px; }
+  h1 span { color: #5B6CF0; }
+  .intro { max-width: 360px; }
+  .intro p { font-size: 18px; color: #6B7280; line-height: 1.55; margin-bottom: 20px; }
+  .play { display: inline-flex; align-items: center; gap: 10px; background: #111827; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; transition: transform .15s; }
+  .play:hover { transform: translateY(-2px); }
+  .play span { line-height: 1.15; }
+  .play small { display: block; font-size: 11px; font-weight: 400; opacity: .75; letter-spacing: .3px; }
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 240px; gap: 16px; padding-top: 44px; }
+  .tile { border-radius: 24px; padding: 28px; overflow: hidden; position: relative; }
+  .tile h3 { font-size: 22px; margin: 10px 0 6px; letter-spacing: -.2px; }
+  .tile p { max-width: 300px; line-height: 1.5; }
+  .tile svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .shot { position: absolute; right: 28px; top: 28px; width: 150px; border-radius: 22px; border: 6px solid #111827; box-shadow: 0 24px 50px rgba(17, 24, 39, .22); }
+  .big { grid-column: span 2; grid-row: span 2; background: linear-gradient(150deg, #5B6CF0, #7B5CF6); color: #fff; }
+  .big h3 { font-size: 26px; margin-top: 0; }
+  .big p { opacity: .85; max-width: 260px; }
+  .big .shot { width: 250px; right: 36px; top: auto; bottom: -120px; border-radius: 36px; border-width: 9px; border-color: #1F2340; }
+  .wide { grid-column: span 2; }
+  .cta { margin-top: 64px; border-radius: 28px; background: #111827; color: #fff; padding: 48px 32px; text-align: center; }
+  .cta h2 { font-size: 36px; letter-spacing: -.8px; margin-bottom: 10px; }
+  .cta p { color: #9CA3AF; font-size: 18px; margin-bottom: 26px; }
+  .cta .play { background: #fff; color: #111827; }
+  footer { border-top: 1px solid #ECEEF5; margin-top: 72px; }
+  footer .w { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: #6B7280; }
+  footer nav { padding: 0; gap: 20px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: #111827; }
+  @media (max-width: 860px) {
+    h1 { font-size: 42px; letter-spacing: -1.2px; }
+    .links { display: none; }
+    .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .bento > * { grid-column: auto; grid-row: auto; }
+    .tile { padding: 24px; }
+    .shot, .big .shot { position: static; display: block; width: 190px; margin: 22px auto -70px; border-radius: 26px; border-width: 7px; }
+    .tile:has(.shot) { padding-bottom: 0; max-height: 470px; }
   }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <div class="top"><img src="/icon-192.png" alt=""><strong>ClassNest</strong></div>
-    <div class="lead">
-      <div>
-        <h1>Plan. Focus. <span>Grow.</span></h1>
-        <p class="sub">The study planner that keeps your classes, homework, exams and revision in one place, so you always know what to do next.</p>
-        <ul class="tags"><li>Homework</li><li>Exam prep</li><li>Timetable</li><li>Focus timer</li><li>Flashcards</li></ul>
-        <a class="play" href="https://play.google.com/store/apps/details?id=com.studyly.studyplanner.app">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17 8.4-3.5 3.6L17 15.6l3.9-2.2c1.1-.6 1.1-2.2 0-2.8z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.3 0L17 8.4 13.5 12z"/><path fill="#EA4335" d="M13.5 12 17 15.6 4.9 22.2c-.5.3-1 .3-1.3 0z"/></svg>
-          <span><small>Get it on</small><b>Google Play</b></span>
-        </a>
-      </div>
-      <div class="phones"><img src="/img/screen-focus.jpg" alt="The focus timer"><img src="/img/screen-dashboard.jpg" alt="The dashboard"></div>
-    </div>
+<nav class="w">
+  <a class="brand" href="/"><img src="/icon-192.png" alt="">ClassNest</a>
+  <div class="links"><a href="#features">Features</a><a href="/privacy">Privacy</a><a href="mailto:drsutar08@gmail.com">Support</a></div>
+</nav>
+
+<header class="w hero">
+  <h1>The study planner that <span>keeps you on track.</span></h1>
+  <div class="intro">
+    <p>Homework, exam prep and your timetable in one app, plus a focus timer and flashcards.</p>
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.studyly.studyplanner.app">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17 8.4-3.5 3.6L17 15.6l3.9-2.2c1.1-.6 1.1-2.2 0-2.8z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.3 0L17 8.4 13.5 12z"/><path fill="#EA4335" d="M13.5 12 17 15.6 4.9 22.2c-.5.3-1 .3-1.3 0z"/></svg>
+      <span><small>GET IT ON</small>Google Play</span>
+    </a>
   </div>
 </header>
 
-<main class="wrap">
-  <section>
-    <h2>Everything for school, in one app</h2>
-    <div class="grid">
-      <div class="card"><span class="ico">📝</span><h3>Homework and tasks</h3><p>Due dates, times, priorities and steps. Quick add understands “Physics worksheet tomorrow 30 min”.</p></div>
-      <div class="card"><span class="ico">🎯</span><h3>Exam prep</h3><p>Countdowns for every exam, and a prep plan that spreads revision over the days you have left.</p></div>
-      <div class="card"><span class="ico">📅</span><h3>Timetable and calendar</h3><p>Your classes, breaks and holidays in one calendar, with a widget for what's next.</p></div>
-      <div class="card"><span class="ico">⏱️</span><h3>Focus timer</h3><p>Study sessions with breaks, streaks and a daily goal. Study together with your group.</p></div>
-      <div class="card"><span class="ico">🃏</span><h3>Flashcards</h3><p>Each card comes back just before you'd forget it. Make cards from your notes with AI.</p></div>
-      <div class="card"><span class="ico">📈</span><h3>Grades and progress</h3><p>Track grades and GPA, see the score you need next, and share a progress report.</p></div>
+<main class="w">
+  <section class="bento" id="features">
+    <div class="tile big">
+      <h3>Plan your day</h3>
+      <p>Tasks, classes and exams together, with a smart plan for today.</p>
+      <img class="shot" src="/img/screen-dashboard.jpg" alt="The ClassNest dashboard">
+    </div>
+    <div class="tile wide" style="background:#FFF4DE">
+      <span style="color:#D97706"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+      <h3>Exam prep, planned for you</h3>
+      <p style="color:#92400E">Countdowns for every exam, and revision spread over the days you have left.</p>
+      <img class="shot" src="/img/screen-exam-prep.jpg" alt="An exam prep plan" loading="lazy">
+    </div>
+    <div class="tile" style="background:#E7F8EF">
+      <span style="color:#059669"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span>
+      <h3>Focus timer</h3>
+      <p style="color:#065F46">Study sessions with breaks, streaks and a daily goal.</p>
+    </div>
+    <div class="tile" style="background:#FCE8F3">
+      <span style="color:#DB2777"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="14" rx="2"/><path d="M6 6V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/></svg></span>
+      <h3>Flashcards</h3>
+      <p style="color:#9D174D">Each card comes back just before you'd forget it.</p>
+    </div>
+    <div class="tile wide" style="background:#EEF0FF">
+      <span style="color:#4F46E5"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <h3>Your whole term at a glance</h3>
+      <p style="color:#3730A3">Classes, breaks and holidays in one calendar, with a widget for what's next.</p>
+      <img class="shot" src="/img/screen-calendar.jpg" alt="The calendar" loading="lazy">
+    </div>
+    <div class="tile wide" style="background:#111827;color:#fff">
+      <span style="color:#FFC861"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></span>
+      <h3>Grades &amp; progress</h3>
+      <p style="opacity:.75">Track grades and GPA, see the score you need next, and share a progress report.</p>
+      <img class="shot" src="/img/screen-grades.jpg" alt="Grades and GPA" loading="lazy" style="border-color:#374151">
     </div>
   </section>
 
-  <section>
-    <h2>See it in action</h2>
-    <div class="shots">
-      <img src="/img/screen-dashboard.jpg" alt="Plan your day in one place" loading="lazy">
-      <img src="/img/screen-exam-prep.jpg" alt="Exam prep, planned for you" loading="lazy">
-      <img src="/img/screen-calendar.jpg" alt="Your whole term at a glance" loading="lazy">
-      <img src="/img/screen-focus.jpg" alt="Focus better with a timer" loading="lazy">
-      <img src="/img/screen-flashcards.jpg" alt="Flashcards that come back on time" loading="lazy">
-      <img src="/img/screen-grades.jpg" alt="Track grades and GPA" loading="lazy">
-    </div>
-  </section>
-
-  <section>
-    <h2>Private by design</h2>
-    <p class="note">Your study data is yours. It syncs to your own account, stays private unless you choose to share, and is never sold. ClassNest is free to use; Premium adds the AI study helper and removes ads.</p>
+  <section class="cta">
+    <h2>Start planning today</h2>
+    <p>Free to use. Premium adds the AI study helper and removes ads. Your data stays private and is never sold.</p>
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.studyly.studyplanner.app">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.5 12l-9.9 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17 8.4-3.5 3.6L17 15.6l3.9-2.2c1.1-.6 1.1-2.2 0-2.8z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.3 0L17 8.4 13.5 12z"/><path fill="#EA4335" d="M13.5 12 17 15.6 4.9 22.2c-.5.3-1 .3-1.3 0z"/></svg>
+      <span><small>GET IT ON</small>Google Play</span>
+    </a>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© ClassNest · <a href="mailto:drsutar08@gmail.com">drsutar08@gmail.com</a></span>
+  <div class="w">
+    <span>© 2026 ClassNest</span>
     <nav><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a><a href="/delete-account">Delete your account</a></nav>
   </div>
 </footer>
