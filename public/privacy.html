@@ -11,13 +11,17 @@
   body { margin: 0; background: #FAFAFC; color: #111827; font: 16.5px/1.7 Inter, 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: #4F46E5; }
   .w { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  nav.top { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 22px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; color: #111827; }
-  .brand img { width: 36px; height: 36px; border-radius: 10px; }
-  .links { display: flex; gap: 28px; font-size: 15px; }
-  .links a { text-decoration: none; color: #4B5563; }
-  .links a:hover { color: #111827; }
-  .band { margin-top: 12px; border-radius: 28px; background: linear-gradient(150deg, #5B6CF0, #7B5CF6); color: #fff; padding: 44px 40px; position: relative; overflow: hidden; }
+  header.site { position: sticky; top: 0; z-index: 20; background: rgba(250, 250, 252, .82); -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid rgba(17, 24, 39, .06); }
+  .bar { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -.2px; text-decoration: none; color: #111827; }
+  .brand img { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 2px 6px rgba(91, 108, 240, .25); }
+  .right { display: flex; align-items: center; gap: 6px; }
+  .links { display: flex; gap: 2px; font-size: 15px; }
+  .links a { text-decoration: none; color: #4B5563; padding: 8px 14px; border-radius: 999px; transition: background .15s, color .15s; }
+  .links a:hover { background: #EEF0FF; color: #3730A3; }
+  .get { margin-left: 8px; text-decoration: none; background: #111827; color: #fff; font-size: 14.5px; font-weight: 600; padding: 9px 16px; border-radius: 999px; transition: transform .15s; }
+  .get:hover { transform: translateY(-1px); }
+  .band { margin-top: 28px; border-radius: 28px; background: linear-gradient(150deg, #5B6CF0, #7B5CF6); color: #fff; padding: 44px 40px; position: relative; overflow: hidden; }
   .band::after { content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%; background: rgba(255,255,255,.08); right: -90px; top: -140px; }
   .pill { display: inline-block; padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 13px; font-weight: 600; letter-spacing: .3px; }
   .band h1 { font-size: 44px; line-height: 1.1; letter-spacing: -1.2px; margin: 14px 0 0; }
@@ -46,6 +50,7 @@
   footer a:hover { color: #111827; }
   @media (max-width: 860px) {
     .links { display: none; }
+    .get { margin-left: 0; }
     .band { padding: 32px 24px; border-radius: 22px; }
     .band h1 { font-size: 32px; }
     .layout { grid-template-columns: 1fr; }
@@ -55,10 +60,15 @@
 </style>
 </head>
 <body>
-<nav class="w top">
-  <a class="brand" href="/"><img src="/icon-192.png" alt="">ClassNest</a>
-  <div class="links"><a href="/#features">Features</a><a href="/privacy">Privacy</a><a href="mailto:drsutar08@gmail.com">Support</a></div>
-</nav>
+<header class="site">
+  <div class="w bar">
+    <a class="brand" href="/"><img src="/icon-192.png" alt="">ClassNest</a>
+    <div class="right">
+      <nav class="links"><a href="/#features">Features</a><a href="/privacy">Privacy</a><a href="mailto:drsutar08@gmail.com">Support</a></nav>
+      <a class="get" href="https://play.google.com/store/apps/details?id=com.studyly.studyplanner.app">Get the app</a>
+    </div>
+  </div>
+</header>
 <main class="w">
   <header class="band"><span class="pill">ClassNest · Legal</span><h1>ClassNest privacy policy</h1></header>
   <div class="layout">
