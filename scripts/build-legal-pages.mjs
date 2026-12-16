@@ -9,7 +9,7 @@ const PAGES = [
   { md: 'privacy-policy.md', out: 'privacy.html', other: ['privacy-policy.md', 'terms.html', 'Terms of use'] },
   { md: 'terms-of-use.md', out: 'terms.html', other: ['terms-of-use.md', 'privacy.html', 'Privacy policy'] },
 ];
-const LINKS = { 'privacy-policy.md': 'privacy.html', 'terms-of-use.md': 'terms.html', 'delete-account.md': 'delete-account.html' };
+const LINKS = { 'privacy-policy.md': '/privacy', 'terms-of-use.md': '/terms', 'delete-account.md': '/delete-account' };
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -67,48 +67,94 @@ function convert(md) {
   return { title, body: html.join('\n') };
 }
 
-const page = ({ title, body }, other) => `<!doctype html>
+// The landing page's look (public/home.html): the same top bar and footer, the title on a soft band, and the text in a
+// white card with an "On this page" list beside it on wide screens.
+const NAV_LINKS = [['/#features', 'Features'], ['/privacy', 'Privacy'], ['mailto:drsutar08@gmail.com', 'Support']];
+const page = ({ title, body }) => {
+  const toc = [...body.matchAll(/<h2 id="([^"]+)">(.+?)<\/h2>/g)].map(([, id, text]) => `<a href="#${id}">${text}</a>`);
+  const content = body.replace(/<h1[^>]*>.*?<\/h1>\n?/, '');
+  return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(title)} for the ClassNest app.">
+<link rel="icon" href="/icon-192.png">
 <style>
-  :root { --bg:#ffffff; --ink:#1b1f3b; --muted:#555b7a; --line:#dfe2f0; --accent:#3b4cca; --soft:#f4f5fb; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#12142a; --ink:#eceefb; --muted:#a6abc9; --line:#2c3052; --accent:#9aa6ff; --soft:#1b1e3a; } }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
-  nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid var(--line); font-size:14px; }
-  nav strong { color:var(--ink); }
-  a { color:var(--accent); }
-  h1 { font-size:28px; line-height:1.25; margin:24px 0 4px; letter-spacing:-.3px; }
-  h2 { font-size:20px; margin:32px 0 8px; }
-  p, li { color:var(--ink); }
-  em { color:var(--muted); }
-  ul, ol { padding-left:22px; }
-  li { margin:6px 0; }
-  code { background:var(--soft); padding:1px 5px; border-radius:5px; font-size:.9em; }
-  .table { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin:16px 0; }
-  table { border-collapse:collapse; width:100%; min-width:560px; font-size:14.5px; }
-  th, td { text-align:left; vertical-align:top; padding:10px 12px; border-top:1px solid var(--line); }
-  thead th { background:var(--soft); border-top:0; }
-  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+  body { margin: 0; background: #FAFAFC; color: #111827; font: 16.5px/1.7 Inter, 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #4F46E5; }
+  .w { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  nav.top { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 22px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; color: #111827; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; }
+  .links { display: flex; gap: 28px; font-size: 15px; }
+  .links a { text-decoration: none; color: #4B5563; }
+  .links a:hover { color: #111827; }
+  .band { margin-top: 12px; border-radius: 28px; background: linear-gradient(150deg, #5B6CF0, #7B5CF6); color: #fff; padding: 44px 40px; position: relative; overflow: hidden; }
+  .band::after { content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%; background: rgba(255,255,255,.08); right: -90px; top: -140px; }
+  .pill { display: inline-block; padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 13px; font-weight: 600; letter-spacing: .3px; }
+  .band h1 { font-size: 44px; line-height: 1.1; letter-spacing: -1.2px; margin: 14px 0 0; }
+  .layout { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start; margin-top: 28px; }
+  aside { position: sticky; top: 20px; background: #fff; border: 1px solid #ECEEF5; border-radius: 20px; padding: 20px; font-size: 14.5px; }
+  aside b { display: block; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: #6B7280; margin-bottom: 10px; }
+  aside a { display: block; color: #374151; text-decoration: none; padding: 6px 0; line-height: 1.35; }
+  aside a:hover { color: #4F46E5; }
+  article { background: #fff; border: 1px solid #ECEEF5; border-radius: 24px; padding: 40px 44px; min-width: 0; }
+  article > p:first-child em { color: #6B7280; font-style: normal; font-size: 14.5px; display: inline-block; background: #F3F4F6; padding: 4px 12px; border-radius: 999px; }
+  h2 { font-size: 22px; letter-spacing: -.3px; margin: 36px 0 8px; scroll-margin-top: 20px; }
+  h3 { font-size: 18px; margin: 24px 0 6px; }
+  p, li { color: #374151; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 6px 0; }
+  em { color: #6B7280; }
+  code { background: #F3F4F6; padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+  .table { overflow-x: auto; border: 1px solid #ECEEF5; border-radius: 14px; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-top: 1px solid #ECEEF5; }
+  thead th { background: #F7F7FB; border-top: 0; }
+  footer { border-top: 1px solid #ECEEF5; margin-top: 64px; }
+  footer .w { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: #6B7280; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  footer a { color: #6B7280; text-decoration: none; }
+  footer a:hover { color: #111827; }
+  @media (max-width: 860px) {
+    .links { display: none; }
+    .band { padding: 32px 24px; border-radius: 22px; }
+    .band h1 { font-size: 32px; }
+    .layout { grid-template-columns: 1fr; }
+    aside { display: none; }
+    article { padding: 26px 22px; border-radius: 20px; }
+  }
 </style>
 </head>
 <body>
-<main>
-<nav><strong>ClassNest</strong><a href="${other[1]}">${other[2]}</a></nav>
-${body}
-<footer><a href="${other[1]}">${other[2]}</a></footer>
+<nav class="w top">
+  <a class="brand" href="/"><img src="/icon-192.png" alt="">ClassNest</a>
+  <div class="links">${NAV_LINKS.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
+</nav>
+<main class="w">
+  <header class="band"><span class="pill">ClassNest · Legal</span><h1>${esc(title)}</h1></header>
+  <div class="layout">
+    ${toc.length ? `<aside><b>On this page</b>${toc.join('')}</aside>` : '<span></span>'}
+    <article>
+${content}
+    </article>
+  </div>
 </main>
+<footer>
+  <div class="w">
+    <span>© 2026 ClassNest</span>
+    <nav><a href="/">Home</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a><a href="/delete-account">Delete your account</a></nav>
+  </div>
+</footer>
 </body>
 </html>
 `;
-
+};
 for (const { md, out, other } of PAGES) {
   const doc = convert(fs.readFileSync(new URL(`../docs/${md}`, import.meta.url), 'utf8'));
-  fs.writeFileSync(new URL(`../public/${out}`, import.meta.url), page(doc, other));
+  fs.writeFileSync(new URL(`../public/${out}`, import.meta.url), page(doc));
   console.log(`public/${out}: ${doc.title}`);
 }
