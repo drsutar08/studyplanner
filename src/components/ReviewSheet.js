@@ -38,6 +38,12 @@ export default function ReviewSheet({ visible, subjectId, title, onClose }) {
   const done = total - queue.length;
   const subject = card && state.subjects.find((s) => s.id === card.subjectId);
 
+  // leaving part-way, once a card or more was graded, is a natural break too
+  const leave = () => {
+    onClose();
+    if (done > 0) breakAd.atBreak();
+  };
+
   const grade = (g) => {
     dispatch({ type: 'REVIEW_CARD', id: card.id, grade: g, today: dateKey() });
     setTally((x) => ({ ...x, [g]: x[g] + 1 }));
@@ -47,9 +53,9 @@ export default function ReviewSheet({ visible, subjectId, title, onClose }) {
   };
 
   return (
-    <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
+    <Modal visible={visible} animationType="slide" transparent onRequestClose={leave}>
       <View style={styles.backdrop}>
-        <Pressable style={{ flex: 1, alignSelf: 'stretch' }} onPress={onClose} />
+        <Pressable style={{ flex: 1, alignSelf: 'stretch' }} onPress={leave} />
         <View style={styles.sheet}>
           <View style={styles.grab} />
           <View style={styles.head}>
@@ -57,7 +63,7 @@ export default function ReviewSheet({ visible, subjectId, title, onClose }) {
               <Text style={styles.heading} numberOfLines={1}>{t('cards.reviewTitle', { name: title })}</Text>
               <Text style={styles.headSub}>{card ? t('cards.progress', { done: done + 1, count: total }) : t('cards.sessionDone')}</Text>
             </View>
-            <Pressable onPress={onClose} hitSlop={10} style={styles.close} accessibilityRole="button" accessibilityLabel={t('common.closeSheet')}>
+            <Pressable onPress={leave} hitSlop={10} style={styles.close} accessibilityRole="button" accessibilityLabel={t('common.closeSheet')}>
               <Ionicons name="close" size={20} color={colors.muted} />
             </Pressable>
           </View>

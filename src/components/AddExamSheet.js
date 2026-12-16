@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { useBreakAd } from '../ads';
 import {
   Modal,
   View,
@@ -48,6 +49,7 @@ export const examWhenWhere = (exam) => {
 
 // focus="result" opens the sheet scrolled to Result with the cursor in Score (used by "Add score" on Progress)
 export default function AddExamSheet({ visible, onClose, subjects, onSave, defaultDate, editing, focus }) {
+  const breakAd = useBreakAd();
   const scrollRef = useRef(null);
   const scoreRef = useRef(null);
   const [jumpToResult, setJumpToResult] = useState(false); // set on open, used once the Result group has been laid out
@@ -140,6 +142,7 @@ export default function AddExamSheet({ visible, onClose, subjects, onSave, defau
       ...(graded ? { score: toNumber(score), outOf: toNumber(outOf || '100') || 100, weight } : {}),
     });
     onClose();
+    breakAd.atBreak(); // a saved exam or grade is a natural break: a full-screen ad may show (ads.native.js)
   };
 
   const field = (value, onChange, placeholder, extra = {}) => (

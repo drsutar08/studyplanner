@@ -360,7 +360,7 @@ export default {
     },
     never: {
       title: 'Anuncios, y lo que nunca hacemos',
-      text: 'Anuncios solo en el plan gratuito y solo en las apps del teléfono, nunca personalizados y aptos para todos los públicos para menores de 18: un banner en dos páginas y, de vez en cuando, un anuncio a pantalla completa en un descanso (como mucho cada 10 minutos). Ningún anuncio en Premium. Sin herramientas de seguimiento ni analítica, y tus datos nunca se venden ni se dan a anunciantes.',
+      text: 'Anuncios solo en el plan gratuito y solo en las apps del teléfono, nunca personalizados y aptos para todos los públicos para menores de 18: un banner en dos páginas y, de vez en cuando, un anuncio a pantalla completa en un descanso (como mucho cada 5 minutos). Ningún anuncio en Premium. Sin herramientas de seguimiento ni analítica, y tus datos nunca se venden ni se dan a anunciantes.',
     },
     controls: 'Tus controles',
     export: 'Guardar una copia de tus datos',

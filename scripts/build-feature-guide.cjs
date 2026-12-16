@@ -482,7 +482,7 @@ const AREAS = [
       },
       {
         name: 'Ads on the Free plan (new)',
-        what: 'In the Android and iPhone apps, every account on the Free plan sees a few ads from Google AdMob: a banner under the quote on the Dashboard and one at the bottom of Progress, and now and then a full-screen ad at a natural break (when a break starts after a focus session, or when a finished flashcard review closes; at most once every 10 minutes). When the week’s free AI requests are used, a short ad can be watched for one more (up to 3 a day). Ads are never personalised and never shown during a session, a review or a quiz. Students under 18 (and accounts with no age recorded) get only general-audience (G) ads.',
+        what: 'In the Android and iPhone apps, every account on the Free plan sees a few ads from Google AdMob: a banner under the quote on the Dashboard and one at the bottom of Progress, and now and then a full-screen ad at a natural break (when a break starts after a focus session, when you leave a flashcard review, or after you save a task, an exam or a grade, or add an exam-prep plan; at most once every 5 minutes, and never in the first minute after the app opens). When the week’s free AI requests are used, a short ad can be watched for one more (up to 3 a day). Ads are never personalised and never shown during a session, a review or a quiz. Students under 18 (and accounts with no age recorded) get only general-audience (G) ads.',
         how: ['Nothing to do: ads appear only where described. Premium removes them.'],
         tip: 'No ads on Premium or on the web.',
       },

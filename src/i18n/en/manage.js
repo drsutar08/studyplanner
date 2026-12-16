@@ -358,7 +358,7 @@ export default {
     },
     never: {
       title: 'Ads, and what we never do',
-      text: 'Ads only on the Free plan and only in the phone apps, never personalised, and rated for general audiences for anyone under 18: a banner on two pages, and now and then a full-screen ad at a break (at most every 10 minutes). No ads on Premium. No tracking or analytics tools, and your data is never sold or given to advertisers.',
+      text: 'Ads only on the Free plan and only in the phone apps, never personalised, and rated for general audiences for anyone under 18: a banner on two pages, and now and then a full-screen ad at a break (at most every 5 minutes). No ads on Premium. No tracking or analytics tools, and your data is never sold or given to advertisers.',
     },
     controls: 'Your controls',
     export: 'Save a copy of your data',

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useBreakAd } from '../ads';
 import {
   Modal,
   View,
@@ -45,6 +46,7 @@ const parts = (key) => {
 // `classes` lets a task be linked to a class (it then shows under that class as its homework).
 // `exams` lets a task be linked to an upcoming exam (it then counts in that exam's prep progress).
 export default function AddTaskSheet({ visible, onClose, subjects, classes: allClasses = [], exams: allExams = [], onSave, defaultDue, editing, editTask, homework }) {
+  const breakAd = useBreakAd();
   const classes = useMemo(() => onlyClasses(allClasses), [allClasses]); // homework belongs to classes, not activities
   const [examId, setExamId] = useState(null); // exam link, optional
   const [startOff, setStartOff] = useState(0); // first day shown in the date strip (negative for overdue tasks)
@@ -169,6 +171,7 @@ export default function AddTaskSheet({ visible, onClose, subjects, classes: allC
       ...(canAttach ? { attachments } : {}),
     });
     onClose();
+    breakAd.atBreak(); // a saved task is a natural break: a full-screen ad may show (ads.native.js)
   };
   const bumpEstimate = (d) => setEstimate((e) => Math.min(240, Math.max(5, e + d)));
 

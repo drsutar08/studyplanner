@@ -173,10 +173,30 @@ function useRealAdReward(onReward) {
 const useNoAdReward = () => ({ available: false, left: 0, watch: () => {} });
 export const useAdReward = Ads ? useRealAdReward : useNoAdReward;
 
-// A full-screen ad at a natural break (a break starting after a focus session, a finished review closing), never in
-// the middle of one, and at most once every 10 minutes: atBreak() shows one if it's loaded and allowed.
-const BREAK_GAP_MS = 10 * 60 * 1000;
-let lastBreakAd = 0;
+// A full-screen ad at a natural break, never in the middle of something: a focus break starting, a flashcard review
+// ended, a task, exam or grade saved, an exam-prep plan added. At most one every 5 minutes, and none in the first
+// minute after the app opens. One ad is loaded for the whole app (every sheet shares it) and reloaded after it closes.
+const BREAK_GAP_MS = 5 * 60 * 1000;
+const LAUNCH_GRACE_MS = 60 * 1000;
+let lastBreakAd = Date.now() - BREAK_GAP_MS + LAUNCH_GRACE_MS;
+let breakAd = null; // { ad, loaded }
+function loadBreakAd() {
+  if (breakAd) return;
+  const ad = Ads.InterstitialAd.createForAdRequest(unit('interstitial'), NPA);
+  breakAd = { ad, loaded: false };
+  ad.addAdEventListener(Ads.AdEventType.LOADED, () => {
+    breakAd.loaded = true;
+  });
+  ad.addAdEventListener(Ads.AdEventType.CLOSED, () => {
+    breakAd.loaded = false;
+    ad.load();
+  });
+  ad.addAdEventListener(Ads.AdEventType.ERROR, () => {
+    breakAd.loaded = false;
+    setTimeout(() => ad.load(), 60 * 1000); // try again in a minute
+  });
+  ad.load();
+}
 function useRealBreakAd() {
   const plan = usePlan();
   const [ok, setOk] = useState(false);
@@ -184,15 +204,16 @@ function useRealBreakAd() {
   useEffect(() => {
     if (want) prepareAds(plan.age).then(setOk);
   }, [want, plan.age]);
-  const ad = Ads.useInterstitialAd({ adUnitId: unit('interstitial'), requestOptions: NPA, autoLoad: want && ok });
   useEffect(() => {
-    if (ad.status === 'closed' && want && ok) ad.load();
-  }, [ad.status]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (want && ok) loadBreakAd();
+  }, [want, ok]);
   return {
     atBreak: () => {
-      if (!want || ad.status !== 'loaded' || Date.now() - lastBreakAd < BREAK_GAP_MS) return false;
+      if (!want || !ok || !breakAd || !breakAd.loaded || Date.now() - lastBreakAd < BREAK_GAP_MS) return false;
       lastBreakAd = Date.now();
-      ad.show();
+      breakAd.loaded = false;
+      // a moment for the closing sheet to slide away first
+      setTimeout(() => breakAd.ad.show().catch(() => {}), 350);
       return true;
     },
   };

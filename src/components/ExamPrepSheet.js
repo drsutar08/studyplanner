@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useBreakAd } from '../ads';
 import { Modal, View, Text, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, radius, themedStyles, solid } from '../theme';
@@ -27,6 +28,7 @@ const newId = (examId) => `prep-${examId}-${Date.now().toString(36)}${(seq++).to
 // Make (or remake) an exam's prep plan: how many sessions, how long, and optionally the topics; the preview shows
 // each day's task. Adding puts them in as ordinary tasks for the exam's subject, with Undo.
 export default function ExamPrepSheet({ visible, exam, subject, onClose }) {
+  const breakAd = useBreakAd();
   const { state, dispatch } = useStore();
   const { show } = useToast();
   const plan = usePlan();
@@ -75,6 +77,7 @@ export default function ExamPrepSheet({ visible, exam, subject, onClose }) {
     const replaced = left;
     dispatch({ type: 'ADD_PREP_PLAN', examId: exam.id, tasks });
     onClose();
+    breakAd.atBreak(); // a new prep plan is a natural break: a full-screen ad may show (ads.native.js)
     show({
       tone: 'success',
       message: t('prep.added', { count: tasks.length, title: exam.title }),
