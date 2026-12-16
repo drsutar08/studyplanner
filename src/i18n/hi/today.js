@@ -28,6 +28,14 @@ export default {
   },
   // Share cards (ShareCard.js): a picture of a win to post or send
   shareCard: {
+    week: {
+      share: 'मेरा हफ़्ता शेयर करें',
+      shareLast: 'पिछला हफ़्ता शेयर करें',
+      focusTitle: 'इस हफ़्ते ध्यान से पढ़ाई',
+      tasks: { one: 'और 1 काम पूरा', other: 'और {count} काम पूरे' },
+      tasksTitle: { one: 'काम इस हफ़्ते पूरा', other: 'काम इस हफ़्ते पूरे' },
+      keepGoing: 'एक-एक कदम आगे',
+    },
     title: 'अपनी जीत शेयर करें',
     share: 'शेयर करें',
     notNow: 'अभी नहीं',
@@ -41,6 +49,30 @@ export default {
       tasks: { one: 'मेरा पहला काम पूरा', other: '{count} काम पूरे' },
       prep: { one: 'मैंने अपना पहला परीक्षा तैयारी प्लान पूरा किया', other: '{count} परीक्षा तैयारी प्लान पूरे' },
       cards: { one: 'मेरा पहला फ़्लैशकार्ड याद हुआ', other: '{count} फ़्लैशकार्ड याद हुए' },
+    },
+  },
+  // Shared flashcard decks (deckShare.js, DeckImportSheet)
+  deckShare: {
+    title: 'शेयर किए गए फ़्लैशकार्ड',
+    sub: 'किसी ने आपको भेजा डेक',
+    untitled: 'फ़्लैशकार्ड',
+    from: '{name} से',
+    more: { one: '+1 और कार्ड', other: '+{count} और कार्ड' },
+    intoNew: 'नया डेक जोड़ता है: {name}',
+    intoExisting: 'आपके {name} डेक में जोड़ता है',
+    intoNoSubject: 'बिना विषय वाले कार्ड में जोड़ता है',
+    skipped: { one: 'इनमें से 1 कार्ड आपके पास पहले से है', other: 'इनमें से {count} कार्ड आपके पास पहले से हैं' },
+    haveAll: 'ये सभी कार्ड आपके पास हैं',
+    added: { one: '{name} में 1 कार्ड जोड़ा गया', other: '{name} में {count} कार्ड जोड़े गए' },
+    share: 'शेयर करें',
+    shareA11y: '{name} डेक को लिंक के रूप में शेयर करें',
+    message: { one: 'ClassNest पर मेरा "{name}" फ़्लैशकार्ड पढ़ें। जोड़ने के लिए टैप करें: {link}', other: 'ClassNest पर मेरे "{name}" फ़्लैशकार्ड पढ़ें ({count} कार्ड)। जोड़ने के लिए टैप करें: {link}' },
+    copied: 'कॉपी हो गया: इसे चैट में पेस्ट करें',
+    partial: 'डेक एक लिंक के लिए बहुत बड़ा था, इसलिए इसमें {total} में से पहले {count} कार्ड हैं।',
+    errors: {
+      notDeck: 'यह लिंक फ़्लैशकार्ड डेक नहीं है, या इसका कुछ हिस्सा गायब है।',
+      newer: 'यह डेक ClassNest के नए वर्ज़न में बना है। इसे खोलने के लिए ऐप अपडेट करें।',
+      empty: 'इस डेक में कोई कार्ड नहीं है।',
     },
   },
   // The progress report to share (progressReport.js, ProgressReportSheet)

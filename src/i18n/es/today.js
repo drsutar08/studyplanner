@@ -28,6 +28,14 @@ export default {
   },
   // Share cards (ShareCard.js): a picture of a win to post or send
   shareCard: {
+    week: {
+      share: 'Compartir mi semana',
+      shareLast: 'Compartir la semana pasada',
+      focusTitle: 'de estudio esta semana',
+      tasks: { one: 'y 1 tarea terminada', other: 'y {count} tareas terminadas' },
+      tasksTitle: { one: 'tarea hecha esta semana', other: 'tareas hechas esta semana' },
+      keepGoing: 'Paso a paso',
+    },
     title: 'Comparte tu logro',
     share: 'Compartir',
     notNow: 'Ahora no',
@@ -41,6 +49,30 @@ export default {
       tasks: { one: 'Mi primera tarea completada', other: '{count} tareas completadas' },
       prep: { one: 'Terminé mi primer plan de preparación de examen', other: '{count} planes de preparación de examen terminados' },
       cards: { one: 'Mi primera tarjeta aprendida', other: '{count} tarjetas aprendidas' },
+    },
+  },
+  // Shared flashcard decks (deckShare.js, DeckImportSheet)
+  deckShare: {
+    title: 'Tarjetas compartidas',
+    sub: 'Un mazo que alguien te envió',
+    untitled: 'Tarjetas',
+    from: 'de {name}',
+    more: { one: '+1 tarjeta más', other: '+{count} tarjetas más' },
+    intoNew: 'Añade un mazo nuevo: {name}',
+    intoExisting: 'Se añade a tu mazo {name}',
+    intoNoSubject: 'Se añade a las tarjetas sin asignatura',
+    skipped: { one: 'Ya tienes 1 de estas tarjetas', other: 'Ya tienes {count} de estas tarjetas' },
+    haveAll: 'Ya tienes todas estas tarjetas',
+    added: { one: '1 tarjeta añadida a {name}', other: '{count} tarjetas añadidas a {name}' },
+    share: 'Compartir',
+    shareA11y: 'Compartir el mazo {name} como enlace',
+    message: { one: 'Estudia mi tarjeta "{name}" en ClassNest. Toca para añadirla: {link}', other: 'Estudia mis tarjetas "{name}" en ClassNest ({count} tarjetas). Toca para añadirlas: {link}' },
+    copied: 'Copiado: pégalo en un chat',
+    partial: 'El mazo era demasiado grande para un enlace, así que tiene las primeras {count} de {total} tarjetas.',
+    errors: {
+      notDeck: 'Este enlace no es un mazo de tarjetas, o le falta una parte.',
+      newer: 'Este mazo se hizo con una versión más nueva de ClassNest. Actualiza la app para abrirlo.',
+      empty: 'Este mazo no tiene tarjetas.',
     },
   },
   // The progress report to share (progressReport.js, ProgressReportSheet)

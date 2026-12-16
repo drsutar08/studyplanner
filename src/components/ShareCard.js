@@ -2,7 +2,7 @@
 // in a chat, with ClassNest's name and website on it. openShareCard(card) from anywhere; <ShareCardHost /> is
 // rendered once, in App.js. On a phone the card is saved as a picture (react-native-view-shot) and handed to the
 // share panel; on the web, where there's no picture to share, the same words and the link go instead.
-//   card: { kind: 'badge', id: 'streak-7' } | { kind: 'streak', days: 12 }
+//   card: { kind: 'badge', id: 'streak-7' } | { kind: 'streak', days: 12 } | { kind: 'week', focus: minutes, done: tasks }
 import React, { useRef, useState, useSyncExternalStore } from 'react';
 import { Modal, View, Text, Pressable, Image, Platform, PixelRatio, Share, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -12,6 +12,7 @@ import { colors, themedStyles } from '../theme';
 import { t } from '../i18n';
 import { BADGE_ICONS } from '../achievements';
 import { SITE, SITE_LABEL } from '../site';
+import { hoursText } from '../durations';
 
 let captureRef = null;
 if (Platform.OS !== 'web') {
@@ -43,6 +44,14 @@ export function cardContent(card) {
     const n = Math.max(1, card.days | 0);
     return { icon: 'flame', tint: BADGE_TINT.streak, big: String(n), title: t('badges.names.streak', { count: n }), line: t('shareCard.lines.streak', { count: n }) };
   }
+  if (card.kind === 'week') {
+    const focus = Math.max(0, card.focus | 0);
+    const done = Math.max(0, card.done | 0);
+    if (!focus && !done) return null;
+    return focus
+      ? { icon: 'calendar', tint: BADGE_TINT.hours, big: hoursText(focus), small: true, title: t('shareCard.week.focusTitle'), line: done ? t('shareCard.week.tasks', { count: done }) : t('shareCard.week.keepGoing') }
+      : { icon: 'calendar', tint: BADGE_TINT.tasks, big: String(done), title: t('shareCard.week.tasksTitle', { count: done }), line: t('shareCard.week.keepGoing') };
+  }
   const [group, target] = String(card.id || '').split('-');
   if (!BADGE_ICONS[group]) return null;
   const n = Number(target) || 1;
@@ -66,7 +75,7 @@ function Card({ c }) {
         <View style={[styles.medal, { backgroundColor: c.tint }]}>
           <Ionicons name={c.icon} size={40} color="#fff" />
         </View>
-        <Text style={styles.big}>{c.big}</Text>
+        <Text style={[styles.big, c.small && styles.bigSmall]} numberOfLines={1} adjustsFontSizeToFit>{c.big}</Text>
         <Text style={styles.title}>{c.title}</Text>
         <Text style={styles.line}>{c.line}</Text>
       </View>
@@ -145,6 +154,7 @@ const styles = themedStyles(() => ({
   middle: { alignItems: 'center' },
   medal: { width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center', borderWidth: 4, borderColor: 'rgba(255,255,255,0.35)' },
   big: { color: '#fff', fontSize: 64, fontWeight: '900', letterSpacing: -2, marginTop: 6, lineHeight: 70 },
+  bigSmall: { fontSize: 50, lineHeight: 60, letterSpacing: -1.5 },
   title: { color: '#fff', fontSize: 22, fontWeight: '800', textAlign: 'center' },
   line: { color: 'rgba(255,255,255,0.88)', fontSize: 14, textAlign: 'center', marginTop: 6, lineHeight: 19, paddingHorizontal: 8 },
   foot: { alignItems: 'center', gap: 2 },

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, Pressable } from 'react-native';
+import { View, Text, ScrollView, Pressable, Platform, Share } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -14,6 +14,9 @@ import { deckStats, dueCards } from '../flashcards';
 import CardSheet from '../components/CardSheet';
 import ReviewSheet from '../components/ReviewSheet';
 import AIHelperSheet from '../components/AIHelperSheet';
+import { useAuth } from '../auth';
+import { deckCode, deckLink } from '../deckShare';
+import { SITE } from '../site';
 
 // Flashcards: a deck per subject (cards without a subject in a deck of their own), how many are due, and Review.
 // Opening a deck lists its cards to edit; + adds one card or many at once.
@@ -31,6 +34,27 @@ export default function FlashcardsScreen() {
   const [helper, setHelper] = useState(null); // the AI helper, open on a tab
   const subjectById = Object.fromEntries(state.subjects.map((s) => [s.id, s]));
   const deckName = (id) => (id ? (subjectById[id] || {}).name || t('cards.noSubject') : t('cards.noSubject'));
+  const { user } = useAuth();
+
+  // Share a deck as a link (deckShare.js): the card text only, in a message to send to friends
+  const shareDeck = async (id) => {
+    const list = cards.filter((c) => (c.subjectId || null) === id);
+    if (!list.length) return;
+    const name = id ? (subjectById[id] || {}).name || '' : '';
+    const { code, count, total } = deckCode(list, { name, from: (user && user.name) || '' });
+    const link = deckLink(code, SITE);
+    const message = t('deckShare.message', { name: name || t('cards.noSubject'), count, link });
+    try {
+      if (Platform.OS === 'web' && typeof navigator !== 'undefined' && navigator.share) await navigator.share({ title: name, text: message });
+      else if (Platform.OS === 'web' && typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(message);
+        show({ tone: 'success', message: t('deckShare.copied') });
+      } else await Share.share({ message });
+      if (count < total) show({ message: t('deckShare.partial', { count, total }), duration: 7000 });
+    } catch {
+      // closed the share panel
+    }
+  };
 
   const remove = (card) => {
     dispatch({ type: 'DELETE_CARD', id: card.id });
@@ -120,10 +144,18 @@ export default function FlashcardsScreen() {
           <>
             <View style={styles.cardsHead}>
               <Text style={styles.section}>{t('cards.inDeck', { name: deckName(open) })}</Text>
-              <Pressable onPress={() => setEditing({ subjectId: open })} hitSlop={8} accessibilityRole="button" style={styles.addSmall}>
-                <Ionicons name="add" size={15} color={colors.accent} />
-                <Text style={styles.addSmallText}>{t('cards.add')}</Text>
-              </Pressable>
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                {openCards.length ? (
+                  <Pressable onPress={() => shareDeck(open)} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('deckShare.shareA11y', { name: deckName(open) })} style={styles.addSmall}>
+                    <Ionicons name="share-social-outline" size={15} color={colors.accent} />
+                    <Text style={styles.addSmallText}>{t('deckShare.share')}</Text>
+                  </Pressable>
+                ) : null}
+                <Pressable onPress={() => setEditing({ subjectId: open })} hitSlop={8} accessibilityRole="button" style={styles.addSmall}>
+                  <Ionicons name="add" size={15} color={colors.accent} />
+                  <Text style={styles.addSmallText}>{t('cards.add')}</Text>
+                </Pressable>
+              </View>
             </View>
             {openCards.map((c) => (
               <View key={c.id} style={styles.cardRow}>

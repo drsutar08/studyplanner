@@ -40,7 +40,8 @@ export const reminderAction = (response) => {
   const taskId = content && content.data && content.data.taskId;
   // a notification about a screen (the weekly report opens Progress)
   const screen = content && content.data && typeof content.data.screen === 'string' ? content.data.screen : null;
-  if (!taskId) return screen ? { type: 'open', taskId: null, screen } : null;
+  const card = content && content.data && typeof content.data.card === 'string' ? content.data.card : null;
+  if (!taskId) return screen ? { type: 'open', taskId: null, screen, ...(card ? { card } : {}) } : null;
   const id = response.actionIdentifier;
   return { type: id === ACTION_DONE ? 'done' : id === ACTION_SNOOZE ? 'snooze' : 'open', taskId };
 };

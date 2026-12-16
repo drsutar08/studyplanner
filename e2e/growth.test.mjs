@@ -21,6 +21,7 @@ const review = await load(
     .replace(/\bAsyncStorage\b/g, 'globalThis.__noStorage')
 );
 const site = await load('site.mjs', src('site.js'));
+const { linkTarget } = await load('appLinks.mjs', src('appLinks.js'));
 // readGroupLink from liveGroups.js (the rest of that file needs the cloud)
 const readGroupLink = new Function(`return ${src('cloud/liveGroups.js').match(/export const readGroupLink = (\(text\) => \{[\s\S]*?\n\});/)[1]}`)();
 
@@ -74,6 +75,39 @@ test('the join page reads the same links', () => {
   const hashOf = (u) => u.split('#')[1];
   assert.equal(hashOf(site.groupInviteUrl(group)).match(re(g))[1], `${group.id}.${group.join_code}`);
   assert.equal(hashOf(site.classroomInviteUrl('K7QM2XHD')).match(re(c))[1], 'K7QM2XHD');
+});
+
+const L = { scheme: 'studyplanner', site: 'https://classnest-2hy.pages.dev' };
+test('opened links: the app’s own', () => {
+  assert.deepEqual(linkTarget('studyplanner://share?g=abc.def', L), { kind: 'join', url: 'studyplanner://share?g=abc.def' });
+  assert.deepEqual(linkTarget('studyplanner://classroom?c=K7QM2XHD', L), { kind: 'classroom', code: 'K7QM2XHD' });
+  assert.deepEqual(linkTarget('studyplanner://deck?d=Zabc', L), { kind: 'deck', url: 'studyplanner://deck?d=Zabc' });
+  assert.equal(linkTarget('studyplanner://shortcut/focus', L), null);
+  assert.equal(linkTarget('', L), null);
+});
+test('opened links: the website’s invite page, opened in the app (App Links)', () => {
+  const g = `${L.site}/join#g=${group.id}.${group.join_code}`;
+  assert.deepEqual(linkTarget(g, L), { kind: 'join', url: g });
+  assert.deepEqual(linkTarget(`${L.site}/join#c=K7QM2XHD`, L), { kind: 'classroom', code: 'K7QM2XHD' });
+  assert.equal(linkTarget(`${L.site}/join#deck=Zabc`, L).kind, 'deck');
+  assert.equal(linkTarget(`${L.site}/join`, L), null);
+  assert.equal(linkTarget(`${L.site}/teachers#how`, L), null);
+});
+test('opened links: the web app’s own hash links', () => {
+  assert.equal(linkTarget('http://localhost:8081/#group=abc.def', L).kind, 'join');
+  assert.equal(linkTarget('http://localhost:8081/#share=Zabc', L).kind, 'join');
+  assert.equal(linkTarget('http://localhost:8081/#deck=Zabc', L).kind, 'deck');
+  // a classroom code only counts on the invite page
+  assert.equal(linkTarget('http://localhost:8081/#c=K7QM2XHD', L), null);
+});
+test('the website names the app for App Links', () => {
+  const links = JSON.parse(fs.readFileSync(new URL('../public/.well-known/assetlinks.json', import.meta.url), 'utf8'));
+  assert.equal(links[0].target.package_name, 'com.studyly.studyplanner.app');
+  assert.match(links[0].target.sha256_cert_fingerprints[0], /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
+  const app = JSON.parse(fs.readFileSync(new URL('../app.json', import.meta.url), 'utf8'));
+  const f = app.expo.android.intentFilters[0];
+  assert.equal(f.autoVerify, true);
+  assert.deepEqual(f.data[0], { scheme: 'https', host: 'classnest-2hy.pages.dev', pathPrefix: '/join' });
 });
 
 console.log(`\n${pass} passed`);

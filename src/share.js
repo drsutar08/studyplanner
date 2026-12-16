@@ -6,7 +6,7 @@ import { deflateRaw, inflateRaw } from 'pako';
 import { onlyClasses } from './classes';
 
 export const SHARE_VERSION = 1;
-const MAX_CODE = 60000; // characters; a whole term's timetable is a few KB
+export const MAX_CODE = 60000; // characters; a whole term's timetable is a few KB
 
 // ---- base64url over UTF-8 (no Buffer / btoa needed, so it is the same everywhere) ----
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
@@ -131,7 +131,7 @@ function clean(o) {
 // A share as text: "Z" + the JSON deflated and base64url'd (about a third of the size, so the link is short and
 // fits a QR code). The first links were the plain JSON in base64url, which always starts "eyJ" ('{"'), and still read.
 export const shareCode = (share) => `Z${bytesToBase64Url(Array.from(deflateRaw(Uint8Array.from(utf8(JSON.stringify(share))), { level: 9 })))}`;
-const decodeShare = (code) => {
+export const decodeShare = (code) => {
   if (!code.startsWith('Z')) return fromBase64Url(code);
   const bytes = inflateRaw(Uint8Array.from(base64UrlToBytes(code.slice(1))));
   if (!bytes || !bytes.length) throw new Error('bad code');

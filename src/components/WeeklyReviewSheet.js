@@ -7,6 +7,7 @@ import { addDays, dateKey, formatDate, formatDue, parseKey } from '../dates';
 import { hoursText } from '../durations';
 import { useStore } from '../store';
 import { weeklyReview, spreadOut } from '../weeklyReview';
+import { openShareCard } from './ShareCard';
 
 const plainDate = (key) => formatDate(parseKey(key), { day: 'numeric', month: 'short' }); // the week's range: dates, not "Yesterday"
 
@@ -96,6 +97,13 @@ export default function WeeklyReviewSheet({ visible, onClose, weekStart }) {
               {stat('time', colors.accent, hoursText(r.focus), diff === 0 ? t('review.focusSame') : diff > 0 ? t('review.focusUp', { time: hoursText(diff) }) : t('review.focusDown', { time: hoursText(-diff) }))}
               {stat('alert-circle', r.slipped.length ? colors.danger : colors.muted, String(r.slipped.length), t('review.slippedLabel', { count: r.slipped.length }))}
             </View>
+            {/* a good week is worth showing off: a picture of it to share (ShareCard.js) */}
+            {r.focus > 0 || r.done.length > 0 ? (
+              <Pressable onPress={() => openShareCard({ kind: 'week', focus: r.focus, done: r.done.length })} style={styles.shareWeek} accessibilityRole="button">
+                <Ionicons name="share-social-outline" size={16} color={colors.accent} />
+                <Text style={styles.shareWeekText}>{back ? t('shareCard.week.shareLast') : t('shareCard.week.share')}</Text>
+              </Pressable>
+            ) : null}
 
             {r.bySubject.length ? (
               <>
@@ -182,6 +190,8 @@ const styles = themedStyles(() => ({
   segText: { fontSize: 13, fontWeight: '700', color: colors.muted },
   segTextOn: { color: colors.onAccent },
   stats: { flexDirection: 'row', gap: 8 },
+  shareWeek: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 11, borderRadius: 14, backgroundColor: colors.accentSoft, marginBottom: 14 },
+  shareWeekText: { fontSize: 14, fontWeight: '800', color: colors.accent },
   stat: { flex: 1, padding: 12, borderRadius: 14, backgroundColor: colors.bg, alignItems: 'flex-start', gap: 2 },
   statValue: { fontSize: 20, fontWeight: '800', color: colors.ink, marginTop: 4 },
   statLabel: { fontSize: 12, color: colors.muted },

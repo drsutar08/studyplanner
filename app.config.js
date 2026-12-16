@@ -19,6 +19,8 @@ module.exports = ({ config }) => {
       ...config.android,
       package: 'com.studyly.studyplanner.app.dev',
       adaptiveIcon: { ...config.android.adaptiveIcon, foregroundImage: './assets/android-icon-foreground-dev.png' },
+      // the website's invite links open the Production app only (public/.well-known/assetlinks.json names it)
+      intentFilters: [],
     },
     plugins: [
       ...config.plugins.map((p) => (Array.isArray(p) && p[0] === 'react-native-google-mobile-ads' ? [p[0], { ...p[1], ...TEST_ADMOB }] : p)),

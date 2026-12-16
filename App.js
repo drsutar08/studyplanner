@@ -28,7 +28,7 @@ import { classroomBadge } from './src/classrooms';
 import { useStudyTogether } from './src/cloud/studyTogether';
 import { usePlanLoader } from './src/cloud/plan';
 import { startPurchases, endPurchases } from './src/purchases';
-import { appUrl } from './src/appScheme';
+import { SCHEME } from './src/appScheme';
 import { badges, newlyEarned } from './src/achievements';
 import { badgeName } from './src/components/AchievementsCard';
 import { useShortcuts, onShortcutHelp } from './src/shortcuts';
@@ -40,7 +40,8 @@ import SubjectsScreen from './src/screens/SubjectsScreen';
 import FlashcardsScreen from './src/screens/FlashcardsScreen';
 import ClassroomsScreen from './src/screens/ClassroomsScreen';
 import CalendarScreen from './src/screens/CalendarScreen';
-import { onlyClasses } from './src/classes';
+import { onlyClasses, weekStartOf } from './src/classes';
+import { weeklyReview } from './src/weeklyReview';
 import ProgressScreen from './src/screens/ProgressScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
@@ -67,6 +68,9 @@ import { PremiumHost } from './src/components/PremiumSheet';
 import { ShareCardHost, openShareCard } from './src/components/ShareCard';
 import { openClassroomJoin } from './src/components/Classrooms';
 import { askForReview, noteAppOpened } from './src/review';
+import { DeckImportHost, openDeckImport } from './src/components/DeckImportSheet';
+import { linkTarget } from './src/appLinks';
+import { SITE } from './src/site';
 
 installGlobalHandlers();
 
@@ -109,11 +113,17 @@ function Shell({ route }) {
   const [drawer, setDrawer] = useState(false);
   const [shortcutHelp, setShortcutHelp] = useState(false);
   // A study-group link opened from outside: this page's #share=… on the web, studyplanner://share?d=… on a phone
-  const [incoming, setIncoming] = useState(() => (launchUrl && /[#&](share|group)=/.test(launchUrl) ? launchUrl : null));
+  const [incoming, setIncoming] = useState(() => {
+    const target = linkTarget(launchUrl, { scheme: SCHEME, site: SITE });
+    return target && target.kind === 'join' ? target.url : null;
+  });
   const { join, joinLive } = useGroupActions();
   // live groups: this account's own ones published as its timetable changes, joined ones taken as they change
   // a live group's board: its shared tasks become the member's own, and a new note pops up
   const { show } = useToast();
+  // the latest data, for listeners set up once
+  const latest = useRef({ state, weekStart: 0 });
+  latest.current = { state, weekStart: settings.weekStart || 0 };
   useEffect(noteAppOpened, []); // the rating prompt waits until the app has been in use a few days (review.js)
 
   // a badge earned (achievements.js): recorded once, with a toast (one for several at once)
@@ -174,29 +184,38 @@ function Shell({ route }) {
     groupsKey: state.groups.filter((g) => g.live).map((g) => g.id).sort().join(','),
   });
   useEffect(() => {
+    // what an opened link asks for (appLinks.js): a group to join, a classroom invite or a flashcard deck
+    const follow = (url) => {
+      const target = linkTarget(url, { scheme: SCHEME, site: SITE });
+      if (!target) return false;
+      if (target.kind === 'join') setIncoming(target.url);
+      else if (target.kind === 'deck') openDeckImport(target.url);
+      else if (target.kind === 'classroom') {
+        // Classrooms → Join, with the code filled in
+        openClassroomJoin(target.code);
+        let tries = 0;
+        const goJoin = () => (navRef.isReady() ? navRef.navigate('Classrooms') : ++tries < 20 && setTimeout(goJoin, 250));
+        goJoin();
+      }
+      return true;
+    };
     if (Platform.OS === 'web') {
       if (typeof window === 'undefined') return undefined;
       // keep the code out of the address bar (and out of a reload) once it has been read
       const clear = () => window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      if (/[#&](share|group)=/.test(window.location.hash)) clear();
-      const onHash = () => {
-        if (!/[#&](share|group)=/.test(window.location.hash)) return;
-        setIncoming(window.location.href);
+      const here = linkTarget(window.location.href, { scheme: SCHEME, site: SITE });
+      if (here) {
+        if (here.kind === 'deck') openDeckImport(here.url); // a group link is read on launch (incoming, above)
         clear();
+      }
+      const onHash = () => {
+        if (follow(window.location.href)) clear();
       };
       window.addEventListener('hashchange', onHash);
       return () => window.removeEventListener('hashchange', onHash);
     }
     const open = (url) => {
-      if (url && url.startsWith(appUrl('share')) && /[?&][dg]=/.test(url)) setIncoming(url);
-      // a classroom invite (the website's /join page): Classrooms → Join, with the code filled in
-      const room = url && url.startsWith(appUrl('classroom')) && url.match(/[?&]c=([A-Za-z0-9-]{4,12})/);
-      if (room) {
-        openClassroomJoin(room[1]);
-        let tries = 0;
-        const goJoin = () => (navRef.isReady() ? navRef.navigate('Classrooms') : ++tries < 20 && setTimeout(goJoin, 250));
-        goJoin();
-      }
+      if (follow(url)) return;
       const shortcut = shortcutFromUrl(url); // a long-press shortcut on Android arrives as a link
       if (shortcut) runShortcut.current(shortcut);
     };
@@ -240,10 +259,17 @@ function Shell({ route }) {
   // button titles are registered again in the new language.
   useEffect(() => {
     registerReminderActions();
-    return listenForReminderActions(({ type, taskId, screen }) => {
+    return listenForReminderActions(({ type, taskId, screen, card }) => {
       if (type === 'done') dispatch({ type: 'COMPLETE_TASK', id: taskId });
       else if (type === 'snooze') dispatch({ type: 'SNOOZE_TASK', id: taskId, until: snoozeUntil(Date.now()) });
       else if (navRef.isReady()) navRef.navigate(screen || 'Today');
+      // the weekly report: the week as a picture to share (ShareCard.js), from the latest data
+      if (card === 'week') {
+        const s = latest.current;
+        const today = dateKey();
+        const r = weeklyReview(s.state, weekStartOf(today, s.weekStart), today);
+        setTimeout(() => openShareCard({ kind: 'week', focus: r.focus, done: r.done.length }), 600);
+      }
     });
   }, [dispatch]);
 
@@ -377,6 +403,7 @@ function Shell({ route }) {
       <ShortcutsSheet visible={shortcutHelp} onClose={() => setShortcutHelp(false)} />
       <PremiumHost />
       <ShareCardHost />
+      <DeckImportHost />
       <JoinGroupSheet
         visible={!!incoming}
         initialText={incoming || ''}

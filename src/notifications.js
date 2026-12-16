@@ -242,7 +242,8 @@ export async function syncReminders({ tasks, exams = [], classes = [], term = nu
         content: {
           title: t('reminders.weekTitle', { time: hoursText(report.total) }),
           body: !report.subjects.length ? t('reminders.weekNoSubjects') : names.length ? t('reminders.weekBehind', { count: report.behind.length, names: names.join(', ') }) : t('reminders.weekOnTrack'),
-          data: { screen: 'Progress' },
+          // a tap opens Progress with the week's share card (App.js)
+          data: { screen: 'Progress', card: 'week' },
         },
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, channelId: CHANNEL },
       });

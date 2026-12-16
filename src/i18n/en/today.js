@@ -28,6 +28,14 @@ export default {
   },
   // Share cards (ShareCard.js): a picture of a win to post or send
   shareCard: {
+    week: {
+      share: 'Share my week',
+      shareLast: 'Share last week',
+      focusTitle: 'focused this week',
+      tasks: { one: 'and 1 task ticked off', other: 'and {count} tasks ticked off' },
+      tasksTitle: { one: 'task done this week', other: 'tasks done this week' },
+      keepGoing: 'One step at a time',
+    },
     title: 'Share your win',
     share: 'Share',
     notNow: 'Not now',
@@ -41,6 +49,30 @@ export default {
       tasks: { one: 'My first task ticked off', other: '{count} tasks ticked off' },
       prep: { one: 'I finished my first exam prep plan', other: '{count} exam prep plans finished' },
       cards: { one: 'My first flashcard learnt', other: '{count} flashcards learnt' },
+    },
+  },
+  // Shared flashcard decks (deckShare.js, DeckImportSheet)
+  deckShare: {
+    title: 'Shared flashcards',
+    sub: 'A deck someone sent you',
+    untitled: 'Flashcards',
+    from: 'from {name}',
+    more: { one: '+1 more card', other: '+{count} more cards' },
+    intoNew: 'Adds a new deck: {name}',
+    intoExisting: 'Adds to your {name} deck',
+    intoNoSubject: 'Adds to the cards with no subject',
+    skipped: { one: 'You already have 1 of these cards', other: 'You already have {count} of these cards' },
+    haveAll: 'You have all these cards',
+    added: { one: '1 card added to {name}', other: '{count} cards added to {name}' },
+    share: 'Share',
+    shareA11y: 'Share the {name} deck as a link',
+    message: { one: 'Study my "{name}" flashcard on ClassNest. Tap to add it: {link}', other: 'Study my "{name}" flashcards on ClassNest ({count} cards). Tap to add them: {link}' },
+    copied: 'Copied: paste it in a chat',
+    partial: 'The deck was too big for one link, so it has the first {count} of {total} cards.',
+    errors: {
+      notDeck: 'This link isn’t a flashcard deck, or part of it is missing.',
+      newer: 'This deck was made in a newer version of ClassNest. Update the app to open it.',
+      empty: 'This deck has no cards.',
     },
   },
   // The progress report to share (progressReport.js, ProgressReportSheet)

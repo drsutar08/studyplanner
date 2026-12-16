@@ -15,6 +15,9 @@
 <!-- The invite page that study-group and classroom links point at (src/site.js):
        /join#g=<id>.<code>   a live study group   -> opens studyplanner://share?g=<id>.<code>
        /join#c=ABCDEFGH      a classroom's code   -> opens studyplanner://classroom?c=ABCDEFGH
+       /join#deck=<code>     a flashcard deck     -> opens studyplanner://deck?d=<code> (the deck is in the code; the
+                                                    page shows its name and first cards)
+     With App Links, Android opens these links in the app straight away; this page is for everyone else.
      On Android, "Open in ClassNest" is an intent link: it opens the app if it's installed, Google Play if not.
      The code stays after the #, so it's never sent to the server. -->
 <style>
@@ -51,6 +54,11 @@
   ol { margin: 24px 0 0; padding: 18px 18px 18px 38px; background: #F7F8FC; border-radius: 16px; color: #4B5563; line-height: 1.6; font-size: 15px; }
   .note { margin-top: 16px; font-size: 13px; color: #9CA3AF; text-align: center; line-height: 1.5; }
   .hidden { display: none !important; }
+  .deck { margin-bottom: 20px; }
+  .deck div { background: #F7F8FC; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
+  .deck b { display: block; font-size: 15px; }
+  .deck span { display: block; font-size: 13px; color: #6B7280; margin-top: 3px; }
+  .deck p { font-size: 13px; color: #6B7280; margin: 4px 0 0 4px; }
   footer { border-top: 1px solid #ECEEF5; }
   footer .w { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: #6B7280; }
   footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
@@ -75,6 +83,7 @@
       <p id="sub">The free study planner for homework, exams and your timetable.</p>
     </div>
     <div class="body">
+      <div class="deck hidden" id="deckBox"></div>
       <div class="code hidden" id="codeBox"><small>Classroom code</small><b id="code"></b></div>
       <a class="btn primary" id="open" href="#">Open in ClassNest</a>
       <a class="btn dark" id="play" href="https://play.google.com/store/apps/details?id=com.studyly.studyplanner.app&amp;referrer=utm_source%3Dinvite">
@@ -105,9 +114,17 @@
     var hash = location.hash.slice(1);
     var g = hash.match(/(?:^|&)g=([0-9a-f-]{36}\.[0-9a-f]{16,64})/i);
     var c = hash.match(/(?:^|&)c=([A-Za-z0-9]{4,12})/);
+    var d = hash.match(/(?:^|&)deck=(Z[A-Za-z0-9_-]+)/);
     var $ = function (id) { return document.getElementById(id); };
     var path = null;
-    if (g) {
+    if (d) {
+      path = 'deck?d=' + d[1];
+      $('kind').textContent = 'Flashcards';
+      $('title').textContent = 'Someone shared flashcards with you';
+      $('sub').textContent = 'Add the deck to ClassNest and review each card just before you\'d forget it.';
+      $('steps').innerHTML = '<li>Get ClassNest from Google Play (it\'s free) and sign in.</li><li>Come back to this page and tap <b>Open in ClassNest</b> to add the deck.</li>';
+      showDeck(d[1]);
+    } else if (g) {
       path = 'share?g=' + g[1].toLowerCase();
       $('kind').textContent = 'Study group';
       $('title').textContent = "You're invited to a study group";
@@ -123,6 +140,27 @@
       $('steps').innerHTML = '<li>Get ClassNest from Google Play (it\'s free) and sign in.</li><li>Tap <b>Open in ClassNest</b> here, or in the app open the menu → Classrooms → Join with a code, and enter the code above.</li>';
     }
     var android = /Android/i.test(navigator.userAgent);
+    // the deck's name and first cards, read from the code (deflate-raw JSON in base64url, src/share.js)
+    function showDeck(code) {
+      if (typeof DecompressionStream === 'undefined') return;
+      try {
+        var b64 = code.slice(1).replace(/-/g, '+').replace(/_/g, '/');
+        var bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text().then(function (json) {
+          var p = JSON.parse(json);
+          if (!p || p.t !== 'deck' || !p.c) return;
+          var esc = function (x) { var e = document.createElement('i'); e.textContent = String(x); return e.innerHTML; };
+          $('title').textContent = (p.n || 'Flashcards') + ' flashcards';
+          $('sub').textContent = p.c.length + (p.c.length === 1 ? ' card' : ' cards') + (p.f ? ' from ' + p.f : '') + '. Add them to ClassNest and review each one just before you\'d forget it.';
+          var html = p.c.slice(0, 3).map(function (x) { return '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('');
+          if (p.c.length > 3) html += '<p>+' + (p.c.length - 3) + ' more</p>';
+          $('deckBox').innerHTML = html;
+          $('deckBox').classList.remove('hidden');
+        }).catch(function () {});
+      } catch (e) {}
+    }
     if (!path) {
       // no invite in the link: just the app
       $('open').classList.add('hidden');

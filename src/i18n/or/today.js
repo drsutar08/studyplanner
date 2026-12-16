@@ -28,6 +28,14 @@ export default {
   },
   // Share cards (ShareCard.js): a picture of a win to post or send
   shareCard: {
+    week: {
+      share: 'ମୋ ସପ୍ତାହ ସେୟାର କରନ୍ତୁ',
+      shareLast: 'ଗତ ସପ୍ତାହ ସେୟାର କରନ୍ତୁ',
+      focusTitle: 'ଏହି ସପ୍ତାହ ଧ୍ୟାନ ଦେଇ ପଢ଼ା',
+      tasks: { one: 'ଓ 1ଟି କାମ ସରିଲା', other: 'ଓ {count}ଟି କାମ ସରିଲା' },
+      tasksTitle: { one: 'ଟି କାମ ଏହି ସପ୍ତାହ ସରିଲା', other: 'ଟି କାମ ଏହି ସପ୍ତାହ ସରିଲା' },
+      keepGoing: 'ଗୋଟିଏ ଗୋଟିଏ ପାଦ ଆଗକୁ',
+    },
     title: 'ଆପଣଙ୍କ ସଫଳତା ସେୟାର କରନ୍ତୁ',
     share: 'ସେୟାର କରନ୍ତୁ',
     notNow: 'ଏବେ ନୁହେଁ',
@@ -41,6 +49,30 @@ export default {
       tasks: { one: 'ମୋ ପ୍ରଥମ କାମ ସରିଲା', other: '{count}ଟି କାମ ସରିଲା' },
       prep: { one: 'ମୁଁ ମୋ ପ୍ରଥମ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି ପ୍ଲାନ୍ ସାରିଲି', other: '{count}ଟି ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି ପ୍ଲାନ୍ ସରିଲା' },
       cards: { one: 'ମୋ ପ୍ରଥମ ଫ୍ଲାସକାର୍ଡ ମନେ ରହିଲା', other: '{count}ଟି ଫ୍ଲାସକାର୍ଡ ମନେ ରହିଲା' },
+    },
+  },
+  // Shared flashcard decks (deckShare.js, DeckImportSheet)
+  deckShare: {
+    title: 'ସେୟାର ହୋଇଥିବା ଫ୍ଲାସକାର୍ଡ',
+    sub: 'କେହି ଆପଣଙ୍କୁ ପଠାଇଥିବା ଡେକ୍',
+    untitled: 'ଫ୍ଲାସକାର୍ଡ',
+    from: '{name}ଙ୍କ ଠାରୁ',
+    more: { one: '+ଆଉ 1ଟି କାର୍ଡ', other: '+ଆଉ {count}ଟି କାର୍ଡ' },
+    intoNew: 'ନୂଆ ଡେକ୍ ଯୋଡ଼େ: {name}',
+    intoExisting: 'ଆପଣଙ୍କ {name} ଡେକ୍‌ରେ ଯୋଡ଼େ',
+    intoNoSubject: 'ବିଷୟ ନଥିବା କାର୍ଡରେ ଯୋଡ଼େ',
+    skipped: { one: 'ଏଥିରୁ 1ଟି କାର୍ଡ ଆପଣଙ୍କ ପାଖରେ ଅଛି', other: 'ଏଥିରୁ {count}ଟି କାର୍ଡ ଆପଣଙ୍କ ପାଖରେ ଅଛି' },
+    haveAll: 'ଏହି ସବୁ କାର୍ଡ ଆପଣଙ୍କ ପାଖରେ ଅଛି',
+    added: { one: '{name}ରେ 1ଟି କାର୍ଡ ଯୋଡ଼ାଗଲା', other: '{name}ରେ {count}ଟି କାର୍ଡ ଯୋଡ଼ାଗଲା' },
+    share: 'ସେୟାର କରନ୍ତୁ',
+    shareA11y: '{name} ଡେକ୍‌କୁ ଲିଙ୍କ ଭାବେ ସେୟାର କରନ୍ତୁ',
+    message: { one: 'ClassNest ରେ ମୋ "{name}" ଫ୍ଲାସକାର୍ଡ ପଢ଼ନ୍ତୁ। ଯୋଡ଼ିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ: {link}', other: 'ClassNest ରେ ମୋ "{name}" ଫ୍ଲାସକାର୍ଡ ପଢ଼ନ୍ତୁ ({count}ଟି କାର୍ଡ)। ଯୋଡ଼ିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ: {link}' },
+    copied: 'କପି ହେଲା: ଏହାକୁ ଚାଟ୍‌ରେ ପେଷ୍ଟ କରନ୍ତୁ',
+    partial: 'ଡେକ୍ ଗୋଟିଏ ଲିଙ୍କ ପାଇଁ ବହୁତ ବଡ଼ ଥିଲା, ତେଣୁ ଏଥିରେ {total}ରୁ ପ୍ରଥମ {count}ଟି କାର୍ଡ ଅଛି।',
+    errors: {
+      notDeck: 'ଏହି ଲିଙ୍କ ଫ୍ଲାସକାର୍ଡ ଡେକ୍ ନୁହେଁ, କିମ୍ବା ଏହାର କିଛି ଅଂଶ ନାହିଁ।',
+      newer: 'ଏହି ଡେକ୍ ClassNest ର ନୂଆ ସଂସ୍କରଣରେ ତିଆରି। ଖୋଲିବାକୁ ଆପ୍ ଅପଡେଟ୍ କରନ୍ତୁ।',
+      empty: 'ଏହି ଡେକ୍‌ରେ କୌଣସି କାର୍ଡ ନାହିଁ।',
     },
   },
   // The progress report to share (progressReport.js, ProgressReportSheet)

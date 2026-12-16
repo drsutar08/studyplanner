@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.studyly.studyplanner.app",
+      "sha256_cert_fingerprints": ["5C:AD:01:D8:5D:24:A0:5E:03:D7:0B:E8:5E:CF:AB:EA:9B:00:04:99:2A:68:CD:5D:E3:8F:CB:1F:34:C2:8C:BB"]
+    }
+  }
+]

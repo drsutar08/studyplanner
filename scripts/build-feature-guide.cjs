@@ -285,9 +285,10 @@ const AREAS = [
         how: [
           'Menu → Flashcards → Add cards. Type one card, or choose “Paste many” and paste one card per line as “question | answer”.',
           'Tap “Review” to go through the cards due today: think of the answer, tap “Show answer”, then say how it went (Again, Hard, Good or Easy). Each button shows when the card will come back.',
+          'Share a deck (new): open the deck and tap “Share”. Friends get a link; tapping it opens ClassNest, shows the deck, and adds the cards to their own subject of the same name (or a new one). Cards they already have are skipped. A friend without the app sees the cards on the website and a link to Google Play.',
         ],
         tip: 'Up to 20 new cards are started a day, so a large deck doesn’t arrive all at once. A card counts as “learnt” after three reviews in a row without “Again”.',
-        shots: [['37-flashcards.png', 'Decks and the cards due today'], ['38-flashcard-review.png', 'Reviewing a card: each answer button shows when it comes back'], ['39-add-cards.png', 'Pasting many cards at once']],
+        shots: [['37-flashcards.png', 'Decks and the cards due today'], ['38-flashcard-review.png', 'Reviewing a card: each answer button shows when it comes back'], ['39-add-cards.png', 'Pasting many cards at once'], ['63-shared-deck.png', 'Opening a shared deck: what will be added, and where']],
         mobileShots: [['38-flashcards.png', 'Decks and the cards due today'], ['39-flashcard-review.png', 'Reviewing a card'], ['40-add-cards.png', 'Pasting many cards at once']],
       },
       {
@@ -298,8 +299,8 @@ const AREAS = [
       {
         name: 'Weekly review (new)',
         what: 'A look back at the week (or the week before): tasks done, focus time compared with the week before, time per subject, what slipped, and what’s coming in the next 7 days. Overdue tasks can be moved to today or tomorrow, or spread over the next days, in one tap, with Undo.',
-        how: ['Progress → Weekly review.'],
-        shots: [['21-weekly-review.png', 'The weekly review']],
+        how: ['Progress → Weekly review.', 'Share my week (new): tap “Share my week” for a picture of the week’s focus time and tasks done, ready for WhatsApp or Instagram. The Sunday weekly report notification opens this card directly.'],
+        shots: [['21-weekly-review.png', 'The weekly review'], ['64-week-card.png', 'The “My week” share card']],
       },
       {
         name: 'Progress report for parents and teachers (new)',
@@ -393,7 +394,7 @@ const AREAS = [
       {
         name: 'Live study groups',
         what: 'A student shares their classes, exams and breaks with classmates through a link or QR code. Classmates who join get them in their own calendar, and when the owner changes something, everyone’s copy updates by itself. Private things (attendance, scores, notes, homework, tasks) are never shared.',
-        how: ['Settings → Share my timetable → choose what to share → Create live link, then copy, share or show the QR code.', 'The owner sees how many members each group has, and can stop sharing.', 'On a phone the link is an invite page on the ClassNest website (new): it opens the app for a classmate who has it, and sends one who doesn’t to Google Play first.'],
+        how: ['Settings → Share my timetable → choose what to share → Create live link, then copy, share or show the QR code.', 'The owner sees how many members each group has, and can stop sharing.', 'On a phone the link is an invite page on the ClassNest website (new): it opens the app for a classmate who has it, and sends one who doesn’t to Google Play first.', 'With the app installed on Android (new), invite links open the app straight away, with no web page in between.'],
         shots: [['33-share-live-group.png', 'Sharing a live group with a link and QR code']],
       },
       {
@@ -433,7 +434,7 @@ const AREAS = [
         what: 'A teacher makes a classroom and shares study materials with their own students only: PDFs, photos of the board, Word, PowerPoint and Excel files (up to 20 MB each), web links such as videos, and notes. Students join with the classroom’s 8-letter code, and the teacher approves each one. Students who aren’t approved, and anyone else, can’t see anything.',
         how: [
           'Menu → Classrooms → Create → give it a name (e.g. “Physics 10-B”) and a subject → Create classroom.',
-          'Share the code with the class (the Share button sends it by WhatsApp, email and so on). The message now carries an invite link too: tapping it opens Join with the code already filled in, or Google Play for a student without the app.',
+          'Share the code with the class (the Share button sends it by WhatsApp, email and so on). The message now carries an invite link too: tapping it opens Join with the code already filled in, or Google Play for a student without the app. On Android the link opens the app directly (new).',
           'Students tab: Approve or Decline each request. Remove a student at any time, or make a new code if the old one is passed around.',
           'Materials tab → Add material → File, Link or Note. Pin important ones to the top; the bin deletes one (tap twice).',
           'Reports tab: what students reported about your materials (never who sent it). Resolve a report, or delete the material.',
