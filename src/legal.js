@@ -5,7 +5,7 @@
 import { Linking } from 'react-native';
 import Constants from 'expo-constants';
 
-export const LEGAL_VERSION = '2026-11-10';
+export const LEGAL_VERSION = '2026-12-16';
 
 const legal = (Constants.expoConfig && Constants.expoConfig.extra && Constants.expoConfig.extra.legal) || {};
 export const privacyUrl = legal.privacyUrl || '';

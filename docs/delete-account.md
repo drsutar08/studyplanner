@@ -1,6 +1,6 @@
 # Delete your ClassNest account
 
-*Last updated: 10 November 2026*
+*Last updated: 16 December 2026*
 
 You can delete your ClassNest account and everything in it at any time. Deleting it is permanent.
 

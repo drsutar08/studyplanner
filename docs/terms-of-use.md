@@ -1,6 +1,6 @@
 # ClassNest terms of use
 
-*Last updated: 10 November 2026*
+*Last updated: 16 December 2026*
 
 These terms are the agreement between you and the people who run ClassNest ("we") for using the app on the web,
 Android or iPhone. Please read them with the [privacy policy](privacy-policy.md), which explains how your data is

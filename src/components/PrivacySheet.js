@@ -10,7 +10,7 @@ import { formatDate, parseKey } from '../dates';
 // onExport: save a copy of everything (Settings' export); onDelete: delete the account (with its countdown and Undo).
 // Without onExport (the sign-up screen) it is the explanation only.
 // when this page (and docs/privacy-policy.md) last changed
-const UPDATED = '2026-11-10';
+const UPDATED = '2026-12-16';
 const SECTIONS = [
   { key: 'yours', icon: 'person-circle-outline', tint: '#3B4CCA' },
   { key: 'device', icon: 'phone-portrait-outline', tint: '#2E86DE' },

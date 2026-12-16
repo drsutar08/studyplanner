@@ -1,6 +1,6 @@
 # ClassNest privacy policy
 
-*Last updated: 10 November 2026*
+*Last updated: 16 December 2026*
 
 ClassNest helps students plan and track their studies: tasks, exams, classes, focus sessions and progress. This
 policy explains what the app keeps, why, who can see it, how long it's kept, and how to remove it. The same points
